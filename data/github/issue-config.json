@@ -1,0 +1,55 @@
+{
+    "labels": [
+        {
+            "name": "status/idea",
+            "description": "early ideation",
+            "color": "fbca04"
+        },
+        {
+            "name": "status/research",
+            "description": "research in progress",
+            "color": "1d76db"
+        },
+        {
+            "name": "status/draft",
+            "description": "draft content",
+            "color": "d93f0b"
+        },
+        {
+            "name": "status/review",
+            "description": "awaiting editorial review",
+            "color": "e99695"
+        },
+        {
+            "name": "status/ready",
+            "description": "ready to publish",
+            "color": "0e8a16"
+        },
+        {
+            "name": "type/article",
+            "description": "long-form article",
+            "color": "5319e7"
+        },
+        {
+            "name": "type/announcement",
+            "description": "short announcement",
+            "color": "b60205"
+        },
+        {
+            "name": "type/technical",
+            "description": "technical / deep dive",
+            "color": "0052cc"
+        }
+    ],
+    "projects": [
+        {
+            "name": "Editorial Board",
+            "short": "editorial",
+            "description": "Ideas → Research → Draft → Review → Ready",
+            "auto_add_labels": [
+                "status/idea",
+                "status/research"
+            ]
+        }
+    ]
+}

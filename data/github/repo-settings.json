@@ -1,0 +1,9 @@
+{
+    "pages": {
+        "enabled": true,
+        "preferred_branch": "preview",
+        "fallback_branch": "main",
+        "path": "/",
+        "build_type": "workflow"
+    }
+}
