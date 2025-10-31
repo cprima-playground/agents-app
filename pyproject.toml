@@ -6,6 +6,21 @@ description = "Local utilities for the agents-pub repo"
 packages = [
     { include = "agents_pub", from = "src" }
 ]
+dependencies = [
+    "openai>=1.0.0",           # OpenRouter uses OpenAI-compatible API
+    "jinja2>=3.1.0",           # Template engine for HTML generation
+    "pyyaml>=6.0.0",           # YAML parsing for config
+    "python-dotenv>=1.0.0",    # Environment variable management
+    "typer>=0.9.0",            # CLI framework
+    "rich>=13.0.0",            # Beautiful terminal output
+    "markdown>=3.5.0",         # Markdown to HTML conversion
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.0",           # Testing framework
+    "pytest-cov>=4.1.0",       # Test coverage
+]
 
 [build-system]
 requires = ["hatchling"]
