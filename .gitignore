@@ -1,0 +1,58 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+env/
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Workspace directories - ignore all content but keep structure
+workspace/drafts/*
+!workspace/drafts/.gitkeep
+
+workspace/temp/*
+!workspace/temp/.gitkeep
+
+workspace/transcripts/*
+!workspace/transcripts/.gitkeep
+
+# Editorial directories - ignore generated content
+editorial/assets/*
+!editorial/assets/.gitkeep
+
+editorial/published/*
+!editorial/published/.gitkeep
+
+# Logs
+*.log
+
+# uv
+uv.lock
+.python-version
+
+# Environment files (may contain secrets)
+.env
+.env.local
