@@ -8,7 +8,7 @@
 - [x] Create .env.example with OPENROUTER_API_KEY
 - [ ] Create persona configuration system under src/agents_pub/personas/
 - [ ] Define default persona profiles (Developer, Architect, Manager, Writer, Learner)
-- [x] Create persona configuration schema (JSON) in data/agents_pub/
+- [x] Create persona configuration schema (JSON) in data/agents_pub
 
 ### Phase 1.2: Persona Package Development
 - [ ] Create src/agents_pub/personas/__init__.py
