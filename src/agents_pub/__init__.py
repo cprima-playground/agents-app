@@ -4,17 +4,35 @@ from .transcript_utils import (
     build_llm_input,
     build_llm_input_from_transcript,
     get_adapter,
+    register_adapter,
+    list_adapters,
+    clear_adapters,
     TranscriptAdapter,
     YouTubeTranscriptAdapter,
 )
 
+from .personas import (
+    PersonaConfig,
+    PersonaSummary,
+    SummaryCollection,
+    PersonaLoader,
+    load_personas,
+)
+
 __all__ = [
-    # Primary API
+    # Transcript utilities
     "build_llm_input",
-    # Legacy API (backward compatibility)
     "build_llm_input_from_transcript",
-    # Advanced usage
     "get_adapter",
+    "register_adapter",
+    "list_adapters",
+    "clear_adapters",
     "TranscriptAdapter",
     "YouTubeTranscriptAdapter",
+    # Persona system
+    "PersonaConfig",
+    "PersonaSummary",
+    "SummaryCollection",
+    "PersonaLoader",
+    "load_personas",
 ]

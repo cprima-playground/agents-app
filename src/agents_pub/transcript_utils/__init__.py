@@ -17,7 +17,12 @@ Advanced usage:
 from typing import Any, Dict
 
 from .base_adapter import TranscriptAdapter
-from .factory import get_adapter
+from .factory import (
+    get_adapter,
+    register_adapter,
+    list_adapters,
+    clear_adapters,
+)
 from .youtube_adapter import YouTubeTranscriptAdapter
 
 __all__ = [
@@ -29,6 +34,9 @@ __all__ = [
     "TranscriptAdapter",
     "YouTubeTranscriptAdapter",
     "get_adapter",
+    "register_adapter",
+    "list_adapters",
+    "clear_adapters",
 ]
 
 

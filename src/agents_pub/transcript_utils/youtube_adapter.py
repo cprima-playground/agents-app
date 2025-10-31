@@ -105,7 +105,8 @@ class YouTubeTranscriptAdapter(TranscriptAdapter):
         if not raw_paras:
             raise ValueError("transcript has empty extracted_paragraphs")
 
-        lines: List[str] = []
+        header_lines: List[str] = []
+        body_lines: List[str] = []
 
         # Build header (only if include_metadata=True)
         if include_metadata:
@@ -114,24 +115,31 @@ class YouTubeTranscriptAdapter(TranscriptAdapter):
             vid = meta.get("id")
 
             if title:
-                lines.append(f"Title: {title}")
+                header_lines.append(f"Title: {title}")
             if vid:
-                lines.append(f"Video ID: {vid}")
+                header_lines.append(f"Video ID: {vid}")
 
             # Add separator if we added any metadata
-            if lines:
-                lines.append("---")
+            if header_lines:
+                header_lines.append("---")
 
         # Build body from paragraphs
         for item in raw_paras:
             line = self._normalize_paragraph_item(item)
             if line:
-                lines.append(line)
+                body_lines.append(line)
 
-        # Ensure we have at least some content
-        if not lines:
+        # Ensure we have at least some usable body content
+        if not body_lines:
             raise ValueError("no usable transcript lines after normalization")
 
-        # Use compact mode if requested (single spaces instead of newlines)
-        separator = " " if compact else line_separator
-        return separator.join(lines)
+        # Join header with newlines (always readable), body with chosen separator
+        parts = []
+        if header_lines:
+            parts.append(line_separator.join(header_lines))
+
+        # Use compact mode only for body (keep header readable)
+        body_separator = " " if compact else line_separator
+        parts.append(body_separator.join(body_lines))
+
+        return line_separator.join(parts)

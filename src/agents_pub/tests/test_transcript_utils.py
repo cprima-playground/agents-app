@@ -1,12 +1,19 @@
 """
 Tests for transcript_utils module.
 
-Tests the build_llm_input_from_transcript function with various inputs.
+Tests both the new build_llm_input and legacy build_llm_input_from_transcript functions.
 """
 
 import pytest
 
-from ..transcript_utils import build_llm_input_from_transcript
+from ..transcript_utils import (
+    build_llm_input,
+    build_llm_input_from_transcript,
+    register_adapter,
+    list_adapters,
+    clear_adapters,
+    TranscriptAdapter,
+)
 
 
 def test_happy_path_dict_items():
@@ -292,3 +299,206 @@ def test_real_world_format():
     assert "[0:00] Welcome to this tutorial" in result
     assert "[0:15] Today we'll learn about MCP clients" in result
     assert "[0:30] Let's get started" in result
+
+# ============================================================================
+# Tests for new build_llm_input() API (not deprecated alias)
+# ============================================================================
+
+def test_build_llm_input_happy_path():
+    """Test new build_llm_input() function (primary API)."""
+    transcript = {
+        "metadata": {"title": "Test", "id": "123"},
+        "extracted_paragraphs": [
+            {"start": "0:00", "text": "First"},
+            "Second",
+        ]
+    }
+
+    # Use new API
+    result = build_llm_input(transcript)
+
+    assert "Title: Test" in result
+    assert "[0:00] First" in result
+    assert "Second" in result
+
+
+def test_build_llm_input_same_as_legacy():
+    """Test that build_llm_input() produces same output as deprecated alias."""
+    transcript = {
+        "extracted_paragraphs": ["Line 1", "Line 2"]
+    }
+
+    result_new = build_llm_input(transcript, include_metadata=False)
+    result_legacy = build_llm_input_from_transcript(transcript, include_metadata=False)
+
+    assert result_new == result_legacy
+
+
+# ============================================================================
+# Tests for improved compact mode (readable headers)
+# ============================================================================
+
+def test_compact_mode_keeps_header_readable():
+    """Test that compact mode keeps metadata header on separate lines."""
+    transcript = {
+        "metadata": {"title": "My Video", "id": "xyz789"},
+        "extracted_paragraphs": [
+            "First paragraph",
+            "Second paragraph",
+        ]
+    }
+
+    result = build_llm_input(transcript, compact=True)
+
+    # Header should remain on separate lines (readable)
+    assert "Title: My Video\n" in result
+    assert "Video ID: xyz789\n" in result
+    assert "---\n" in result
+
+    # Body should be space-separated (compact)
+    assert "First paragraph Second paragraph" in result
+
+
+def test_compact_mode_header_and_body_separated():
+    """Test that header and body are properly separated in compact mode."""
+    transcript = {
+        "metadata": {"title": "Test"},
+        "extracted_paragraphs": ["Para 1", "Para 2", "Para 3"]
+    }
+
+    result = build_llm_input(transcript, compact=True)
+    lines = result.split('\n')
+
+    # Should have: Title, ---, body (compact on one line)
+    assert len(lines) == 3
+    assert lines[0] == "Title: Test"
+    assert lines[1] == "---"
+    assert lines[2] == "Para 1 Para 2 Para 3"
+
+
+# ============================================================================
+# Tests for metadata-only error case
+# ============================================================================
+
+def test_metadata_only_no_body_raises():
+    """Test that transcript with only metadata but no body raises error."""
+    transcript = {
+        "metadata": {"title": "Video Title", "id": "abc123"},
+        "extracted_paragraphs": [
+            "",  # Empty
+            "   ",  # Whitespace only
+            None,  # None
+        ]
+    }
+
+    with pytest.raises(ValueError, match="no usable transcript lines"):
+        build_llm_input(transcript)
+
+
+def test_metadata_and_empty_dicts_raises():
+    """Test that transcript with metadata and empty dict items raises error."""
+    transcript = {
+        "metadata": {"title": "Test"},
+        "extracted_paragraphs": [
+            {"text": ""},
+            {"text": "   "},
+            {"start": "0:00", "text": ""},
+        ]
+    }
+
+    with pytest.raises(ValueError, match="no usable transcript lines"):
+        build_llm_input(transcript)
+
+
+# ============================================================================
+# Tests for adapter registration
+# ============================================================================
+
+class MockAdapter(TranscriptAdapter):
+    """Mock adapter for testing registration."""
+    
+    def can_handle(self, transcript):
+        return "mock_key" in transcript
+    
+    def to_llm_string(self, transcript, **kwargs):
+        return "MOCK OUTPUT"
+
+
+def test_register_adapter_append():
+    """Test registering adapter at end (default)."""
+    initial_count = len(list_adapters())
+    
+    mock = MockAdapter()
+    register_adapter(mock)
+    
+    adapters = list_adapters()
+    assert len(adapters) == initial_count + 1
+    assert adapters[-1] is mock
+
+    # Clean up
+    clear_adapters()
+    # Re-register default
+    from ..transcript_utils.youtube_adapter import YouTubeTranscriptAdapter
+    register_adapter(YouTubeTranscriptAdapter())
+
+
+def test_register_adapter_priority():
+    """Test registering adapter with priority (first position)."""
+    clear_adapters()
+    
+    # Register YouTube first
+    from ..transcript_utils.youtube_adapter import YouTubeTranscriptAdapter
+    yt = YouTubeTranscriptAdapter()
+    register_adapter(yt)
+    
+    # Register mock with priority 0 (should be first)
+    mock = MockAdapter()
+    register_adapter(mock, priority=0)
+    
+    adapters = list_adapters()
+    assert adapters[0] is mock
+    assert adapters[1] is yt
+
+    # Clean up
+    clear_adapters()
+    register_adapter(YouTubeTranscriptAdapter())
+
+
+def test_custom_adapter_used():
+    """Test that custom adapter is actually used when it matches."""
+    clear_adapters()
+    
+    # Register only mock adapter
+    mock = MockAdapter()
+    register_adapter(mock)
+    
+    transcript = {"mock_key": True, "extracted_paragraphs": ["ignored"]}
+    result = build_llm_input(transcript)
+    
+    assert result == "MOCK OUTPUT"
+
+    # Clean up
+    clear_adapters()
+    from ..transcript_utils.youtube_adapter import YouTubeTranscriptAdapter
+    register_adapter(YouTubeTranscriptAdapter())
+
+
+def test_list_adapters():
+    """Test listing registered adapters."""
+    adapters = list_adapters()
+    assert isinstance(adapters, list)
+    assert len(adapters) > 0
+    
+    # Should be a copy, not the original
+    adapters.clear()
+    assert len(list_adapters()) > 0
+
+
+def test_clear_adapters():
+    """Test clearing all adapters."""
+    clear_adapters()
+    assert len(list_adapters()) == 0
+    
+    # Clean up - restore default
+    from ..transcript_utils.youtube_adapter import YouTubeTranscriptAdapter
+    register_adapter(YouTubeTranscriptAdapter())
