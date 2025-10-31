@@ -6,15 +6,15 @@
 ### Phase 1.1: Foundation & Configuration
 - [x] Add OpenRouter integration to pyproject.toml
 - [x] Create .env.example with OPENROUTER_API_KEY
-- [ ] Create persona configuration system under src/agents_pub/personas/
-- [ ] Define default persona profiles (Developer, Architect, Manager, Writer, Learner)
+- [x] Create persona configuration system under src/agents_pub/personas/
+- [x] Define default persona profiles (Developer, Architect, Manager, Writer, Learner)
 - [x] Create persona configuration schema (JSON) in data/agents_pub
 
 ### Phase 1.2: Persona Package Development
-- [ ] Create src/agents_pub/personas/__init__.py
-- [ ] Create src/agents_pub/personas/loader.py (load persona configs)
+- [x] Create src/agents_pub/personas/__init__.py
+- [x] Create src/agents_pub/personas/models.py (data classes)
+- [x] Create src/agents_pub/personas/loader.py (load persona configs)
 - [ ] Create src/agents_pub/personas/generator.py (LLM summary generation)
-- [ ] Create src/agents_pub/personas/models.py (data classes)
 - [ ] Add persona configuration files in personas/profiles/
 
 ### Phase 1.3: Summary Generation Pipeline
