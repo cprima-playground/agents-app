@@ -6,15 +6,9 @@ readme = "README.md"
 requires-python = ">=3.9"
 dependencies = ["click>=8.0"]
 classifiers = [
-    "Programming Language :: Python",
     "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.9",
-    "Programming Language :: Python :: 3.10",
-    "Programming Language :: Python :: 3.11",
-    "Programming Language :: Python :: 3.12",
     "License :: OSI Approved :: MIT License",
-    "Intended Audience :: Developers",
-    "Topic :: Software Development :: Documentation",
+    "Operating System :: OS Independent",
 ]
 
 [build-system]

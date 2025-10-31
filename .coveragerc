@@ -1,0 +1,10 @@
+[run]
+branch = True
+source =
+    src/agents_pub
+omit =
+    src/agents_pub/tests/*
+
+[report]
+show_missing = True
+skip_covered = True
