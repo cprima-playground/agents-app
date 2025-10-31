@@ -17,6 +17,11 @@ from .personas import (
     SummaryCollection,
     PersonaLoader,
     load_personas,
+    PersonaSummarizer,
+    SummaryValidator,
+    GenerationConfig,
+    ExtractionResult,
+    ValidationResult,
 )
 
 __all__ = [
@@ -35,4 +40,9 @@ __all__ = [
     "SummaryCollection",
     "PersonaLoader",
     "load_personas",
+    "PersonaSummarizer",
+    "SummaryValidator",
+    "GenerationConfig",
+    "ExtractionResult",
+    "ValidationResult",
 ]

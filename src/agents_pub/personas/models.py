@@ -203,30 +203,37 @@ class SummaryCollection:
     Represents all generated summaries plus metadata about the source transcript.
     """
     video_id: str
-    transcript_hash: str
     video_title: str
-    video_url: str
-    video_duration: str
-    generated_at: str
     personas: List[PersonaSummary]
+    generated_at: str
+    model_used: str
+    prompt_version: str
+    transcript_hash: str = ""
+    video_url: str = ""
+    video_duration: str = ""
     pipeline_version: Optional[str] = None
-    prompt_version: Optional[str] = None
+    extraction: Optional[Dict[str, Any]] = None
 
     def to_dict(self) -> Dict[str, Any]:
         """Convert to dictionary for JSON serialization."""
         result = {
             'video_id': self.video_id,
-            'transcript_hash': self.transcript_hash,
             'video_title': self.video_title,
-            'video_url': self.video_url,
-            'video_duration': self.video_duration,
-            'generated_at': self.generated_at,
             'personas': [p.to_dict() for p in self.personas],
+            'generated_at': self.generated_at,
+            'model_used': self.model_used,
+            'prompt_version': self.prompt_version,
         }
 
+        if self.transcript_hash:
+            result['transcript_hash'] = self.transcript_hash
+        if self.video_url:
+            result['video_url'] = self.video_url
+        if self.video_duration:
+            result['video_duration'] = self.video_duration
         if self.pipeline_version:
             result['pipeline_version'] = self.pipeline_version
-        if self.prompt_version:
-            result['prompt_version'] = self.prompt_version
+        if self.extraction:
+            result['extraction'] = self.extraction
 
         return result

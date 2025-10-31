@@ -14,16 +14,19 @@
 - [x] Create src/agents_pub/personas/__init__.py
 - [x] Create src/agents_pub/personas/models.py (data classes)
 - [x] Create src/agents_pub/personas/loader.py (load persona configs)
-- [ ] Create src/agents_pub/personas/generator.py (LLM summary generation)
+- [x] Create src/agents_pub/personas/generator.py (LLM summary generation)
+- [x] Create src/agents_pub/personas/validator.py (quality controls)
+- [x] Add comprehensive tests (74 total tests, all passing)
 - [ ] Add persona configuration files in personas/profiles/
 
 ### Phase 1.3: Summary Generation Pipeline
+- [x] Implement OpenRouter API client (in generator.py)
+- [x] Parse transcript JSON from subxx output (via transcript_utils)
+- [x] Generate summaries for each configured persona (two-pass approach)
+- [x] Add error handling and retry logic (exponential backoff)
+- [x] Implement quality validation system (validator.py)
 - [ ] Create tools/generate_summaries.py CLI tool
-- [ ] Implement OpenRouter API client
-- [ ] Parse transcript JSON from subxx output
-- [ ] Generate summaries for each configured persona
 - [ ] Output unified summaries JSON file: summaries-{hash}.json
-- [ ] Add error handling and retry logic
 
 ### Phase 1.4: GitHub Pages Structure
 - [ ] Create docs/ directory structure
