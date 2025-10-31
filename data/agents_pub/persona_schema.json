@@ -1,0 +1,215 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://agents-pub.example.com/schemas/persona.json",
+  "title": "Persona Configuration Schema",
+  "description": "Schema for defining content generation personas with their summarization strategies",
+  "type": "object",
+  "properties": {
+    "version": {
+      "type": "string",
+      "description": "Schema version for compatibility tracking",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "personas": {
+      "type": "array",
+      "description": "List of persona configurations",
+      "items": {
+        "$ref": "#/$defs/persona"
+      },
+      "minItems": 1
+    }
+  },
+  "required": ["version", "personas"],
+  "$defs": {
+    "persona": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the persona",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        "name": {
+          "type": "string",
+          "description": "Display name for the persona"
+        },
+        "description": {
+          "type": "string",
+          "description": "Brief description of the persona's perspective and needs"
+        },
+        "enabled": {
+          "type": "boolean",
+          "description": "Whether this persona is active for content generation",
+          "default": true
+        },
+        "inherit_from": {
+          "type": "string",
+          "description": "Optional base persona ID to inherit configuration from",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        "priority": {
+          "type": "integer",
+          "description": "Execution order weight (lower numbers run first). Default: 100",
+          "minimum": 0,
+          "default": 100
+        },
+        "output_format_version": {
+          "type": "string",
+          "description": "Output format version for downstream compatibility",
+          "pattern": "^\\d+\\.\\d+$",
+          "default": "0.1"
+        },
+        "summarization": {
+          "type": "object",
+          "description": "Summarization strategy configuration",
+          "properties": {
+            "approach": {
+              "type": "string",
+              "enum": ["extractive", "abstractive", "hybrid"],
+              "description": "Primary summarization approach"
+            },
+            "style": {
+              "type": "string",
+              "enum": ["bullet_points", "narrative", "structured", "qa"],
+              "description": "Output format style"
+            },
+            "focus_areas": {
+              "type": "array",
+              "description": "Key topics this persona cares about",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 1
+            },
+            "detail_level": {
+              "type": "string",
+              "enum": ["minimal", "moderate", "comprehensive"],
+              "description": "Amount of detail in the summary"
+            },
+            "max_length": {
+              "type": "integer",
+              "description": "Maximum length in tokens (approximate)",
+              "minimum": 50
+            }
+          },
+          "required": ["approach", "style", "focus_areas", "detail_level"]
+        },
+        "tasks": {
+          "type": "array",
+          "description": "Specific summarization tasks to generate for this persona",
+          "items": {
+            "type": "string",
+            "enum": [
+              "keypoints",
+              "tl;dr",
+              "qa",
+              "action_items",
+              "resources",
+              "code_samples",
+              "architecture",
+              "timeline",
+              "glossary"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "prompt_template": {
+          "type": "object",
+          "description": "Prompt template configuration",
+          "properties": {
+            "system_prompt": {
+              "type": "string",
+              "description": "System prompt that defines the persona's role and perspective"
+            },
+            "extraction_prompt": {
+              "type": "string",
+              "description": "First-pass prompt for extracting relevant content"
+            },
+            "synthesis_prompt": {
+              "type": "string",
+              "description": "Second-pass prompt for synthesizing the summary"
+            }
+          },
+          "required": ["system_prompt", "extraction_prompt", "synthesis_prompt"]
+        },
+        "quality_controls": {
+          "type": "object",
+          "description": "Quality control settings for this persona",
+          "properties": {
+            "require_timestamps": {
+              "type": "boolean",
+              "description": "Whether to require timestamp grounding",
+              "default": true
+            },
+            "min_facts": {
+              "type": "integer",
+              "description": "Minimum number of key facts to extract",
+              "minimum": 1
+            },
+            "max_hallucination_risk": {
+              "type": "string",
+              "enum": ["low", "medium", "high"],
+              "description": "Maximum acceptable hallucination risk level"
+            },
+            "validation_rules": {
+              "type": "array",
+              "description": "Custom validation rules for output",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "taxonomy": {
+          "type": "object",
+          "description": "Tag generation taxonomy for this persona",
+          "properties": {
+            "categories": {
+              "type": "array",
+              "description": "Valid tag categories",
+              "items": {
+                "type": "string"
+              }
+            },
+            "max_tags": {
+              "type": "integer",
+              "description": "Maximum number of tags to generate",
+              "minimum": 1,
+              "default": 10
+            },
+            "custom_vocabulary": {
+              "type": "array",
+              "description": "Custom terms to prefer in tag generation",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "output": {
+          "type": "object",
+          "description": "Output format configuration",
+          "properties": {
+            "include_metadata": {
+              "type": "boolean",
+              "description": "Include metadata in output",
+              "default": true
+            },
+            "include_confidence": {
+              "type": "boolean",
+              "description": "Include confidence scores",
+              "default": false
+            },
+            "format": {
+              "type": "string",
+              "enum": ["markdown", "json", "html"],
+              "description": "Output format",
+              "default": "markdown"
+            }
+          }
+        }
+      },
+      "required": ["id", "name", "description", "summarization", "tasks", "prompt_template"]
+    }
+  }
+}
