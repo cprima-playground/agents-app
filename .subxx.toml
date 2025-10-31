@@ -1,0 +1,25 @@
+[project]
+name = "agents-pub"
+description = "Corporate publishing hub – subtitle extraction and editorial workflow"
+
+[paths]
+# Where subxx stores intermediate and output files
+temp_dir = "workspace/temp"
+draft_dir = "workspace/drafts"
+transcript_dir = "workspace/transcripts"
+published_dir = "editorial/published"
+
+[fetch]
+languages = ["en"]
+format = "vtt"
+sanitize_filenames = true
+overwrite = false
+
+[extract]
+clean_text = true
+timestamps = false
+output_format = "markdown"
+
+[batch]
+input_file = "workspace/drafts/urls.txt"
+dry_run = false
