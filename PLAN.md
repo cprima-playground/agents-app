@@ -14,9 +14,13 @@
 - [x] Create src/agents_pub/personas/__init__.py
 - [x] Create src/agents_pub/personas/models.py (data classes)
 - [x] Create src/agents_pub/personas/loader.py (load persona configs)
+  - [x] Portable path resolution using importlib.resources
+  - [x] JSON Schema validation (fail-fast on malformed configs)
+  - [x] Persona inheritance resolution with deep merge
 - [x] Create src/agents_pub/personas/generator.py (LLM summary generation)
 - [x] Create src/agents_pub/personas/validator.py (quality controls)
-- [x] Add comprehensive tests (74 total tests, all passing)
+- [x] Add comprehensive tests (87 total tests, all passing)
+- [x] Move persona data to src/agents_pub/data/ for package bundling
 - [ ] Add persona configuration files in personas/profiles/
 
 ### Phase 1.3: Summary Generation Pipeline

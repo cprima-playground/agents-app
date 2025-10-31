@@ -14,6 +14,7 @@ dependencies = [
     "typer>=0.9.0",            # CLI framework
     "rich>=13.0.0",            # Beautiful terminal output
     "markdown>=3.5.0",         # Markdown to HTML conversion
+    "jsonschema>=4.0.0",       # JSON Schema validation
 ]
 
 [project.optional-dependencies]

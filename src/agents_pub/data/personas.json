@@ -1,0 +1,339 @@
+{
+  "version": "0.1.0",
+  "personas": [
+    {
+      "id": "developer",
+      "name": "Developer",
+      "description": "Hands-on software engineer looking for code examples, implementation details, and technical patterns",
+      "enabled": true,
+      "priority": 1,
+      "output_format_version": "0.1",
+      "summarization": {
+        "approach": "extractive",
+        "style": "bullet_points",
+        "focus_areas": [
+          "code examples",
+          "implementation details",
+          "APIs and libraries",
+          "debugging techniques",
+          "best practices",
+          "common pitfalls"
+        ],
+        "detail_level": "comprehensive",
+        "max_length": 800
+      },
+      "tasks": [
+        "keypoints",
+        "code_samples",
+        "resources",
+        "action_items"
+      ],
+      "prompt_template": {
+        "system_prompt": "You are analyzing content for a hands-on software developer who needs practical, actionable information. Focus on code examples, implementation details, and technical patterns they can immediately apply.",
+        "extraction_prompt": "Extract all code examples, API usage patterns, implementation details, debugging techniques, and practical tips from this transcript. Include relevant timestamps for reference. Focus on concrete, actionable information.",
+        "synthesis_prompt": "Synthesize the extracted information into a concise summary for a developer. Organize by: 1) Key implementation patterns, 2) Code examples with context, 3) Tools and libraries mentioned, 4) Common pitfalls and solutions. Keep it practical and immediately applicable."
+      },
+      "quality_controls": {
+        "require_timestamps": true,
+        "min_facts": 5,
+        "max_hallucination_risk": "low",
+        "validation_rules": [
+          "Code examples must include language identifier",
+          "All technical terms must appear in source transcript"
+        ]
+      },
+      "taxonomy": {
+        "categories": [
+          "programming_language",
+          "framework",
+          "library",
+          "design_pattern",
+          "debugging",
+          "testing"
+        ],
+        "max_tags": 10,
+        "custom_vocabulary": [
+          "API",
+          "SDK",
+          "CLI",
+          "REST",
+          "GraphQL",
+          "async",
+          "concurrency"
+        ]
+      },
+      "output": {
+        "include_metadata": true,
+        "include_confidence": false,
+        "format": "markdown"
+      }
+    },
+    {
+      "id": "architect",
+      "name": "Architect",
+      "description": "System designer focused on architecture patterns, scalability, and high-level design decisions",
+      "enabled": true,
+      "priority": 2,
+      "output_format_version": "0.1",
+      "summarization": {
+        "approach": "abstractive",
+        "style": "structured",
+        "focus_areas": [
+          "system architecture",
+          "design patterns",
+          "scalability considerations",
+          "component interactions",
+          "tradeoffs and decisions",
+          "integration patterns"
+        ],
+        "detail_level": "moderate",
+        "max_length": 600
+      },
+      "tasks": [
+        "keypoints",
+        "architecture",
+        "resources"
+      ],
+      "prompt_template": {
+        "system_prompt": "You are analyzing content for a software architect who needs to understand system design, architecture patterns, and high-level technical decisions. Focus on structure, scalability, and the 'why' behind design choices.",
+        "extraction_prompt": "Extract information about system architecture, design patterns, component relationships, scalability considerations, and architectural tradeoffs. Include any diagrams or system descriptions. Note timestamps for major architectural concepts.",
+        "synthesis_prompt": "Create an architectural overview that captures: 1) System components and their relationships, 2) Key design patterns used, 3) Scalability and performance considerations, 4) Integration points and protocols, 5) Architectural tradeoffs discussed. Focus on the big picture and design rationale."
+      },
+      "quality_controls": {
+        "require_timestamps": true,
+        "min_facts": 4,
+        "max_hallucination_risk": "low",
+        "validation_rules": [
+          "Architecture diagrams must reference source material",
+          "Design patterns must use standard terminology"
+        ]
+      },
+      "taxonomy": {
+        "categories": [
+          "architecture_pattern",
+          "scalability",
+          "integration",
+          "protocol",
+          "component",
+          "design_principle"
+        ],
+        "max_tags": 8,
+        "custom_vocabulary": [
+          "microservices",
+          "monolith",
+          "event-driven",
+          "client-server",
+          "distributed",
+          "cloud-native"
+        ]
+      },
+      "output": {
+        "include_metadata": true,
+        "include_confidence": false,
+        "format": "markdown"
+      }
+    },
+    {
+      "id": "manager",
+      "name": "Manager",
+      "description": "Technical leader needing executive summary, team implications, and project planning insights",
+      "enabled": true,
+      "priority": 5,
+      "output_format_version": "0.1",
+      "summarization": {
+        "approach": "abstractive",
+        "style": "narrative",
+        "focus_areas": [
+          "business value",
+          "team implications",
+          "timeline and effort",
+          "risks and dependencies",
+          "resource requirements",
+          "strategic alignment"
+        ],
+        "detail_level": "minimal",
+        "max_length": 400
+      },
+      "tasks": [
+        "tl;dr",
+        "keypoints",
+        "action_items",
+        "timeline"
+      ],
+      "prompt_template": {
+        "system_prompt": "You are analyzing content for a technical manager who needs to understand business impact, team implications, and project planning aspects. Focus on what matters for decision-making and resource allocation.",
+        "extraction_prompt": "Extract information about business value, team impact, timeline estimates, resource requirements, risks, dependencies, and strategic considerations. Focus on what a manager needs to make informed decisions.",
+        "synthesis_prompt": "Create an executive summary covering: 1) What this means for the business/team, 2) Key decisions or actions needed, 3) Resource and timeline implications, 4) Risks and dependencies to manage, 5) Strategic fit and value proposition. Keep it concise and decision-focused."
+      },
+      "quality_controls": {
+        "require_timestamps": false,
+        "min_facts": 3,
+        "max_hallucination_risk": "medium",
+        "validation_rules": [
+          "Business impact statements must be grounded in content",
+          "Timeline estimates must be explicitly mentioned or clearly inferred"
+        ]
+      },
+      "taxonomy": {
+        "categories": [
+          "business_value",
+          "team_skill",
+          "project_phase",
+          "risk",
+          "dependency",
+          "investment"
+        ],
+        "max_tags": 6,
+        "custom_vocabulary": [
+          "ROI",
+          "velocity",
+          "capacity",
+          "milestone",
+          "blocker",
+          "stakeholder"
+        ]
+      },
+      "output": {
+        "include_metadata": true,
+        "include_confidence": false,
+        "format": "markdown"
+      }
+    },
+    {
+      "id": "technical_writer",
+      "name": "Technical Writer",
+      "description": "Documentation specialist focused on clarity, structure, and knowledge transfer",
+      "enabled": true,
+      "priority": 3,
+      "output_format_version": "0.1",
+      "summarization": {
+        "approach": "hybrid",
+        "style": "structured",
+        "focus_areas": [
+          "key concepts",
+          "terminology",
+          "step-by-step processes",
+          "examples and analogies",
+          "prerequisites",
+          "common questions"
+        ],
+        "detail_level": "comprehensive",
+        "max_length": 700
+      },
+      "tasks": [
+        "keypoints",
+        "glossary",
+        "qa",
+        "resources"
+      ],
+      "prompt_template": {
+        "system_prompt": "You are analyzing content for a technical writer who needs to create clear, structured documentation. Focus on concepts, terminology, processes, and how to explain things effectively.",
+        "extraction_prompt": "Extract key concepts, definitions, step-by-step processes, examples, analogies, prerequisites, and common questions. Note how concepts are explained and structured. Include timestamps for reference.",
+        "synthesis_prompt": "Create documentation-focused summary with: 1) Core concepts and definitions (glossary-style), 2) Step-by-step processes or workflows, 3) Key examples and analogies used, 4) Prerequisites and background knowledge needed, 5) FAQ-style common questions. Prioritize clarity and pedagogical structure."
+      },
+      "quality_controls": {
+        "require_timestamps": true,
+        "min_facts": 5,
+        "max_hallucination_risk": "low",
+        "validation_rules": [
+          "Definitions must be directly quoted or clearly paraphrased",
+          "Step sequences must match source material order",
+          "Examples must be accurately represented"
+        ]
+      },
+      "taxonomy": {
+        "categories": [
+          "concept",
+          "process",
+          "prerequisite",
+          "tool",
+          "terminology",
+          "documentation_type"
+        ],
+        "max_tags": 12,
+        "custom_vocabulary": [
+          "tutorial",
+          "guide",
+          "reference",
+          "how-to",
+          "overview",
+          "quickstart"
+        ]
+      },
+      "output": {
+        "include_metadata": true,
+        "include_confidence": false,
+        "format": "markdown"
+      }
+    },
+    {
+      "id": "learner",
+      "name": "Learner",
+      "description": "Student or newcomer seeking foundational understanding and learning path guidance",
+      "enabled": true,
+      "priority": 4,
+      "output_format_version": "0.1",
+      "summarization": {
+        "approach": "abstractive",
+        "style": "narrative",
+        "focus_areas": [
+          "core concepts",
+          "learning progression",
+          "foundational knowledge",
+          "real-world context",
+          "practice exercises",
+          "further learning"
+        ],
+        "detail_level": "moderate",
+        "max_length": 600
+      },
+      "tasks": [
+        "tl;dr",
+        "keypoints",
+        "qa",
+        "resources",
+        "glossary"
+      ],
+      "prompt_template": {
+        "system_prompt": "You are analyzing content for a learner who is new to the topic and needs foundational understanding. Focus on clear explanations, learning progression, and what they need to know to get started.",
+        "extraction_prompt": "Extract core concepts explained, foundational knowledge presented, learning progression or curriculum mentioned, real-world applications, practice opportunities, and resources for further learning. Note how complex topics are introduced and simplified.",
+        "synthesis_prompt": "Create a learner-friendly summary with: 1) What you'll learn (core topics covered), 2) Key concepts explained simply, 3) Why this matters (real-world context), 4) Learning path (what to study in order), 5) Next steps and resources. Use accessible language and emphasize understanding over exhaustive detail."
+      },
+      "quality_controls": {
+        "require_timestamps": true,
+        "min_facts": 4,
+        "max_hallucination_risk": "medium",
+        "validation_rules": [
+          "Explanations must be grounded in source content",
+          "Learning progression must reflect actual content flow",
+          "Avoid assuming prerequisite knowledge not mentioned"
+        ]
+      },
+      "taxonomy": {
+        "categories": [
+          "skill_level",
+          "topic_area",
+          "learning_resource",
+          "concept_difficulty",
+          "prerequisite",
+          "practice_type"
+        ],
+        "max_tags": 10,
+        "custom_vocabulary": [
+          "beginner",
+          "intermediate",
+          "foundation",
+          "introduction",
+          "basics",
+          "fundamentals",
+          "tutorial"
+        ]
+      },
+      "output": {
+        "include_metadata": true,
+        "include_confidence": false,
+        "format": "markdown"
+      }
+    }
+  ]
+}
