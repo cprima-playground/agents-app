@@ -1,0 +1,468 @@
+{
+  "command": "agents-pub",
+  "help": "Generate and publish persona-based content summaries from video transcripts.",
+  "params": [
+    {
+      "name": "verbose",
+      "opts": [
+        "--verbose",
+        "-v"
+      ],
+      "secondary_opts": [],
+      "param_type_name": "option",
+      "required": false,
+      "nargs": 1,
+      "help": "Enable verbose logging"
+    },
+    {
+      "name": "config",
+      "opts": [
+        "--config",
+        "-c"
+      ],
+      "secondary_opts": [],
+      "param_type_name": "option",
+      "required": false,
+      "nargs": 1,
+      "help": "Path to configuration file"
+    },
+    {
+      "name": "output_dir",
+      "opts": [
+        "--output-dir",
+        "-o"
+      ],
+      "secondary_opts": [],
+      "param_type_name": "option",
+      "required": false,
+      "nargs": 1,
+      "help": "Override default output directory"
+    },
+    {
+      "name": "version",
+      "opts": [
+        "--version"
+      ],
+      "secondary_opts": [],
+      "param_type_name": "option",
+      "required": false,
+      "nargs": 1,
+      "help": "Show version and exit"
+    }
+  ],
+  "children": [
+    {
+      "command": "agents-pub summarize",
+      "help": "Generate persona-based summaries from transcripts",
+      "params": [],
+      "children": [
+        {
+          "command": "agents-pub summarize generate",
+          "help": "Generate persona-based summaries from a transcript.\n\nUses OpenRouter API to generate summaries tailored to different personas\n(Developer, Architect, Manager, etc.) using a two-pass hierarchical approach.\n\nExample:\n    agents-pub summarize transcript.json\n    agents-pub summarize transcript.json --persona developer --persona architect",
+          "params": [
+            {
+              "name": "transcript",
+              "opts": [
+                "transcript"
+              ],
+              "secondary_opts": [],
+              "param_type_name": "argument",
+              "required": true,
+              "nargs": 1,
+              "help": "Path to transcript JSON file"
+            },
+            {
+              "name": "personas",
+              "opts": [
+                "--persona",
+                "-p"
+              ],
+              "secondary_opts": [],
+              "param_type_name": "option",
+              "required": false,
+              "nargs": 1,
+              "help": "Specific personas to generate (default: all enabled)"
+            },
+            {
+              "name": "output",
+              "opts": [
+                "--output",
+                "-o"
+              ],
+              "secondary_opts": [],
+              "param_type_name": "option",
+              "required": false,
+              "nargs": 1,
+              "help": "Output file path (default: workspace/summaries/summaries-{hash}.json)"
+            },
+            {
+              "name": "validate",
+              "opts": [
+                "--validate"
+              ],
+              "secondary_opts": [
+                "--no-validate"
+              ],
+              "param_type_name": "option",
+              "required": false,
+              "nargs": 1,
+              "help": "Run quality validation on generated summaries"
+            }
+          ],
+          "children": []
+        },
+        {
+          "command": "agents-pub summarize validate",
+          "help": "Validate existing summaries for quality.\n\nRuns validation checks: length, structure, grounding, citations.\n\nExample:\n    agents-pub summarize validate summaries.json --transcript transcript.json",
+          "params": [
+            {
+              "name": "summary_file",
+              "opts": [
+                "summary_file"
+              ],
+              "secondary_opts": [],
+              "param_type_name": "argument",
+              "required": true,
+              "nargs": 1,
+              "help": "Path to summaries JSON file"
+            },
+            {
+              "name": "transcript",
+              "opts": [
+                "--transcript",
+                "-t"
+              ],
+              "secondary_opts": [],
+              "param_type_name": "option",
+              "required": false,
+              "nargs": 1,
+              "help": "Original transcript for grounding validation"
+            }
+          ],
+          "children": []
+        }
+      ]
+    },
+    {
+      "command": "agents-pub build",
+      "help": "Generate HTML pages from summaries",
+      "params": [],
+      "children": [
+        {
+          "command": "agents-pub build pages",
+          "help": "Generate HTML pages from summary data.\n\nCreates publication-ready HTML with:\n- Embedded video player\n- Tabbed persona summaries\n- Full transcript view\n- Citation and metadata\n\nExample:\n    agents-pub build pages summaries.json\n    agents-pub build pages summaries.json --output custom-docs/",
+          "params": [
+            {
+              "name": "summary_file",
+              "opts": [
+                "summary_file"
+              ],
+              "secondary_opts": [],
+              "param_type_name": "argument",
+              "required": true,
+              "nargs": 1,
+              "help": "Path to summaries JSON file"
+            },
+            {
+              "name": "output_dir",
+              "opts": [
+                "--output",
+                "-o"
+              ],
+              "secondary_opts": [],
+              "param_type_name": "option",
+              "required": false,
+              "nargs": 1,
+              "help": "Output directory (default: docs/)"
+            },
+            {
+              "name": "template_dir",
+              "opts": [
+                "--templates",
+                "-t"
+              ],
+              "secondary_opts": [],
+              "param_type_name": "option",
+              "required": false,
+              "nargs": 1,
+              "help": "Custom template directory"
+            }
+          ],
+          "children": []
+        },
+        {
+          "command": "agents-pub build index",
+          "help": "Generate search index from built pages.\n\nCreates searchable index of all transcripts and summaries.\n\nExample:\n    agents-pub build index\n    agents-pub build index docs/ --output custom-index.json",
+          "params": [
+            {
+              "name": "docs_dir",
+              "opts": [
+                "docs_dir"
+              ],
+              "secondary_opts": [],
+              "param_type_name": "argument",
+              "required": false,
+              "nargs": 1,
+              "help": "Documentation directory to index"
+            },
+            {
+              "name": "output",
+              "opts": [
+                "--output",
+                "-o"
+              ],
+              "secondary_opts": [],
+              "param_type_name": "option",
+              "required": false,
+              "nargs": 1,
+              "help": "Output index file (default: docs/data/index.json)"
+            }
+          ],
+          "children": []
+        }
+      ]
+    },
+    {
+      "command": "agents-pub publish",
+      "help": "Full publication workflow orchestration",
+      "params": [],
+      "children": [
+        {
+          "command": "agents-pub publish workflow",
+          "help": "Run the complete publication workflow.\n\nExecutes the full pipeline:\n1. Extract transcript from source\n2. Generate persona summaries\n3. Build HTML pages\n4. Update search index\n\nSupports partial workflow with --skip-* flags for iterative development.\n\nExample:\n    agents-pub publish https://www.youtube.com/watch?v=VIDEO_ID\n    agents-pub publish transcript.json --skip-extract\n    agents-pub publish source --dry-run",
+          "params": [
+            {
+              "name": "source",
+              "opts": [
+                "source"
+              ],
+              "secondary_opts": [],
+              "param_type_name": "argument",
+              "required": true,
+              "nargs": 1,
+              "help": "Video URL or transcript file"
+            },
+            {
+              "name": "skip_extract",
+              "opts": [
+                "--skip-extract"
+              ],
+              "secondary_opts": [],
+              "param_type_name": "option",
+              "required": false,
+              "nargs": 1,
+              "help": "Skip extraction (use existing transcript)"
+            },
+            {
+              "name": "skip_summarize",
+              "opts": [
+                "--skip-summarize"
+              ],
+              "secondary_opts": [],
+              "param_type_name": "option",
+              "required": false,
+              "nargs": 1,
+              "help": "Skip summarization (use existing summaries)"
+            },
+            {
+              "name": "skip_build",
+              "opts": [
+                "--skip-build"
+              ],
+              "secondary_opts": [],
+              "param_type_name": "option",
+              "required": false,
+              "nargs": 1,
+              "help": "Skip HTML building"
+            },
+            {
+              "name": "dry_run",
+              "opts": [
+                "--dry-run"
+              ],
+              "secondary_opts": [],
+              "param_type_name": "option",
+              "required": false,
+              "nargs": 1,
+              "help": "Show what would be done without executing"
+            }
+          ],
+          "children": []
+        },
+        {
+          "command": "agents-pub publish batch",
+          "help": "Run publication workflow for multiple sources.\n\nProcess multiple videos in batch mode with optional parallelization.\n\nExample:\n    agents-pub publish batch sources.txt\n    agents-pub publish batch sources.txt --parallel 3",
+          "params": [
+            {
+              "name": "sources_file",
+              "opts": [
+                "sources_file"
+              ],
+              "secondary_opts": [],
+              "param_type_name": "argument",
+              "required": true,
+              "nargs": 1,
+              "help": "File containing list of sources (one per line)"
+            },
+            {
+              "name": "parallel",
+              "opts": [
+                "--parallel",
+                "-p"
+              ],
+              "secondary_opts": [],
+              "param_type_name": "option",
+              "required": false,
+              "nargs": 1,
+              "help": "Number of parallel workflows"
+            }
+          ],
+          "children": []
+        }
+      ]
+    },
+    {
+      "command": "agents-pub serve",
+      "help": "Local preview server for development",
+      "params": [],
+      "children": [
+        {
+          "command": "agents-pub serve start",
+          "help": "Start local HTTP server for preview.\n\nServes the docs/ directory for local development and preview.\nOptionally watches for file changes and reloads automatically.\n\nExample:\n    agents-pub serve\n    agents-pub serve --port 3000 --reload\n    agents-pub serve docs/ --no-open",
+          "params": [
+            {
+              "name": "docs_dir",
+              "opts": [
+                "docs_dir"
+              ],
+              "secondary_opts": [],
+              "param_type_name": "argument",
+              "required": false,
+              "nargs": 1,
+              "help": "Documentation directory to serve"
+            },
+            {
+              "name": "port",
+              "opts": [
+                "--port",
+                "-p"
+              ],
+              "secondary_opts": [],
+              "param_type_name": "option",
+              "required": false,
+              "nargs": 1,
+              "help": "Port to serve on"
+            },
+            {
+              "name": "host",
+              "opts": [
+                "--host",
+                "-h"
+              ],
+              "secondary_opts": [],
+              "param_type_name": "option",
+              "required": false,
+              "nargs": 1,
+              "help": "Host to bind to"
+            },
+            {
+              "name": "open_browser",
+              "opts": [
+                "--open"
+              ],
+              "secondary_opts": [
+                "--no-open"
+              ],
+              "param_type_name": "option",
+              "required": false,
+              "nargs": 1,
+              "help": "Open browser automatically"
+            },
+            {
+              "name": "reload",
+              "opts": [
+                "--reload"
+              ],
+              "secondary_opts": [],
+              "param_type_name": "option",
+              "required": false,
+              "nargs": 1,
+              "help": "Enable live reload on file changes"
+            }
+          ],
+          "children": []
+        }
+      ]
+    },
+    {
+      "command": "agents-pub config",
+      "help": "Configuration validation and management",
+      "params": [],
+      "children": [
+        {
+          "command": "agents-pub config validate",
+          "help": "Validate persona configuration.\n\nChecks persona configuration for:\n- JSON Schema compliance\n- Required fields\n- Inheritance chains\n- Circular references\n\nExample:\n    agents-pub config validate\n    agents-pub config validate --config custom-personas.json",
+          "params": [
+            {
+              "name": "config_file",
+              "opts": [
+                "--config",
+                "-c"
+              ],
+              "secondary_opts": [],
+              "param_type_name": "option",
+              "required": false,
+              "nargs": 1,
+              "help": "Persona config file to validate (default: bundled)"
+            },
+            {
+              "name": "schema",
+              "opts": [
+                "--schema"
+              ],
+              "secondary_opts": [
+                "--no-schema"
+              ],
+              "param_type_name": "option",
+              "required": false,
+              "nargs": 1,
+              "help": "Validate against JSON Schema"
+            }
+          ],
+          "children": []
+        },
+        {
+          "command": "agents-pub config show",
+          "help": "Show current configuration.\n\nDisplays loaded persona configurations with their settings.\n\nExample:\n    agents-pub config show\n    agents-pub config show --all",
+          "params": [
+            {
+              "name": "show_all",
+              "opts": [
+                "--all",
+                "-a"
+              ],
+              "secondary_opts": [],
+              "param_type_name": "option",
+              "required": false,
+              "nargs": 1,
+              "help": "Show all personas including disabled"
+            }
+          ],
+          "children": []
+        },
+        {
+          "command": "agents-pub config personas",
+          "help": "List available personas.\n\nShows all available persona IDs, names, and enabled status.\n\nExample:\n    agents-pub config personas",
+          "params": [],
+          "children": []
+        },
+        {
+          "command": "agents-pub config check",
+          "help": "Check environment and dependencies.\n\nVerifies:\n- Required environment variables (OPENROUTER_API_KEY)\n- Python version\n- Package dependencies\n- Configuration file accessibility\n\nExample:\n    agents-pub config check",
+          "params": [],
+          "children": []
+        }
+      ]
+    }
+  ]
+}

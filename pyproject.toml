@@ -1,31 +1,28 @@
 [project]
-name = "agents-pub"
-version = "0.0.0"
-requires-python = ">=3.12"
-description = "Local utilities for the agents-pub repo"
-packages = [
-    { include = "agents_pub", from = "src" }
-]
-dependencies = [
-    "openai>=1.0.0",           # OpenRouter uses OpenAI-compatible API
-    "jinja2>=3.1.0",           # Template engine for HTML generation
-    "pyyaml>=6.0.0",           # YAML parsing for config
-    "python-dotenv>=1.0.0",    # Environment variable management
-    "typer>=0.9.0",            # CLI framework
-    "rich>=13.0.0",            # Beautiful terminal output
-    "markdown>=3.5.0",         # Markdown to HTML conversion
-    "jsonschema>=4.0.0",       # JSON Schema validation
-]
-
-[project.optional-dependencies]
-dev = [
-    "pytest>=7.4.0",           # Testing framework
-    "pytest-cov>=4.1.0",       # Test coverage
+name = "cprima-forge.cli-manifest"
+version = "0.1.0"
+description = "Generate a manifest from Typer/Click CLIs."
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = ["click>=8.0"]
+classifiers = [
+    "Programming Language :: Python",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "License :: OSI Approved :: MIT License",
+    "Intended Audience :: Developers",
+    "Topic :: Software Development :: Documentation",
 ]
 
 [build-system]
-requires = ["hatchling"]
-build-backend = "hatchling.build"
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
 
-[tool.hatch.build.targets.wheel]
-packages = ["src/agents_pub"]
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -1,0 +1,47 @@
+- `agents-pub`: Generate and publish persona-based content summaries from video transcripts.
+  - *--verbose, -v*: Enable verbose logging
+  - *--config, -c*: Path to configuration file
+  - *--output-dir, -o*: Override default output directory
+  - *--version*: Show version and exit
+  - `agents-pub summarize`: Generate persona-based summaries from transcripts
+    - `agents-pub summarize generate`: Generate persona-based summaries from a transcript.
+      - *transcript*: Path to transcript JSON file
+      - *--persona, -p*: Specific personas to generate (default: all enabled)
+      - *--output, -o*: Output file path (default: workspace/summaries/summaries-{hash}.json)
+      - *--validate, --no-validate*: Run quality validation on generated summaries
+    - `agents-pub summarize validate`: Validate existing summaries for quality.
+      - *summary_file*: Path to summaries JSON file
+      - *--transcript, -t*: Original transcript for grounding validation
+  - `agents-pub build`: Generate HTML pages from summaries
+    - `agents-pub build pages`: Generate HTML pages from summary data.
+      - *summary_file*: Path to summaries JSON file
+      - *--output, -o*: Output directory (default: docs/)
+      - *--templates, -t*: Custom template directory
+    - `agents-pub build index`: Generate search index from built pages.
+      - *docs_dir*: Documentation directory to index
+      - *--output, -o*: Output index file (default: docs/data/index.json)
+  - `agents-pub publish`: Full publication workflow orchestration
+    - `agents-pub publish workflow`: Run the complete publication workflow.
+      - *source*: Video URL or transcript file
+      - *--skip-extract*: Skip extraction (use existing transcript)
+      - *--skip-summarize*: Skip summarization (use existing summaries)
+      - *--skip-build*: Skip HTML building
+      - *--dry-run*: Show what would be done without executing
+    - `agents-pub publish batch`: Run publication workflow for multiple sources.
+      - *sources_file*: File containing list of sources (one per line)
+      - *--parallel, -p*: Number of parallel workflows
+  - `agents-pub serve`: Local preview server for development
+    - `agents-pub serve start`: Start local HTTP server for preview.
+      - *docs_dir*: Documentation directory to serve
+      - *--port, -p*: Port to serve on
+      - *--host, -h*: Host to bind to
+      - *--open, --no-open*: Open browser automatically
+      - *--reload*: Enable live reload on file changes
+  - `agents-pub config`: Configuration validation and management
+    - `agents-pub config validate`: Validate persona configuration.
+      - *--config, -c*: Persona config file to validate (default: bundled)
+      - *--schema, --no-schema*: Validate against JSON Schema
+    - `agents-pub config show`: Show current configuration.
+      - *--all, -a*: Show all personas including disabled
+    - `agents-pub config personas`: List available personas.
+    - `agents-pub config check`: Check environment and dependencies.

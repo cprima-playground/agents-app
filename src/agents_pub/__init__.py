@@ -1,5 +1,7 @@
 """agents-pub: Local utilities for the agents-pub repository."""
 
+__version__ = "0.1.0"
+
 from .transcript_utils import (
     build_llm_input,
     build_llm_input_from_transcript,
@@ -45,4 +47,5 @@ __all__ = [
     "GenerationConfig",
     "ExtractionResult",
     "ValidationResult",
+    "__version__",
 ]
