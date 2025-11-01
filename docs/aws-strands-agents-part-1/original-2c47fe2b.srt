@@ -1,0 +1,476 @@
+1
+00:00:00,160 --> 00:00:04,400
+Hey there everyone, I am Random and
+
+2
+00:00:02,320 --> 00:00:07,120
+today I'm going to show you how you can
+
+3
+00:00:04,400 --> 00:00:09,519
+build your first AI agent with AWS
+
+4
+00:00:07,120 --> 00:00:11,759
+stands agent SDK. So if you don't know
+
+5
+00:00:09,519 --> 00:00:14,160
+what is stands AWS recently launched
+
+6
+00:00:11,759 --> 00:00:16,480
+their own agent SDK with which you can
+
+7
+00:00:14,160 --> 00:00:18,560
+easily ship production ready multi- aent
+
+8
+00:00:16,480 --> 00:00:20,400
+applications with a few lines of before
+
+9
+00:00:18,560 --> 00:00:23,039
+moving forward let's go to the core
+
+10
+00:00:20,400 --> 00:00:25,359
+concept of the stands agent SDK. So
+
+11
+00:00:23,039 --> 00:00:27,920
+let's go to our excal drop. So the core
+
+12
+00:00:25,359 --> 00:00:30,640
+concept is the agent loop. So here first
+
+13
+00:00:27,920 --> 00:00:33,520
+user passes the query then the agent
+
+14
+00:00:30,640 --> 00:00:35,840
+exit first invokes the model and then
+
+15
+00:00:33,520 --> 00:00:38,559
+based on the query it decides whether to
+
+16
+00:00:35,840 --> 00:00:41,200
+call the tool or not and then based on
+
+17
+00:00:38,559 --> 00:00:43,600
+that it executes the tool and gets the
+
+18
+00:00:41,200 --> 00:00:46,079
+results and then reasons it and finally
+
+19
+00:00:43,600 --> 00:00:48,879
+it generates a response. So that is one
+
+20
+00:00:46,079 --> 00:00:52,480
+of the core concept of stands agent SDK.
+
+21
+00:00:48,879 --> 00:00:54,960
+So awesome. Now we will go to our VS
+
+22
+00:00:52,480 --> 00:00:56,800
+code and start building it. I have
+
+23
+00:00:54,960 --> 00:01:00,079
+opened my VS code. Now I will just
+
+24
+00:00:56,800 --> 00:01:02,480
+initialize the project using UV. So it
+
+25
+00:01:00,079 --> 00:01:06,520
+has initialized the project. Now we will
+
+26
+00:01:02,480 --> 00:01:06,520
+add the required packages.
+
+27
+00:01:13,280 --> 00:01:18,880
+Awesome. Now the requirements are done.
+
+28
+00:01:15,760 --> 00:01:21,280
+Now let's minimize this and go to our
+
+29
+00:01:18,880 --> 00:01:23,280
+main.py file. So this will be the entry
+
+30
+00:01:21,280 --> 00:01:25,520
+point for our agents and we'll write the
+
+31
+00:01:23,280 --> 00:01:28,240
+whole logic here. So first let me clear
+
+32
+00:01:25,520 --> 00:01:30,320
+it and import the packages that we
+
+33
+00:01:28,240 --> 00:01:33,920
+needed.
+
+34
+00:01:30,320 --> 00:01:37,119
+Awesome. So now we will add the prompt
+
+35
+00:01:33,920 --> 00:01:40,400
+for our agent. So let me just remove the
+
+36
+00:01:37,119 --> 00:01:42,159
+sidebar and increase the font a bit. So
+
+37
+00:01:40,400 --> 00:01:46,799
+we will be building an weather report
+
+38
+00:01:42,159 --> 00:01:48,960
+agent. So let me add the prompt here.
+
+39
+00:01:46,799 --> 00:01:50,880
+Okay. So I have added the prompt here.
+
+40
+00:01:48,960 --> 00:01:53,119
+So as you can see here it breaks the
+
+41
+00:01:50,880 --> 00:01:55,600
+HTTP request with the national weather
+
+42
+00:01:53,119 --> 00:01:57,360
+service API. It process and display the
+
+43
+00:01:55,600 --> 00:01:59,840
+weather forecast data. So based on your
+
+44
+00:01:57,360 --> 00:02:02,159
+use case you can change the prompt here.
+
+45
+00:01:59,840 --> 00:02:04,640
+So next up we'll be adding our model. So
+
+46
+00:02:02,159 --> 00:02:07,119
+for the model part we'll be using NBSI
+
+47
+00:02:04,640 --> 00:02:08,879
+studio models via light. You can use
+
+48
+00:02:07,119 --> 00:02:10,879
+different model provider as per your
+
+49
+00:02:08,879 --> 00:02:13,599
+need. So we will be using the deepc
+
+50
+00:02:10,879 --> 00:02:15,920
+model provided by NSI studio. If you
+
+51
+00:02:13,599 --> 00:02:17,440
+don't know about Navia CI studio, Navia
+
+52
+00:02:15,920 --> 00:02:19,760
+CI studio provides state-of-the-art
+
+53
+00:02:17,440 --> 00:02:22,319
+opensource model. You can find models
+
+54
+00:02:19,760 --> 00:02:24,879
+from DFCR13.
+
+55
+00:02:22,319 --> 00:02:26,959
+You can also find embedding models, text
+
+56
+00:02:24,879 --> 00:02:29,120
+image model, vision models and a lot
+
+57
+00:02:26,959 --> 00:02:30,959
+more. So if you're building AI agents,
+
+58
+00:02:29,120 --> 00:02:32,560
+you should definitely give it a try. So
+
+59
+00:02:30,959 --> 00:02:35,760
+as I have mentioned before for this
+
+60
+00:02:32,560 --> 00:02:38,319
+project, I am using D6V3 model. You can
+
+61
+00:02:35,760 --> 00:02:41,120
+use different models as well. Now let's
+
+62
+00:02:38,319 --> 00:02:43,760
+get back to our VS code.
+
+63
+00:02:41,120 --> 00:02:45,760
+So we have configured our model. I have
+
+64
+00:02:43,760 --> 00:02:47,440
+added all the params, the max tokens,
+
+65
+00:02:45,760 --> 00:02:49,440
+the temperatures. You can change it
+
+66
+00:02:47,440 --> 00:02:52,640
+based on your use case. Now we will
+
+67
+00:02:49,440 --> 00:02:55,040
+define the weather agent. So here we are
+
+68
+00:02:52,640 --> 00:02:57,840
+passing the system prompt as the weather
+
+69
+00:02:55,040 --> 00:02:59,920
+system prompt. The tools is the HTTP
+
+70
+00:02:57,840 --> 00:03:02,080
+request tool that will request the
+
+71
+00:02:59,920 --> 00:03:04,080
+weather forecast API and get all the
+
+72
+00:03:02,080 --> 00:03:06,480
+results. And we are just passing the
+
+73
+00:03:04,080 --> 00:03:09,280
+lightm model that we have just defined
+
+74
+00:03:06,480 --> 00:03:11,519
+here. Now we will just pass the query
+
+75
+00:03:09,280 --> 00:03:13,360
+and print the response. So for this
+
+76
+00:03:11,519 --> 00:03:15,599
+example we'll be asking it to compare
+
+77
+00:03:13,360 --> 00:03:17,280
+the temperature in New York and Chicago
+
+78
+00:03:15,599 --> 00:03:20,000
+this weekend and it will print the
+
+79
+00:03:17,280 --> 00:03:22,640
+result. Now we will add our Navius API
+
+80
+00:03:20,000 --> 00:03:25,519
+keys and we are good to go. So for that
+
+81
+00:03:22,640 --> 00:03:28,239
+you can go to this get API section. You
+
+82
+00:03:25,519 --> 00:03:30,000
+can create API key
+
+83
+00:03:28,239 --> 00:03:32,239
+and
+
+84
+00:03:30,000 --> 00:03:34,080
+you'll get the API key here. I will copy
+
+85
+00:03:32,239 --> 00:03:37,680
+it
+
+86
+00:03:34,080 --> 00:03:40,799
+and paste it to my VS code.
+
+87
+00:03:37,680 --> 00:03:43,680
+go to our env file and that's it. Now we
+
+88
+00:03:40,799 --> 00:03:49,680
+will just run it. So let me open my
+
+89
+00:03:43,680 --> 00:03:51,519
+terminal uv run main. py.
+
+90
+00:03:49,680 --> 00:03:53,840
+As you can see here it is doing the tool
+
+91
+00:03:51,519 --> 00:03:57,120
+calling here the http request tool that
+
+92
+00:03:53,840 --> 00:03:59,280
+it has and it is doing multiple tool
+
+93
+00:03:57,120 --> 00:04:03,200
+calling and it has started generating
+
+94
+00:03:59,280 --> 00:04:07,040
+the response here. As you can see here
+
+95
+00:04:03,200 --> 00:04:09,120
+on Saturday 26th July the daytime high,
+
+96
+00:04:07,040 --> 00:04:11,920
+nighttime low and all these things are
+
+97
+00:04:09,120 --> 00:04:16,120
+mentioned here. So you can use it on
+
+98
+00:04:11,920 --> 00:04:16,120
+different use cases as well.
+
+99
+00:04:16,239 --> 00:04:20,880
+Awesome. So our first agent is up and
+
+100
+00:04:18,320 --> 00:04:23,120
+running. Now you can create more complex
+
+101
+00:04:20,880 --> 00:04:25,360
+agentic workflows or you can also use
+
+102
+00:04:23,120 --> 00:04:27,680
+MCP tools within it and in the next
+
+103
+00:04:25,360 --> 00:04:30,720
+videos I will be covering those. Also
+
+104
+00:04:27,680 --> 00:04:33,520
+the code is public. You can find them at
+
+105
+00:04:30,720 --> 00:04:37,199
+them 200/ awesome apps. All you have to
+
+106
+00:04:33,520 --> 00:04:40,000
+do is go to this starter agents and then
+
+107
+00:04:37,199 --> 00:04:42,720
+you will find an AWS standarter and when
+
+108
+00:04:40,000 --> 00:04:44,800
+you will get all the code here, all the
+
+109
+00:04:42,720 --> 00:04:46,560
+code here also if you're building
+
+110
+00:04:44,800 --> 00:04:48,240
+agents, you can contribute to this
+
+111
+00:04:46,560 --> 00:04:50,320
+project. We are actively looking for
+
+112
+00:04:48,240 --> 00:04:52,240
+contributors. So you can create a pull
+
+113
+00:04:50,320 --> 00:04:54,240
+request and share your projects. We'll
+
+114
+00:04:52,240 --> 00:04:55,840
+be more than happy to add them up. If
+
+115
+00:04:54,240 --> 00:04:58,080
+you like this project, do give it a
+
+116
+00:04:55,840 --> 00:05:00,240
+start. This motivates me a lot to create
+
+117
+00:04:58,080 --> 00:05:01,759
+more projects like this. And thanks a
+
+118
+00:05:00,240 --> 00:05:05,680
+lot for watching this video till the
+
+119
+00:05:01,759 --> 00:05:05,680
+end. I will see you in the next video.
+

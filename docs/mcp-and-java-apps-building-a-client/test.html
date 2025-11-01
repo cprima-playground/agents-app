@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Thumbnail with original badges</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+body{
+  margin:0;
+  background:#002b36;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  min-height:100vh;
+}
+.thumb{
+  position:relative;
+  width:720px;
+  border-radius:16px;
+  overflow:hidden;
+  box-shadow:0 14px 40px rgba(0,0,0,.35);
+}
+.thumb img{display:block;width:100%;}
+
+/* base badge = YOUR SHAPE, not modified */
+.badge{
+  position:absolute;
+  right:-12px;          /* tuck into corner */
+  width:150px;          /* scaled down from 216 */
+  transform:scale(.72); /* keep proportions */
+  transform-origin:top right;
+  font-family:"Montserrat",sans-serif;
+  color:#fdf6e3;
+}
+.badge svg{
+  width:100%;
+  height:auto;
+  display:block;
+}
+.badge .title{
+  position:absolute;
+  top:-20px;
+  left:0;
+  right:0;
+  text-align:center;
+  padding:12px 0 10px;
+  font-weight:700;
+  font-size:.7rem;
+  letter-spacing:.04em;
+  text-transform:uppercase;
+  border-radius:8px 8px 0 0;
+}
+.badge .subtitle{
+  position:absolute;
+  top:65px;
+  left:0;
+  right:0;
+  text-align:center;
+  font-size:.6rem;
+  text-transform:uppercase;
+  font-family:"Fjalla One",sans-serif;
+}
+.badge .subtitle:after{
+  content:"★ ★ ★";
+  display:block;
+  font-size:.4em;
+  margin-top:8px;
+  transition:word-spacing .25s;
+}
+.badge:hover .subtitle:after{word-spacing:16px;}
+
+/* transcript = solarized orange */
+.badge.transcript .title{
+  background:#cb4b16;
+}
+.badge.transcript .subtitle:after{
+  color:#cb4b16;
+}
+
+/* summary = solarized yellow */
+.badge.summary{
+  top:88px;   /* under first; adjust as needed */
+}
+.badge.summary .title{
+  background:#b58900;
+}
+.badge.summary .subtitle:after{
+  color:#b58900;
+}
+</style>
+</head>
+<body>
+  <div class="thumb">
+    <img src="thumbnail-7f6232a7.jpg" alt="video thumbnail">
+    <div class="badge transcript">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 216 232">
+        <path fill="#073642" d="M207,0C171.827,0.001,43.875,0.004,9.003,0c-5.619-0.001-9,3.514-9,9c0,28.23-0.006,151.375,0,169
+          c0.005,13.875,94.499,54,107.999,54S216,191.57,216,178V9C216,3.298,212.732,0,207,0z"/>
+      </svg>
+      <p class="title">TRANSCRIPT</p>
+      <p class="subtitle">full capture</p>
+    </div>
+
+    <div class="badge summary">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 216 232">
+        <path fill="#073642" d="M207,0C171.827,0.001,43.875,0.004,9.003,0c-5.619-0.001-9,3.514-9,9c0,28.23-0.006,151.375,0,169
+          c0.005,13.875,94.499,54,107.999,54S216,191.57,216,178V9C216,3.298,212.732,0,207,0z"/>
+      </svg>
+      <p class="title">SUMMARY</p>
+      <p class="subtitle">essence</p>
+    </div>
+  </div>
+</body>
+</html>

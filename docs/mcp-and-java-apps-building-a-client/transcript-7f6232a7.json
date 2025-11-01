@@ -1,0 +1,1442 @@
+{
+  "metadata": null,
+  "citations": null,
+  "subtitles": [
+    {
+      "index": 1,
+      "start": 0.0,
+      "end": 7.6,
+      "content": "[Music]"
+    },
+    {
+      "index": 2,
+      "start": 3.76,
+      "end": 9.44,
+      "content": "H, what do I want to order today?"
+    },
+    {
+      "index": 3,
+      "start": 7.6,
+      "end": 13.44,
+      "content": "A barista can only make the perfect"
+    },
+    {
+      "index": 4,
+      "start": 9.44,
+      "end": 16.4,
+      "content": "coffee, but only if someone orders. And"
+    },
+    {
+      "index": 5,
+      "start": 13.44,
+      "end": 19.6,
+      "content": "that's the client's role. They ask and"
+    },
+    {
+      "index": 6,
+      "start": 16.4,
+      "end": 22.08,
+      "content": "the server responds. Hi, I'm Ian and I'm"
+    },
+    {
+      "index": 7,
+      "start": 19.6,
+      "end": 24.64,
+      "content": "a cloud advocate here at Microsoft. And"
+    },
+    {
+      "index": 8,
+      "start": 22.08,
+      "end": 27.359,
+      "content": "I really love this part because once you"
+    },
+    {
+      "index": 9,
+      "start": 24.64,
+      "end": 30.64,
+      "content": "grasp the client side, you see how"
+    },
+    {
+      "index": 10,
+      "start": 27.359,
+      "end": 33.68,
+      "content": "developers, not just systems, drive the"
+    },
+    {
+      "index": 11,
+      "start": 30.64,
+      "end": 35.92,
+      "content": "interaction. Clients are where user"
+    },
+    {
+      "index": 12,
+      "start": 33.68,
+      "end": 38.879,
+      "content": "needs get translated into actual"
+    },
+    {
+      "index": 13,
+      "start": 35.92,
+      "end": 42.079,
+      "content": "requests. And that's what makes client"
+    },
+    {
+      "index": 14,
+      "start": 38.879,
+      "end": 44.879,
+      "content": "server architectures so powerful."
+    },
+    {
+      "index": 15,
+      "start": 42.079,
+      "end": 47.36,
+      "content": "Joining me today are Sandra and Bruno,"
+    },
+    {
+      "index": 16,
+      "start": 44.879,
+      "end": 50.239,
+      "content": "who are a powerful team. They're going"
+    },
+    {
+      "index": 17,
+      "start": 47.36,
+      "end": 52.079,
+      "content": "to be showing us how MCP clients work,"
+    },
+    {
+      "index": 18,
+      "start": 50.239,
+      "end": 56.0,
+      "content": "how they make the requests that bring"
+    },
+    {
+      "index": 19,
+      "start": 52.079,
+      "end": 60.079,
+      "content": "everything to life. Guys, take it away."
+    },
+    {
+      "index": 20,
+      "start": 56.0,
+      "end": 62.719,
+      "content": ">> Thanks, Aan. Welcome. So, Bruno, last"
+    },
+    {
+      "index": 21,
+      "start": 60.079,
+      "end": 65.119,
+      "content": "episode we just created an MCP server."
+    },
+    {
+      "index": 22,
+      "start": 62.719,
+      "end": 68.32,
+      "content": "Now, I would love to see how I can use"
+    },
+    {
+      "index": 23,
+      "start": 65.119,
+      "end": 72.159,
+      "content": "this MCP server as a developer using for"
+    },
+    {
+      "index": 24,
+      "start": 68.32,
+      "end": 74.159,
+      "content": "instance VS Code with its GitHub copilot"
+    },
+    {
+      "index": 25,
+      "start": 72.159,
+      "end": 76.799,
+      "content": "integration. And then afterwards, why"
+    },
+    {
+      "index": 26,
+      "start": 74.159,
+      "end": 78.799,
+      "content": "don't we also create an client? As a"
+    },
+    {
+      "index": 27,
+      "start": 76.799,
+      "end": 81.2,
+      "content": "Java developer, I would love to see this"
+    },
+    {
+      "index": 28,
+      "start": 78.799,
+      "end": 83.759,
+      "content": "using lang chain forj."
+    },
+    {
+      "index": 29,
+      "start": 81.2,
+      "end": 86.24,
+      "content": ">> Yeah, absolutely. So, we we did"
+    },
+    {
+      "index": 30,
+      "start": 83.759,
+      "end": 89.52,
+      "content": "implement a server that lists uh species"
+    },
+    {
+      "index": 31,
+      "start": 86.24,
+      "end": 94.24,
+      "content": "of monkeys and we can we can access this"
+    },
+    {
+      "index": 32,
+      "start": 89.52,
+      "end": 96.72,
+      "content": "tool in different ways. We can use uh"
+    },
+    {
+      "index": 33,
+      "start": 94.24,
+      "end": 100.159,
+      "content": "we can use the"
+    },
+    {
+      "index": 34,
+      "start": 96.72,
+      "end": 102.56,
+      "content": "inspector for MCP which is this project"
+    },
+    {
+      "index": 35,
+      "start": 100.159,
+      "end": 106.0,
+      "content": "here model context protocol/insspector"
+    },
+    {
+      "index": 36,
+      "start": 102.56,
+      "end": 108.399,
+      "content": "in npm. This gives us a very easy way to"
+    },
+    {
+      "index": 37,
+      "start": 106.0,
+      "end": 110.24,
+      "content": "test. This is an MCP client at the end"
+    },
+    {
+      "index": 38,
+      "start": 108.399,
+      "end": 113.04,
+      "content": "of the day and it's good for testing an"
+    },
+    {
+      "index": 39,
+      "start": 110.24,
+      "end": 115.92,
+      "content": "MCP server. So I put the URL here of my"
+    },
+    {
+      "index": 40,
+      "start": 113.04,
+      "end": 118.399,
+      "content": "MCP server. I hit connect. I can list"
+    },
+    {
+      "index": 41,
+      "start": 115.92,
+      "end": 120.479,
+      "content": "the MCP tools available on this server"
+    },
+    {
+      "index": 42,
+      "start": 118.399,
+      "end": 122.799,
+      "content": "and I can trigger them. So here I'm"
+    },
+    {
+      "index": 43,
+      "start": 120.479,
+      "end": 125.84,
+      "content": "going to trigger the list monkey species"
+    },
+    {
+      "index": 44,
+      "start": 122.799,
+      "end": 128.319,
+      "content": "and I can run this tool. I got a list of"
+    },
+    {
+      "index": 45,
+      "start": 125.84,
+      "end": 131.599,
+      "content": "11 total species. I can make other calls"
+    },
+    {
+      "index": 46,
+      "start": 128.319,
+      "end": 134.4,
+      "content": "like get uh random species. It just"
+    },
+    {
+      "index": 47,
+      "start": 131.599,
+      "end": 136.879,
+      "content": "returns one and all the data. But this"
+    },
+    {
+      "index": 48,
+      "start": 134.4,
+      "end": 139.2,
+      "content": "is just an inspector tool. I I what I"
+    },
+    {
+      "index": 49,
+      "start": 136.879,
+      "end": 142.0,
+      "content": "really want is to get this MCP server"
+    },
+    {
+      "index": 50,
+      "start": 139.2,
+      "end": 144.48,
+      "content": "available in a in an environment that is"
+    },
+    {
+      "index": 51,
+      "start": 142.0,
+      "end": 146.959,
+      "content": "actually useful as part of my flow when"
+    },
+    {
+      "index": 52,
+      "start": 144.48,
+      "end": 150.8,
+      "content": "interacting with AI. So what we're going"
+    },
+    {
+      "index": 53,
+      "start": 146.959,
+      "end": 152.8,
+      "content": "to do is configure this MCP server u on"
+    },
+    {
+      "index": 54,
+      "start": 150.8,
+      "end": 155.2,
+      "content": "Visual Studio Code and then we're going"
+    },
+    {
+      "index": 55,
+      "start": 152.8,
+      "end": 157.84,
+      "content": "to implement an actual Java application"
+    },
+    {
+      "index": 56,
+      "start": 155.2,
+      "end": 160.879,
+      "content": "that uses this MCP client as part of an"
+    },
+    {
+      "index": 57,
+      "start": 157.84,
+      "end": 162.959,
+      "content": "agentic flow. If you are curious about"
+    },
+    {
+      "index": 58,
+      "start": 160.879,
+      "end": 165.92,
+      "content": "how to do these things, it's all part of"
+    },
+    {
+      "index": 59,
+      "start": 162.959,
+      "end": 169.519,
+      "content": "the repo let's learn MCP Java on on"
+    },
+    {
+      "index": 60,
+      "start": 165.92,
+      "end": 171.36,
+      "content": "GitHub um on the Microsoft organization."
+    },
+    {
+      "index": 61,
+      "start": 169.519,
+      "end": 173.599,
+      "content": "So let's look into Visual Studio Code"
+    },
+    {
+      "index": 62,
+      "start": 171.36,
+      "end": 176.4,
+      "content": "first. When I when I ask Visual Studio"
+    },
+    {
+      "index": 63,
+      "start": 173.599,
+      "end": 178.08,
+      "content": "Code, let's use the ask mode. And we're"
+    },
+    {
+      "index": 64,
+      "start": 176.4,
+      "end": 181.84,
+      "content": "gonna"
+    },
+    {
+      "index": 65,
+      "start": 178.08,
+      "end": 185.519,
+      "content": "we're gonna use the ask mode for give me"
+    },
+    {
+      "index": 66,
+      "start": 181.84,
+      "end": 188.64,
+      "content": "uh uh three species"
+    },
+    {
+      "index": 67,
+      "start": 185.519,
+      "end": 191.92,
+      "content": "of monkeys."
+    },
+    {
+      "index": 68,
+      "start": 188.64,
+      "end": 194.8,
+      "content": "And right now it doesn't have the that"
+    },
+    {
+      "index": 69,
+      "start": 191.92,
+      "end": 197.04,
+      "content": "MCP server configured as a as an MCP"
+    },
+    {
+      "index": 70,
+      "start": 194.8,
+      "end": 200.56,
+      "content": "server on on this environment. So it"
+    },
+    {
+      "index": 71,
+      "start": 197.04,
+      "end": 203.28,
+      "content": "came up with these options here uh resus"
+    },
+    {
+      "index": 72,
+      "start": 200.56,
+      "end": 205.599,
+      "content": "capu chain and how"
+    },
+    {
+      "index": 73,
+      "start": 203.28,
+      "end": 208.56,
+      "content": "these are probably coming from the"
+    },
+    {
+      "index": 74,
+      "start": 205.599,
+      "end": 211.28,
+      "content": "training model of uh son 4 which is the"
+    },
+    {
+      "index": 75,
+      "start": 208.56,
+      "end": 214.64,
+      "content": "model that I used for this interaction."
+    },
+    {
+      "index": 76,
+      "start": 211.28,
+      "end": 217.92,
+      "content": "So, let's add the actual MCP server that"
+    },
+    {
+      "index": 77,
+      "start": 214.64,
+      "end": 220.239,
+      "content": "you created for species. And let's go to"
+    },
+    {
+      "index": 78,
+      "start": 217.92,
+      "end": 223.84,
+      "content": "here. Add a server. And we're going to"
+    },
+    {
+      "index": 79,
+      "start": 220.239,
+      "end": 226.64,
+      "content": "do localhost"
+    },
+    {
+      "index": 80,
+      "start": 223.84,
+      "end": 228.799,
+      "content": "8080 MCP SSE."
+    },
+    {
+      "index": 81,
+      "start": 226.64,
+      "end": 230.4,
+      "content": ">> Yes."
+    },
+    {
+      "index": 82,
+      "start": 228.799,
+      "end": 231.92,
+      "content": ">> Yes. Is that correct?"
+    },
+    {
+      "index": 83,
+      "start": 230.4,
+      "end": 234.879,
+      "content": ">> Yeah, that was correct."
+    },
+    {
+      "index": 84,
+      "start": 231.92,
+      "end": 237.599,
+      "content": ">> All right. monkey species"
+    },
+    {
+      "index": 85,
+      "start": 234.879,
+      "end": 241.36,
+      "content": "MCP server"
+    },
+    {
+      "index": 86,
+      "start": 237.599,
+      "end": 243.12,
+      "content": "and um let's available on this workspace"
+    },
+    {
+      "index": 87,
+      "start": 241.36,
+      "end": 246.72,
+      "content": "only"
+    },
+    {
+      "index": 88,
+      "start": 243.12,
+      "end": 249.76,
+      "content": ">> and let's trust this MCP server."
+    },
+    {
+      "index": 89,
+      "start": 246.72,
+      "end": 252.239,
+      "content": "All right. So now we have in this"
+    },
+    {
+      "index": 90,
+      "start": 249.76,
+      "end": 254.799,
+      "content": "workspace in this project here which is"
+    },
+    {
+      "index": 91,
+      "start": 252.239,
+      "end": 257.28,
+      "content": "the which is the MCP client project. I'm"
+    },
+    {
+      "index": 92,
+      "start": 254.799,
+      "end": 260.56,
+      "content": "also configuring the the server as an"
+    },
+    {
+      "index": 93,
+      "start": 257.28,
+      "end": 262.72,
+      "content": "MCP server for these Visual Studio Code"
+    },
+    {
+      "index": 94,
+      "start": 260.56,
+      "end": 266.32,
+      "content": "environment and it already found four"
+    },
+    {
+      "index": 95,
+      "start": 262.72,
+      "end": 267.759,
+      "content": "tools as we can see here. So we can show"
+    },
+    {
+      "index": 96,
+      "start": 266.32,
+      "end": 271.199,
+      "content": "the output. Let's see if the output"
+    },
+    {
+      "index": 97,
+      "start": 267.759,
+      "end": 273.44,
+      "content": "shows something. Uh this is the login of"
+    },
+    {
+      "index": 98,
+      "start": 271.199,
+      "end": 276.32,
+      "content": "the Visual Studio Code client connecting"
+    },
+    {
+      "index": 99,
+      "start": 273.44,
+      "end": 279.28,
+      "content": "to that server. Okay. So now let's go"
+    },
+    {
+      "index": 100,
+      "start": 276.32,
+      "end": 282.16,
+      "content": "here and"
+    },
+    {
+      "index": 101,
+      "start": 279.28,
+      "end": 285.4,
+      "content": "let's ask"
+    },
+    {
+      "index": 102,
+      "start": 282.16,
+      "end": 285.4,
+      "content": "so nay"
+    },
+    {
+      "index": 103,
+      "start": 286.16,
+      "end": 291.12,
+      "content": "MCP resource. Oh, not MCP resources."
+    },
+    {
+      "index": 104,
+      "start": 288.479,
+      "end": 292.88,
+      "content": "Let's let's just ask the question again."
+    },
+    {
+      "index": 105,
+      "start": 291.12,
+      "end": 294.88,
+      "content": "Give me"
+    },
+    {
+      "index": 106,
+      "start": 292.88,
+      "end": 296.88,
+      "content": "uh three species of monkey. Let's see if"
+    },
+    {
+      "index": 107,
+      "start": 294.88,
+      "end": 300.24,
+      "content": "it let's see if it will connect to the"
+    },
+    {
+      "index": 108,
+      "start": 296.88,
+      "end": 302.88,
+      "content": "MCP server. It did not. It did not"
+    },
+    {
+      "index": 109,
+      "start": 300.24,
+      "end": 305.52,
+      "content": "because it's not in aentic mode. Let's"
+    },
+    {
+      "index": 110,
+      "start": 302.88,
+      "end": 310.08,
+      "content": "put in aentic mode."
+    },
+    {
+      "index": 111,
+      "start": 305.52,
+      "end": 312.96,
+      "content": "And let's make sure it's using"
+    },
+    {
+      "index": 112,
+      "start": 310.08,
+      "end": 316.32,
+      "content": "the MCP server for monkeys. And let's"
+    },
+    {
+      "index": 113,
+      "start": 312.96,
+      "end": 318.08,
+      "content": "click okay. Now I I did select I mean"
+    },
+    {
+      "index": 114,
+      "start": 316.32,
+      "end": 320.88,
+      "content": "all of the MCP servers in my environment"
+    },
+    {
+      "index": 115,
+      "start": 318.08,
+      "end": 322.96,
+      "content": "were selected. I I deselect all of them"
+    },
+    {
+      "index": 116,
+      "start": 320.88,
+      "end": 325.44,
+      "content": "and I only selected this one because I"
+    },
+    {
+      "index": 117,
+      "start": 322.96,
+      "end": 329.24,
+      "content": "don't want the LLM go trigger all the"
+    },
+    {
+      "index": 118,
+      "start": 325.44,
+      "end": 329.24,
+      "content": "other MCP servers."
+    },
+    {
+      "index": 119,
+      "start": 331.039,
+      "end": 334.96,
+      "content": "Cool. So now I'll get you three monkey"
+    },
+    {
+      "index": 120,
+      "start": 333.12,
+      "end": 336.96,
+      "content": "species using the available tools to"
+    },
+    {
+      "index": 121,
+      "start": 334.96,
+      "end": 338.96,
+      "content": "provide you with accurate information."
+    },
+    {
+      "index": 122,
+      "start": 336.96,
+      "end": 341.36,
+      "content": "Let's say it's a it's an MCP server with"
+    },
+    {
+      "index": 123,
+      "start": 338.96,
+      "end": 344.639,
+      "content": "accurate data, not just random training"
+    },
+    {
+      "index": 124,
+      "start": 341.36,
+      "end": 347.759,
+      "content": "models. Um, and then let's allow the"
+    },
+    {
+      "index": 125,
+      "start": 344.639,
+      "end": 350.56,
+      "content": "execution. So it did run uh it did run"
+    },
+    {
+      "index": 126,
+      "start": 347.759,
+      "end": 352.96,
+      "content": "list monkey species and it found one"
+    },
+    {
+      "index": 127,
+      "start": 350.56,
+      "end": 355.12,
+      "content": "species here, Spidey monkey. And let's"
+    },
+    {
+      "index": 128,
+      "start": 352.96,
+      "end": 357.199,
+      "content": "get the details for these species. And"
+    },
+    {
+      "index": 129,
+      "start": 355.12,
+      "end": 359.759,
+      "content": "let's get the details for this one and"
+    },
+    {
+      "index": 130,
+      "start": 357.199,
+      "end": 361.6,
+      "content": "for this one. So it got details for"
+    },
+    {
+      "index": 131,
+      "start": 359.759,
+      "end": 363.84,
+      "content": "three species. There you go. So, we have"
+    },
+    {
+      "index": 132,
+      "start": 361.6,
+      "end": 367.44,
+      "content": "the spider monkey, we have the Japanese"
+    },
+    {
+      "index": 133,
+      "start": 363.84,
+      "end": 369.44,
+      "content": "macac, and we have pro probosi's monkey."
+    },
+    {
+      "index": 134,
+      "start": 367.44,
+      "end": 371.759,
+      "content": "Great. These are actually coming from"
+    },
+    {
+      "index": 135,
+      "start": 369.44,
+      "end": 375.199,
+      "content": "the MCP server that we implemented"
+    },
+    {
+      "index": 136,
+      "start": 371.759,
+      "end": 376.88,
+      "content": "before uh as we can see uh in the source"
+    },
+    {
+      "index": 137,
+      "start": 375.199,
+      "end": 378.4,
+      "content": "code, which oh, we'll skip that part."
+    },
+    {
+      "index": 138,
+      "start": 376.88,
+      "end": 380.88,
+      "content": "You can go back to the video and watch"
+    },
+    {
+      "index": 139,
+      "start": 378.4,
+      "end": 382.8,
+      "content": "again. Now, what if I want to implement"
+    },
+    {
+      "index": 140,
+      "start": 380.88,
+      "end": 385.28,
+      "content": "an application that actually uh uh"
+    },
+    {
+      "index": 141,
+      "start": 382.8,
+      "end": 387.039,
+      "content": "integrates with the MCP server as well."
+    },
+    {
+      "index": 142,
+      "start": 385.28,
+      "end": 390.16,
+      "content": "So we have this code here that we"
+    },
+    {
+      "index": 143,
+      "start": 387.039,
+      "end": 392.88,
+      "content": "already wrote and it's a it's a an"
+    },
+    {
+      "index": 144,
+      "start": 390.16,
+      "end": 395.6,
+      "content": "application using lang J forj"
+    },
+    {
+      "index": 145,
+      "start": 392.88,
+      "end": 398.16,
+      "content": "and it has a chat model uh it has a"
+    },
+    {
+      "index": 146,
+      "start": 395.6,
+      "end": 402.24,
+      "content": "system message you have this chat"
+    },
+    {
+      "index": 147,
+      "start": 398.16,
+      "end": 405.039,
+      "content": "interaction with with the uh um with the"
+    },
+    {
+      "index": 148,
+      "start": 402.24,
+      "end": 406.72,
+      "content": "application we have an open AI key but"
+    },
+    {
+      "index": 149,
+      "start": 405.039,
+      "end": 410.4,
+      "content": "we're going to actually use the local"
+    },
+    {
+      "index": 150,
+      "start": 406.72,
+      "end": 413.039,
+      "content": "large language model for this example we"
+    },
+    {
+      "index": 151,
+      "start": 410.4,
+      "end": 416.24,
+      "content": "have up and running to have an e-memory"
+    },
+    {
+      "index": 152,
+      "start": 413.039,
+      "end": 418.8,
+      "content": "chat memory store And we're going to"
+    },
+    {
+      "index": 153,
+      "start": 416.24,
+      "end": 420.319,
+      "content": "have tools. So for the tools, we're"
+    },
+    {
+      "index": 154,
+      "start": 418.8,
+      "end": 422.08,
+      "content": "going to use the MCP server that we"
+    },
+    {
+      "index": 155,
+      "start": 420.319,
+      "end": 424.479,
+      "content": "configured that we implemented. It's up"
+    },
+    {
+      "index": 156,
+      "start": 422.08,
+      "end": 426.4,
+      "content": "and running. And here's the MCP.json"
+    },
+    {
+      "index": 157,
+      "start": 424.479,
+      "end": 430.08,
+      "content": "file configured. We're going to use this"
+    },
+    {
+      "index": 158,
+      "start": 426.4,
+      "end": 433.039,
+      "content": "MCPJSON file for this Java application."
+    },
+    {
+      "index": 159,
+      "start": 430.08,
+      "end": 437.12,
+      "content": "So when we run this application,"
+    },
+    {
+      "index": 160,
+      "start": 433.039,
+      "end": 439.759,
+      "content": "what we are doing here is combining"
+    },
+    {
+      "index": 161,
+      "start": 437.12,
+      "end": 442.16,
+      "content": "implementation of a chat service with a"
+    },
+    {
+      "index": 162,
+      "start": 439.759,
+      "end": 445.16,
+      "content": "provider and with a model. the chat"
+    },
+    {
+      "index": 163,
+      "start": 442.16,
+      "end": 445.16,
+      "content": "service."
+    },
+    {
+      "index": 164,
+      "start": 445.599,
+      "end": 451.12,
+      "content": "Here we add in this AI services builder."
+    },
+    {
+      "index": 165,
+      "start": 448.8,
+      "end": 452.479,
+      "content": "We have a bot which is a chatbot. We're"
+    },
+    {
+      "index": 166,
+      "start": 451.12,
+      "end": 454.479,
+      "content": "going to use a chat model which is going"
+    },
+    {
+      "index": 167,
+      "start": 452.479,
+      "end": 457.599,
+      "content": "to be a llama and we're going to use a"
+    },
+    {
+      "index": 168,
+      "start": 454.479,
+      "end": 460.8,
+      "content": "tool provider. This tool provider is the"
+    },
+    {
+      "index": 169,
+      "start": 457.599,
+      "end": 463.68,
+      "content": "MCP tool provider that has the MCP"
+    },
+    {
+      "index": 170,
+      "start": 460.8,
+      "end": 466.4,
+      "content": "server we configured. So let's just run"
+    },
+    {
+      "index": 171,
+      "start": 463.68,
+      "end": 468.56,
+      "content": "this code and see how it works. So let's"
+    },
+    {
+      "index": 172,
+      "start": 466.4,
+      "end": 471.919,
+      "content": "create a new terminal"
+    },
+    {
+      "index": 173,
+      "start": 468.56,
+      "end": 474.639,
+      "content": "and call java minus jar. And you see I"
+    },
+    {
+      "index": 174,
+      "start": 471.919,
+      "end": 477.12,
+      "content": "passed the argument here chat. So now"
+    },
+    {
+      "index": 175,
+      "start": 474.639,
+      "end": 479.84,
+      "content": "I'm in chat mode in this Java terminal"
+    },
+    {
+      "index": 176,
+      "start": 477.12,
+      "end": 484.599,
+      "content": "application. And I can say something how"
+    },
+    {
+      "index": 177,
+      "start": 479.84,
+      "end": 484.599,
+      "content": "like what monkey species do you know"
+    },
+    {
+      "index": 178,
+      "start": 486.96,
+      "end": 490.72,
+      "content": "or give me three species of monkey the"
+    },
+    {
+      "index": 179,
+      "start": 489.28,
+      "end": 493.68,
+      "content": "same prompt that we gave visual studio"
+    },
+    {
+      "index": 180,
+      "start": 490.72,
+      "end": 496.639,
+      "content": "code. Let's go with that. All right. So"
+    },
+    {
+      "index": 181,
+      "start": 493.68,
+      "end": 500.08,
+      "content": "it returned spider monkey, howler monkey"
+    },
+    {
+      "index": 182,
+      "start": 496.639,
+      "end": 502.479,
+      "content": "and Japanese macak. So three species"
+    },
+    {
+      "index": 183,
+      "start": 500.08,
+      "end": 507.52,
+      "content": "different than two uh in a different"
+    },
+    {
+      "index": 184,
+      "start": 502.479,
+      "end": 510.52,
+      "content": "order than the one give me fake tissues"
+    },
+    {
+      "index": 185,
+      "start": 507.52,
+      "end": 510.52,
+      "content": "species."
+    },
+    {
+      "index": 186,
+      "start": 510.96,
+      "end": 517.039,
+      "content": "And these ones are fake coming from the"
+    },
+    {
+      "index": 187,
+      "start": 513.039,
+      "end": 519.76,
+      "content": "server. Volcanic amber monkey. Uh give"
+    },
+    {
+      "index": 188,
+      "start": 517.039,
+      "end": 523.0,
+      "content": "me all species"
+    },
+    {
+      "index": 189,
+      "start": 519.76,
+      "end": 523.0,
+      "content": "you have."
+    },
+    {
+      "index": 190,
+      "start": 523.919,
+      "end": 529.279,
+      "content": "Let's see if it will list all of them."
+    },
+    {
+      "index": 191,
+      "start": 526.88,
+      "end": 531.12,
+      "content": "There you go. 11 v instases as we saw in"
+    },
+    {
+      "index": 192,
+      "start": 529.279,
+      "end": 534.48,
+      "content": "the beginning. All of them coming from"
+    },
+    {
+      "index": 193,
+      "start": 531.12,
+      "end": 536.959,
+      "content": "the MCP serve. So it's not using its"
+    },
+    {
+      "index": 194,
+      "start": 534.48,
+      "end": 538.959,
+      "content": "large language model training data set"
+    },
+    {
+      "index": 195,
+      "start": 536.959,
+      "end": 541.2,
+      "content": "behind the scenes. It's just using the"
+    },
+    {
+      "index": 196,
+      "start": 538.959,
+      "end": 542.959,
+      "content": "information coming from the MCP server."
+    },
+    {
+      "index": 197,
+      "start": 541.2,
+      "end": 544.399,
+      "content": "So this client we have Visual Studio"
+    },
+    {
+      "index": 198,
+      "start": 542.959,
+      "end": 546.88,
+      "content": "Code as a client and we have a Java"
+    },
+    {
+      "index": 199,
+      "start": 544.399,
+      "end": 548.8,
+      "content": "application as a client as an MCP client"
+    },
+    {
+      "index": 200,
+      "start": 546.88,
+      "end": 551.12,
+      "content": "for that MCP server. And you can"
+    },
+    {
+      "index": 201,
+      "start": 548.8,
+      "end": 554.08,
+      "content": "configure other tools like cloud desktop"
+    },
+    {
+      "index": 202,
+      "start": 551.12,
+      "end": 558.8,
+      "content": "or GitHub copilot CLI that just got"
+    },
+    {
+      "index": 203,
+      "start": 554.08,
+      "end": 561.519,
+      "content": "released um and um um cloud codecs all"
+    },
+    {
+      "index": 204,
+      "start": 558.8,
+      "end": 563.279,
+      "content": "these agent AI CLIs can now can also"
+    },
+    {
+      "index": 205,
+      "start": 561.519,
+      "end": 566.32,
+      "content": "connect to MCP servers as long as you"
+    },
+    {
+      "index": 206,
+      "start": 563.279,
+      "end": 569.519,
+      "content": "have this configuration. So go have fun."
+    },
+    {
+      "index": 207,
+      "start": 566.32,
+      "end": 571.519,
+      "content": "Sandra is that is I I know monkey"
+    },
+    {
+      "index": 208,
+      "start": 569.519,
+      "end": 572.56,
+      "content": "species is not the best example but I"
+    },
+    {
+      "index": 209,
+      "start": 571.519,
+      "end": 575.68,
+      "content": "mean it"
+    },
+    {
+      "index": 210,
+      "start": 572.56,
+      "end": 578.56,
+      "content": ">> that's the best example with you can"
+    },
+    {
+      "index": 211,
+      "start": 575.68,
+      "end": 580.32,
+      "content": "totally run it locally but when you also"
+    },
+    {
+      "index": 212,
+      "start": 578.56,
+      "end": 582.32,
+      "content": "want pictures because I would love to"
+    },
+    {
+      "index": 213,
+      "start": 580.32,
+      "end": 585.12,
+      "content": "see pictures here we can just switch to"
+    },
+    {
+      "index": 214,
+      "start": 582.32,
+      "end": 586.8,
+      "content": "Azure OpenAI and with Lchain forj it's a"
+    },
+    {
+      "index": 215,
+      "start": 585.12,
+      "end": 589.519,
+      "content": "quick win. It's going to be the same"
+    },
+    {
+      "index": 216,
+      "start": 586.8,
+      "end": 591.36,
+      "content": "code just you as Bono pointed out you"
+    },
+    {
+      "index": 217,
+      "start": 589.519,
+      "end": 593.36,
+      "content": "just give it the secrets and the key and"
+    },
+    {
+      "index": 218,
+      "start": 591.36,
+      "end": 595.839,
+      "content": "then it will work."
+    },
+    {
+      "index": 219,
+      "start": 593.36,
+      "end": 598.16,
+      "content": ">> Awesome. So, thank you Sandra. Thank you"
+    },
+    {
+      "index": 220,
+      "start": 595.839,
+      "end": 599.839,
+      "content": "for folks watching and uh have a great"
+    },
+    {
+      "index": 221,
+      "start": 598.16,
+      "end": 601.839,
+      "content": "day."
+    },
+    {
+      "index": 222,
+      "start": 599.839,
+      "end": 604.0,
+      "content": ">> Thank you so much Bruno and Sandra for"
+    },
+    {
+      "index": 223,
+      "start": 601.839,
+      "end": 605.519,
+      "content": "this amazing session."
+    },
+    {
+      "index": 224,
+      "start": 604.0,
+      "end": 608.0,
+      "content": "The only thing better than one cloud"
+    },
+    {
+      "index": 225,
+      "start": 605.519,
+      "end": 609.68,
+      "content": "advocate is two and we had both of you"
+    },
+    {
+      "index": 226,
+      "start": 608.0,
+      "end": 611.839,
+      "content": "today to lead us on this amazing"
+    },
+    {
+      "index": 227,
+      "start": 609.68,
+      "end": 614.48,
+      "content": "journey. For those of you who followed"
+    },
+    {
+      "index": 228,
+      "start": 611.839,
+      "end": 618.839,
+      "content": "along or would like to learn more, you"
+    },
+    {
+      "index": 229,
+      "start": 614.48,
+      "end": 618.839,
+      "content": "can find resources at aka.ms/java"
+    },
+    {
+      "index": 230,
+      "start": 619.2,
+      "end": 624.399,
+      "content": "andai for beginners. Link is also in the"
+    },
+    {
+      "index": 231,
+      "start": 622.24,
+      "end": 626.0,
+      "content": "description of this video. We hope you"
+    },
+    {
+      "index": 232,
+      "start": 624.399,
+      "end": 629.24,
+      "content": "stick around and we'll see you in the"
+    },
+    {
+      "index": 233,
+      "start": 626.0,
+      "end": 629.24,
+      "content": "next episode."
+    }
+  ],
+  "extracted_paragraphs": [
+    "[0:00]",
+    "[Music] H, what do I want to order today? A barista can only make the perfect coffee, but only if someone orders. And that's the client's role. They ask and the server responds. Hi, I'm Ian and I'm a cloud advocate here at Microsoft. And I really love this part because once you grasp the client side, you see how developers, not just systems, drive the interaction. Clients are where user needs get translated into actual requests.",
+    "And that's what makes client server architectures so powerful. Joining me today are Sandra and Bruno, who are a powerful team. They're going to be showing us how MCP clients work, how they make the requests that bring everything to life. Guys, take it away.",
+    "💬 Thanks, Aan. Welcome. So, Bruno, last episode we just created an MCP server. Now, I would love to see how I can use this MCP server as a developer using for instance VS Code with its GitHub copilot integration. And then afterwards, why don't we also create an client? As a Java developer, I would love to see this using lang chain forj.",
+    "💬 Yeah, absolutely. So, we we did implement a server that lists uh species of monkeys and we can we can access this tool in different ways. We can use uh we can use the inspector for MCP which is this project here model context protocol/insspector in npm. This gives us a very easy way to test. This is an MCP client at the end of the day and it's good for testing an MCP server. So I put the URL here of my MCP server.",
+    "I hit connect. I can list the MCP tools available on this server and I can trigger them. So here I'm going to trigger the list monkey species and I can run this tool. I got a list of 11 total species. I can make other calls like get uh random species. It just returns one and all the data.",
+    "But this is just an inspector tool. I I what I really want is to get this MCP server available in a in an environment that is actually useful as part of my flow when interacting with AI. So what we're going to do is configure this MCP server u on Visual Studio Code and then we're going to implement an actual Java application that uses this MCP client as part of an agentic flow. If you are curious about how to do these things, it's all part of the repo let's learn MCP Java on on GitHub um on the Microsoft organization. So let's look into Visual Studio Code first. When I when I ask Visual Studio Code, let's use the ask mode.",
+    "And we're gonna we're gonna use the ask mode for give me uh uh three species of monkeys. And right now it doesn't have the that MCP server configured as a as an MCP server on on this environment. So it came up with these options here uh resus capu chain and how these are probably coming from the training model of uh son 4 which is the model that I used for this interaction. So, let's add the actual MCP server that you created for species. And let's go to here. Add a server.",
+    "And we're going to do localhost 8080 MCP SSE.",
+    "💬 Yes.",
+    "💬 Yes. Is that correct?",
+    "💬 Yeah, that was correct.",
+    "💬 All right. monkey species MCP server and um let's available on this workspace only",
+    "💬 and let's trust this MCP server. All right. So now we have in this workspace in this project here which is the which is the MCP client project. I'm also configuring the the server as an MCP server for these Visual Studio Code environment and it already found four tools as we can see here. So we can show the output. Let's see if the output shows something.",
+    "Uh this is the login of the Visual Studio Code client connecting to that server. Okay. So now let's go here and let's ask so nay MCP resource. Oh, not MCP resources. Let's let's just ask the question again. Give me uh three species of monkey.",
+    "Let's see if it let's see if it will connect to the MCP server. It did not. It did not",
+    "[5:00]",
+    "because it's not in aentic mode. Let's put in aentic mode. And let's make sure it's using the MCP server for monkeys. And let's click okay. Now I I did select I mean all of the MCP servers in my environment were selected. I I deselect all of them and I only selected this one because I don't want the LLM go trigger all the other MCP servers.",
+    "Cool. So now I'll get you three monkey species using the available tools to provide you with accurate information. Let's say it's a it's an MCP server with accurate data, not just random training models. Um, and then let's allow the execution. So it did run uh it did run list monkey species and it found one species here, Spidey monkey. And let's get the details for these species.",
+    "And let's get the details for this one and for this one. So it got details for three species. There you go. So, we have the spider monkey, we have the Japanese macac, and we have pro probosi's monkey. Great. These are actually coming from the MCP server that we implemented before uh as we can see uh in the source code, which oh, we'll skip that part.",
+    "You can go back to the video and watch again. Now, what if I want to implement an application that actually uh uh integrates with the MCP server as well. So we have this code here that we already wrote and it's a it's a an application using lang J forj and it has a chat model uh it has a system message you have this chat interaction with with the uh um with the application we have an open AI key but we're going to actually use the local large language model for this example we have up and running to have an e-memory chat memory store And we're going to have tools. So for the tools, we're going to use the MCP server that we configured that we implemented. It's up and running. And here's the MCP.json file configured.",
+    "We're going to use this MCPJSON file for this Java application. So when we run this application, what we are doing here is combining implementation of a chat service with a provider and with a model. the chat service. Here we add in this AI services builder. We have a bot which is a chatbot. We're going to use a chat model which is going to be a llama and we're going to use a tool provider. This tool provider is the MCP tool provider that has the MCP server we configured.",
+    "So let's just run this code and see how it works. So let's create a new terminal and call java minus jar. And you see I passed the argument here chat. So now I'm in chat mode in this Java terminal application. And I can say something how like what monkey species do you know or give me three species of monkey the same prompt that we gave visual studio code. Let's go with that.",
+    "All right. So it returned spider monkey, howler monkey and Japanese macak. So three species different than two uh in a different order than the one give me fake tissues species. And these ones are fake coming from the server. Volcanic amber monkey. Uh give me all species you have.",
+    "Let's see if it will list all of them. There you go. 11 v instases as we saw in the beginning. All of them coming from the MCP serve. So it's not using its large language model training data set behind the scenes. It's just using the information coming from the MCP server. So this client we have Visual Studio Code as a client and we have a Java application as a client as an MCP client for that MCP server.",
+    "And you can configure other tools like cloud desktop or GitHub copilot CLI that just got released um and um um cloud codecs all these agent AI CLIs can now can also connect to MCP servers as long as you have this configuration. So go have fun. Sandra is that is I I know monkey species is not the best example but I mean it",
+    "💬 that's the best example with you can totally run it locally but when you also want pictures because I would love to see pictures here we can just switch to Azure OpenAI and with Lchain forj it's a quick win. It's going to be the same code just you as Bono pointed out you just give it the secrets and the key and then it will work.",
+    "💬 Awesome. So, thank you Sandra. Thank you for folks watching and uh have a great day.",
+    "💬 Thank you so much Bruno and Sandra for",
+    "[10:01]",
+    "this amazing session. The only thing better than one cloud advocate is two and we had both of you today to lead us on this amazing journey. For those of you who followed along or would like to learn more, you can find resources at aka.ms/java andai for beginners. Link is also in the description of this video. We hope you stick around and we'll see you in the next episode."
+  ],
+  "extraction_info": {
+    "timestamp_interval": 300,
+    "extracted_at": "2025-11-01T12:24:34.990160",
+    "format_version": "1.0"
+  }
+}

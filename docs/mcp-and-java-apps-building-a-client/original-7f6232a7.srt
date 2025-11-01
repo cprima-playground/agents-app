@@ -1,0 +1,932 @@
+1
+00:00:00,000 --> 00:00:07,600
+[Music]
+
+2
+00:00:03,760 --> 00:00:09,440
+H, what do I want to order today?
+
+3
+00:00:07,600 --> 00:00:13,440
+A barista can only make the perfect
+
+4
+00:00:09,440 --> 00:00:16,400
+coffee, but only if someone orders. And
+
+5
+00:00:13,440 --> 00:00:19,600
+that's the client's role. They ask and
+
+6
+00:00:16,400 --> 00:00:22,080
+the server responds. Hi, I'm Ian and I'm
+
+7
+00:00:19,600 --> 00:00:24,640
+a cloud advocate here at Microsoft. And
+
+8
+00:00:22,080 --> 00:00:27,359
+I really love this part because once you
+
+9
+00:00:24,640 --> 00:00:30,640
+grasp the client side, you see how
+
+10
+00:00:27,359 --> 00:00:33,680
+developers, not just systems, drive the
+
+11
+00:00:30,640 --> 00:00:35,920
+interaction. Clients are where user
+
+12
+00:00:33,680 --> 00:00:38,879
+needs get translated into actual
+
+13
+00:00:35,920 --> 00:00:42,079
+requests. And that's what makes client
+
+14
+00:00:38,879 --> 00:00:44,879
+server architectures so powerful.
+
+15
+00:00:42,079 --> 00:00:47,360
+Joining me today are Sandra and Bruno,
+
+16
+00:00:44,879 --> 00:00:50,239
+who are a powerful team. They're going
+
+17
+00:00:47,360 --> 00:00:52,079
+to be showing us how MCP clients work,
+
+18
+00:00:50,239 --> 00:00:56,000
+how they make the requests that bring
+
+19
+00:00:52,079 --> 00:01:00,079
+everything to life. Guys, take it away.
+
+20
+00:00:56,000 --> 00:01:02,719
+>> Thanks, Aan. Welcome. So, Bruno, last
+
+21
+00:01:00,079 --> 00:01:05,119
+episode we just created an MCP server.
+
+22
+00:01:02,719 --> 00:01:08,320
+Now, I would love to see how I can use
+
+23
+00:01:05,119 --> 00:01:12,159
+this MCP server as a developer using for
+
+24
+00:01:08,320 --> 00:01:14,159
+instance VS Code with its GitHub copilot
+
+25
+00:01:12,159 --> 00:01:16,799
+integration. And then afterwards, why
+
+26
+00:01:14,159 --> 00:01:18,799
+don't we also create an client? As a
+
+27
+00:01:16,799 --> 00:01:21,200
+Java developer, I would love to see this
+
+28
+00:01:18,799 --> 00:01:23,759
+using lang chain forj.
+
+29
+00:01:21,200 --> 00:01:26,240
+>> Yeah, absolutely. So, we we did
+
+30
+00:01:23,759 --> 00:01:29,520
+implement a server that lists uh species
+
+31
+00:01:26,240 --> 00:01:34,240
+of monkeys and we can we can access this
+
+32
+00:01:29,520 --> 00:01:36,720
+tool in different ways. We can use uh
+
+33
+00:01:34,240 --> 00:01:40,159
+we can use the
+
+34
+00:01:36,720 --> 00:01:42,560
+inspector for MCP which is this project
+
+35
+00:01:40,159 --> 00:01:46,000
+here model context protocol/insspector
+
+36
+00:01:42,560 --> 00:01:48,399
+in npm. This gives us a very easy way to
+
+37
+00:01:46,000 --> 00:01:50,240
+test. This is an MCP client at the end
+
+38
+00:01:48,399 --> 00:01:53,040
+of the day and it's good for testing an
+
+39
+00:01:50,240 --> 00:01:55,920
+MCP server. So I put the URL here of my
+
+40
+00:01:53,040 --> 00:01:58,399
+MCP server. I hit connect. I can list
+
+41
+00:01:55,920 --> 00:02:00,479
+the MCP tools available on this server
+
+42
+00:01:58,399 --> 00:02:02,799
+and I can trigger them. So here I'm
+
+43
+00:02:00,479 --> 00:02:05,840
+going to trigger the list monkey species
+
+44
+00:02:02,799 --> 00:02:08,319
+and I can run this tool. I got a list of
+
+45
+00:02:05,840 --> 00:02:11,599
+11 total species. I can make other calls
+
+46
+00:02:08,319 --> 00:02:14,400
+like get uh random species. It just
+
+47
+00:02:11,599 --> 00:02:16,879
+returns one and all the data. But this
+
+48
+00:02:14,400 --> 00:02:19,200
+is just an inspector tool. I I what I
+
+49
+00:02:16,879 --> 00:02:22,000
+really want is to get this MCP server
+
+50
+00:02:19,200 --> 00:02:24,480
+available in a in an environment that is
+
+51
+00:02:22,000 --> 00:02:26,959
+actually useful as part of my flow when
+
+52
+00:02:24,480 --> 00:02:30,800
+interacting with AI. So what we're going
+
+53
+00:02:26,959 --> 00:02:32,800
+to do is configure this MCP server u on
+
+54
+00:02:30,800 --> 00:02:35,200
+Visual Studio Code and then we're going
+
+55
+00:02:32,800 --> 00:02:37,840
+to implement an actual Java application
+
+56
+00:02:35,200 --> 00:02:40,879
+that uses this MCP client as part of an
+
+57
+00:02:37,840 --> 00:02:42,959
+agentic flow. If you are curious about
+
+58
+00:02:40,879 --> 00:02:45,920
+how to do these things, it's all part of
+
+59
+00:02:42,959 --> 00:02:49,519
+the repo let's learn MCP Java on on
+
+60
+00:02:45,920 --> 00:02:51,360
+GitHub um on the Microsoft organization.
+
+61
+00:02:49,519 --> 00:02:53,599
+So let's look into Visual Studio Code
+
+62
+00:02:51,360 --> 00:02:56,400
+first. When I when I ask Visual Studio
+
+63
+00:02:53,599 --> 00:02:58,080
+Code, let's use the ask mode. And we're
+
+64
+00:02:56,400 --> 00:03:01,840
+gonna
+
+65
+00:02:58,080 --> 00:03:05,519
+we're gonna use the ask mode for give me
+
+66
+00:03:01,840 --> 00:03:08,640
+uh uh three species
+
+67
+00:03:05,519 --> 00:03:11,920
+of monkeys.
+
+68
+00:03:08,640 --> 00:03:14,800
+And right now it doesn't have the that
+
+69
+00:03:11,920 --> 00:03:17,040
+MCP server configured as a as an MCP
+
+70
+00:03:14,800 --> 00:03:20,560
+server on on this environment. So it
+
+71
+00:03:17,040 --> 00:03:23,280
+came up with these options here uh resus
+
+72
+00:03:20,560 --> 00:03:25,599
+capu chain and how
+
+73
+00:03:23,280 --> 00:03:28,560
+these are probably coming from the
+
+74
+00:03:25,599 --> 00:03:31,280
+training model of uh son 4 which is the
+
+75
+00:03:28,560 --> 00:03:34,640
+model that I used for this interaction.
+
+76
+00:03:31,280 --> 00:03:37,920
+So, let's add the actual MCP server that
+
+77
+00:03:34,640 --> 00:03:40,239
+you created for species. And let's go to
+
+78
+00:03:37,920 --> 00:03:43,840
+here. Add a server. And we're going to
+
+79
+00:03:40,239 --> 00:03:46,640
+do localhost
+
+80
+00:03:43,840 --> 00:03:48,799
+8080 MCP SSE.
+
+81
+00:03:46,640 --> 00:03:50,400
+>> Yes.
+
+82
+00:03:48,799 --> 00:03:51,920
+>> Yes. Is that correct?
+
+83
+00:03:50,400 --> 00:03:54,879
+>> Yeah, that was correct.
+
+84
+00:03:51,920 --> 00:03:57,599
+>> All right. monkey species
+
+85
+00:03:54,879 --> 00:04:01,360
+MCP server
+
+86
+00:03:57,599 --> 00:04:03,120
+and um let's available on this workspace
+
+87
+00:04:01,360 --> 00:04:06,720
+only
+
+88
+00:04:03,120 --> 00:04:09,760
+>> and let's trust this MCP server.
+
+89
+00:04:06,720 --> 00:04:12,239
+All right. So now we have in this
+
+90
+00:04:09,760 --> 00:04:14,799
+workspace in this project here which is
+
+91
+00:04:12,239 --> 00:04:17,280
+the which is the MCP client project. I'm
+
+92
+00:04:14,799 --> 00:04:20,560
+also configuring the the server as an
+
+93
+00:04:17,280 --> 00:04:22,720
+MCP server for these Visual Studio Code
+
+94
+00:04:20,560 --> 00:04:26,320
+environment and it already found four
+
+95
+00:04:22,720 --> 00:04:27,759
+tools as we can see here. So we can show
+
+96
+00:04:26,320 --> 00:04:31,199
+the output. Let's see if the output
+
+97
+00:04:27,759 --> 00:04:33,440
+shows something. Uh this is the login of
+
+98
+00:04:31,199 --> 00:04:36,320
+the Visual Studio Code client connecting
+
+99
+00:04:33,440 --> 00:04:39,280
+to that server. Okay. So now let's go
+
+100
+00:04:36,320 --> 00:04:42,160
+here and
+
+101
+00:04:39,280 --> 00:04:45,400
+let's ask
+
+102
+00:04:42,160 --> 00:04:45,400
+so nay
+
+103
+00:04:46,160 --> 00:04:51,120
+MCP resource. Oh, not MCP resources.
+
+104
+00:04:48,479 --> 00:04:52,880
+Let's let's just ask the question again.
+
+105
+00:04:51,120 --> 00:04:54,880
+Give me
+
+106
+00:04:52,880 --> 00:04:56,880
+uh three species of monkey. Let's see if
+
+107
+00:04:54,880 --> 00:05:00,240
+it let's see if it will connect to the
+
+108
+00:04:56,880 --> 00:05:02,880
+MCP server. It did not. It did not
+
+109
+00:05:00,240 --> 00:05:05,520
+because it's not in aentic mode. Let's
+
+110
+00:05:02,880 --> 00:05:10,080
+put in aentic mode.
+
+111
+00:05:05,520 --> 00:05:12,960
+And let's make sure it's using
+
+112
+00:05:10,080 --> 00:05:16,320
+the MCP server for monkeys. And let's
+
+113
+00:05:12,960 --> 00:05:18,080
+click okay. Now I I did select I mean
+
+114
+00:05:16,320 --> 00:05:20,880
+all of the MCP servers in my environment
+
+115
+00:05:18,080 --> 00:05:22,960
+were selected. I I deselect all of them
+
+116
+00:05:20,880 --> 00:05:25,440
+and I only selected this one because I
+
+117
+00:05:22,960 --> 00:05:29,240
+don't want the LLM go trigger all the
+
+118
+00:05:25,440 --> 00:05:29,240
+other MCP servers.
+
+119
+00:05:31,039 --> 00:05:34,960
+Cool. So now I'll get you three monkey
+
+120
+00:05:33,120 --> 00:05:36,960
+species using the available tools to
+
+121
+00:05:34,960 --> 00:05:38,960
+provide you with accurate information.
+
+122
+00:05:36,960 --> 00:05:41,360
+Let's say it's a it's an MCP server with
+
+123
+00:05:38,960 --> 00:05:44,639
+accurate data, not just random training
+
+124
+00:05:41,360 --> 00:05:47,759
+models. Um, and then let's allow the
+
+125
+00:05:44,639 --> 00:05:50,560
+execution. So it did run uh it did run
+
+126
+00:05:47,759 --> 00:05:52,960
+list monkey species and it found one
+
+127
+00:05:50,560 --> 00:05:55,120
+species here, Spidey monkey. And let's
+
+128
+00:05:52,960 --> 00:05:57,199
+get the details for these species. And
+
+129
+00:05:55,120 --> 00:05:59,759
+let's get the details for this one and
+
+130
+00:05:57,199 --> 00:06:01,600
+for this one. So it got details for
+
+131
+00:05:59,759 --> 00:06:03,840
+three species. There you go. So, we have
+
+132
+00:06:01,600 --> 00:06:07,440
+the spider monkey, we have the Japanese
+
+133
+00:06:03,840 --> 00:06:09,440
+macac, and we have pro probosi's monkey.
+
+134
+00:06:07,440 --> 00:06:11,759
+Great. These are actually coming from
+
+135
+00:06:09,440 --> 00:06:15,199
+the MCP server that we implemented
+
+136
+00:06:11,759 --> 00:06:16,880
+before uh as we can see uh in the source
+
+137
+00:06:15,199 --> 00:06:18,400
+code, which oh, we'll skip that part.
+
+138
+00:06:16,880 --> 00:06:20,880
+You can go back to the video and watch
+
+139
+00:06:18,400 --> 00:06:22,800
+again. Now, what if I want to implement
+
+140
+00:06:20,880 --> 00:06:25,280
+an application that actually uh uh
+
+141
+00:06:22,800 --> 00:06:27,039
+integrates with the MCP server as well.
+
+142
+00:06:25,280 --> 00:06:30,160
+So we have this code here that we
+
+143
+00:06:27,039 --> 00:06:32,880
+already wrote and it's a it's a an
+
+144
+00:06:30,160 --> 00:06:35,600
+application using lang J forj
+
+145
+00:06:32,880 --> 00:06:38,160
+and it has a chat model uh it has a
+
+146
+00:06:35,600 --> 00:06:42,240
+system message you have this chat
+
+147
+00:06:38,160 --> 00:06:45,039
+interaction with with the uh um with the
+
+148
+00:06:42,240 --> 00:06:46,720
+application we have an open AI key but
+
+149
+00:06:45,039 --> 00:06:50,400
+we're going to actually use the local
+
+150
+00:06:46,720 --> 00:06:53,039
+large language model for this example we
+
+151
+00:06:50,400 --> 00:06:56,240
+have up and running to have an e-memory
+
+152
+00:06:53,039 --> 00:06:58,800
+chat memory store And we're going to
+
+153
+00:06:56,240 --> 00:07:00,319
+have tools. So for the tools, we're
+
+154
+00:06:58,800 --> 00:07:02,080
+going to use the MCP server that we
+
+155
+00:07:00,319 --> 00:07:04,479
+configured that we implemented. It's up
+
+156
+00:07:02,080 --> 00:07:06,400
+and running. And here's the MCP.json
+
+157
+00:07:04,479 --> 00:07:10,080
+file configured. We're going to use this
+
+158
+00:07:06,400 --> 00:07:13,039
+MCPJSON file for this Java application.
+
+159
+00:07:10,080 --> 00:07:17,120
+So when we run this application,
+
+160
+00:07:13,039 --> 00:07:19,759
+what we are doing here is combining
+
+161
+00:07:17,120 --> 00:07:22,160
+implementation of a chat service with a
+
+162
+00:07:19,759 --> 00:07:25,160
+provider and with a model. the chat
+
+163
+00:07:22,160 --> 00:07:25,160
+service.
+
+164
+00:07:25,599 --> 00:07:31,120
+Here we add in this AI services builder.
+
+165
+00:07:28,800 --> 00:07:32,479
+We have a bot which is a chatbot. We're
+
+166
+00:07:31,120 --> 00:07:34,479
+going to use a chat model which is going
+
+167
+00:07:32,479 --> 00:07:37,599
+to be a llama and we're going to use a
+
+168
+00:07:34,479 --> 00:07:40,800
+tool provider. This tool provider is the
+
+169
+00:07:37,599 --> 00:07:43,680
+MCP tool provider that has the MCP
+
+170
+00:07:40,800 --> 00:07:46,400
+server we configured. So let's just run
+
+171
+00:07:43,680 --> 00:07:48,560
+this code and see how it works. So let's
+
+172
+00:07:46,400 --> 00:07:51,919
+create a new terminal
+
+173
+00:07:48,560 --> 00:07:54,639
+and call java minus jar. And you see I
+
+174
+00:07:51,919 --> 00:07:57,120
+passed the argument here chat. So now
+
+175
+00:07:54,639 --> 00:07:59,840
+I'm in chat mode in this Java terminal
+
+176
+00:07:57,120 --> 00:08:04,599
+application. And I can say something how
+
+177
+00:07:59,840 --> 00:08:04,599
+like what monkey species do you know
+
+178
+00:08:06,960 --> 00:08:10,720
+or give me three species of monkey the
+
+179
+00:08:09,280 --> 00:08:13,680
+same prompt that we gave visual studio
+
+180
+00:08:10,720 --> 00:08:16,639
+code. Let's go with that. All right. So
+
+181
+00:08:13,680 --> 00:08:20,080
+it returned spider monkey, howler monkey
+
+182
+00:08:16,639 --> 00:08:22,479
+and Japanese macak. So three species
+
+183
+00:08:20,080 --> 00:08:27,520
+different than two uh in a different
+
+184
+00:08:22,479 --> 00:08:30,520
+order than the one give me fake tissues
+
+185
+00:08:27,520 --> 00:08:30,520
+species.
+
+186
+00:08:30,960 --> 00:08:37,039
+And these ones are fake coming from the
+
+187
+00:08:33,039 --> 00:08:39,760
+server. Volcanic amber monkey. Uh give
+
+188
+00:08:37,039 --> 00:08:43,000
+me all species
+
+189
+00:08:39,760 --> 00:08:43,000
+you have.
+
+190
+00:08:43,919 --> 00:08:49,279
+Let's see if it will list all of them.
+
+191
+00:08:46,880 --> 00:08:51,120
+There you go. 11 v instases as we saw in
+
+192
+00:08:49,279 --> 00:08:54,480
+the beginning. All of them coming from
+
+193
+00:08:51,120 --> 00:08:56,959
+the MCP serve. So it's not using its
+
+194
+00:08:54,480 --> 00:08:58,959
+large language model training data set
+
+195
+00:08:56,959 --> 00:09:01,200
+behind the scenes. It's just using the
+
+196
+00:08:58,959 --> 00:09:02,959
+information coming from the MCP server.
+
+197
+00:09:01,200 --> 00:09:04,399
+So this client we have Visual Studio
+
+198
+00:09:02,959 --> 00:09:06,880
+Code as a client and we have a Java
+
+199
+00:09:04,399 --> 00:09:08,800
+application as a client as an MCP client
+
+200
+00:09:06,880 --> 00:09:11,120
+for that MCP server. And you can
+
+201
+00:09:08,800 --> 00:09:14,080
+configure other tools like cloud desktop
+
+202
+00:09:11,120 --> 00:09:18,800
+or GitHub copilot CLI that just got
+
+203
+00:09:14,080 --> 00:09:21,519
+released um and um um cloud codecs all
+
+204
+00:09:18,800 --> 00:09:23,279
+these agent AI CLIs can now can also
+
+205
+00:09:21,519 --> 00:09:26,320
+connect to MCP servers as long as you
+
+206
+00:09:23,279 --> 00:09:29,519
+have this configuration. So go have fun.
+
+207
+00:09:26,320 --> 00:09:31,519
+Sandra is that is I I know monkey
+
+208
+00:09:29,519 --> 00:09:32,560
+species is not the best example but I
+
+209
+00:09:31,519 --> 00:09:35,680
+mean it
+
+210
+00:09:32,560 --> 00:09:38,560
+>> that's the best example with you can
+
+211
+00:09:35,680 --> 00:09:40,320
+totally run it locally but when you also
+
+212
+00:09:38,560 --> 00:09:42,320
+want pictures because I would love to
+
+213
+00:09:40,320 --> 00:09:45,120
+see pictures here we can just switch to
+
+214
+00:09:42,320 --> 00:09:46,800
+Azure OpenAI and with Lchain forj it's a
+
+215
+00:09:45,120 --> 00:09:49,519
+quick win. It's going to be the same
+
+216
+00:09:46,800 --> 00:09:51,360
+code just you as Bono pointed out you
+
+217
+00:09:49,519 --> 00:09:53,360
+just give it the secrets and the key and
+
+218
+00:09:51,360 --> 00:09:55,839
+then it will work.
+
+219
+00:09:53,360 --> 00:09:58,160
+>> Awesome. So, thank you Sandra. Thank you
+
+220
+00:09:55,839 --> 00:09:59,839
+for folks watching and uh have a great
+
+221
+00:09:58,160 --> 00:10:01,839
+day.
+
+222
+00:09:59,839 --> 00:10:04,000
+>> Thank you so much Bruno and Sandra for
+
+223
+00:10:01,839 --> 00:10:05,519
+this amazing session.
+
+224
+00:10:04,000 --> 00:10:08,000
+The only thing better than one cloud
+
+225
+00:10:05,519 --> 00:10:09,680
+advocate is two and we had both of you
+
+226
+00:10:08,000 --> 00:10:11,839
+today to lead us on this amazing
+
+227
+00:10:09,680 --> 00:10:14,480
+journey. For those of you who followed
+
+228
+00:10:11,839 --> 00:10:18,839
+along or would like to learn more, you
+
+229
+00:10:14,480 --> 00:10:18,839
+can find resources at aka.ms/java
+
+230
+00:10:19,200 --> 00:10:24,399
+andai for beginners. Link is also in the
+
+231
+00:10:22,240 --> 00:10:26,000
+description of this video. We hope you
+
+232
+00:10:24,399 --> 00:10:29,240
+stick around and we'll see you in the
+
+233
+00:10:26,000 --> 00:10:29,240
+next episode.
+

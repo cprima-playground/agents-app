@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>How to Build your first Agent with AWS Strands Agents (Part 1)</title>
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body class="theme-solarized-light">
+<header>
+  <div class="header-inner">
+    <div class="brand">cprima.net – Persona Summaries</div>
+    <div class="theme-switcher">
+      <button data-theme="solarized-light" class="active">Solarized Light</button>
+      <button data-theme="solarized-dark">Solarized Dark</button>
+      <button data-theme="dhl">DHL</button>
+    </div>
+  </div>
+</header>
+
+<div id="main">
+  <div class="article markdown-body">
+    <h1>How to Build your first Agent with AWS Strands Agents (Part 1)</h1>
+
+    <div class="meta">
+      <span>📺 Source: <a href="https://www.youtube.com/watch?v=9ryQ4Nb32zk" target="_blank">Watch on YouTube</a></span>
+      <span>👤 Channel: <a href="https://www.youtube.com/channel/UCjCYGoX0EzoYRYRX3c6gGHA" target="_blank">Arindam Majumder</a></span>
+      <span>⏱ Duration: 5:04</span>
+      <span>📅 Published: 2025-07-29</span>
+      <span>👁 Views: 1,837</span>
+    </div>
+
+    <a href="https://www.youtube.com/watch?v=9ryQ4Nb32zk" target="_blank" class="video-link">
+      <img src="thumbnail-2c47fe2b.jpg" alt="Watch on YouTube" class="thumb">
+      <div style="text-align:center;margin-top:.3rem">▶ Watch on YouTube</div>
+    </a>
+
+    <!-- persona-specific summaries -->
+    <div class="role-tabs" aria-label="LLM summaries per persona">
+      <div class="role-tablist" role="tablist">
+        <button
+          role="tab"
+          aria-selected="true"
+          aria-controls="role-developer"
+          id="tab-developer"
+        >Developer</button>
+        <button
+          role="tab"
+          aria-selected="false"
+          aria-controls="role-architect"
+          id="tab-architect"
+        >Architect</button>
+        <button
+          role="tab"
+          aria-selected="false"
+          aria-controls="role-manager"
+          id="tab-manager"
+        >Manager</button>
+        <button
+          role="tab"
+          aria-selected="false"
+          aria-controls="role-technical_writer"
+          id="tab-technical_writer"
+        >Technical Writer</button>
+        <button
+          role="tab"
+          aria-selected="false"
+          aria-controls="role-learner"
+          id="tab-learner"
+        >Learner</button>
+      </div>
+
+      <!-- Developer -->
+      <div id="role-developer" class="role-panel active" role="tabpanel" aria-labelledby="tab-developer">
+        <div class="persona-meta-small">
+          <span class="model-tag">anthropic/claude-3.5-sonnet</span>
+          <span class="token-tag">965 tokens</span>
+          <button class="copy-btn" data-copy-target="role-developer" aria-label="Copy summary">📋 Copy</button>
+        </div>
+        <h1>AWS Strands Agent Development Summary</h1>
+<h2>1. Key Implementation Patterns</h2>
+<ul>
+<li><strong>Agent Loop Architecture</strong> [0:00]</li>
+<li>Flow: User query → model invocation → tool decision → tool execution → result processing → response generation</li>
+<li>Designed for production-ready multi-agent applications</li>
+<li>Built on AWS Strands Agent SDK framework</li>
+</ul>
+<blockquote>
+<p>"AWS recently launched their own agent SDK with which you can easily ship production ready multi-agent applications with a few lines"</p>
+</blockquote>
+<p><em>Note: Detailed implementation steps were not provided in the extraction</em></p>
+<h2>2. Code Examples</h2>
+<p><em>Limited code examples were provided in the extraction. This section would benefit from actual code snippets demonstrating the implementation.</em></p>
+<h2>3. Tools &amp; Libraries</h2>
+<ul>
+<li><strong>Core Technologies</strong></li>
+<li>AWS Strands Agent SDK</li>
+<li>NBSI studio</li>
+<li>D6V3 model</li>
+<li>VS Code</li>
+<li>uv (package manager)</li>
+<li>HTTP request tool</li>
+<li>National Weather Service API</li>
+</ul>
+<h2>4. Common Pitfalls &amp; Solutions</h2>
+<p><em>No specific pitfalls or solutions were mentioned in the extraction</em></p>
+<h2>Resources</h2>
+<ul>
+<li><strong>GitHub Repository</strong></li>
+<li>Repository: them200/awesome-apps [4:30]</li>
+<li>Contains AWS Starter Agents code</li>
+</ul>
+<h2>Action Items for Developers</h2>
+<ol>
+<li>Set up development environment:</li>
+<li>Install VS Code</li>
+<li>Set up uv package manager</li>
+<li>
+<p>Configure AWS Strands Agent SDK</p>
+</li>
+<li>
+<p>Familiarize with core components:</p>
+</li>
+<li>Study the agent loop architecture</li>
+<li>Review National Weather Service API documentation</li>
+<li>Explore NBSI studio capabilities</li>
+</ol>
+<h2>Limitations &amp; Gaps in Documentation</h2>
+<p>The following areas lack detailed information in the source material:<br />
+- Specific code implementation examples<br />
+- Error handling patterns<br />
+- Configuration details<br />
+- Performance optimization techniques<br />
+- Testing strategies<br />
+- Deployment procedures</p>
+<h2>Next Steps</h2>
+<ol>
+<li>Review the GitHub repository (them200/awesome-apps) for practical examples</li>
+<li>Study the AWS Strands Agent SDK documentation</li>
+<li>Experiment with the basic agent loop implementation</li>
+<li>Test integration with National Weather Service API</li>
+</ol>
+<p><em>Note: This summary is based on limited extracted information. Developers should consult official AWS documentation and the referenced GitHub repository for complete implementation details.</em></p>
+      </div>
+      <!-- Architect -->
+      <div id="role-architect" class="role-panel" role="tabpanel" aria-labelledby="tab-architect">
+        <div class="persona-meta-small">
+          <span class="model-tag">anthropic/claude-3.5-sonnet</span>
+          <span class="token-tag">1041 tokens</span>
+          <button class="copy-btn" data-copy-target="role-architect" aria-label="Copy summary">📋 Copy</button>
+        </div>
+        <h1>Architectural Overview: AWS Strands Agent System</h1>
+<h2>Key Points</h2>
+<ul>
+<li>AWS Strands Agent SDK enables production-ready multi-agent applications [0:00]</li>
+<li>System follows an "Agent Loop" pattern for processing and decision making</li>
+<li>Integration with National Weather Service API demonstrated</li>
+<li>Built on D6V3 model infrastructure</li>
+</ul>
+<h2>System Architecture</h2>
+<h3>Core Components</h3>
+<ol>
+<li>AWS Strands Agent SDK (Primary Framework)</li>
+<li>D6V3 Model (Language Model Layer)</li>
+<li>Tool Integration Layer</li>
+<li>NBSI Studio (Development Environment)</li>
+</ol>
+<h3>Agent Loop Architecture [0:00]</h3>
+<div class="codehilite"><pre><span></span><code>User Query → Model Invocation → Tool Decision → Tool Execution → Results Processing → Response Generation
+</code></pre></div>
+
+<h3>Integration Points</h3>
+<ul>
+<li>National Weather Service API (External Service)</li>
+<li>HTTP Request Tool Interface</li>
+<li>Model API Integration (D6V3)</li>
+</ul>
+<h2>Design Patterns &amp; Principles</h2>
+<ol>
+<li><strong>Agent Loop Pattern</strong></li>
+<li>Implements sequential processing flow</li>
+<li>Enables decision-making at each step</li>
+<li>
+<p>Supports tool integration flexibility</p>
+</li>
+<li>
+<p><strong>Tool Abstraction Pattern</strong></p>
+</li>
+<li>Modular tool integration</li>
+<li>Decoupled external service calls</li>
+</ol>
+<h2>Scalability &amp; Performance</h2>
+<p><em>Note: Limited information provided in source material about specific scalability features</em></p>
+<p>Observed Infrastructure:<br />
+- AWS-based deployment<br />
+- API-driven architecture<br />
+- Modular component design</p>
+<h2>Integration Protocols</h2>
+<ul>
+<li>HTTP/REST (Weather Service API)</li>
+<li>AWS SDK Interfaces</li>
+<li>Tool Integration Protocols (details not specified)</li>
+</ul>
+<h2>Architectural Tradeoffs</h2>
+<p><em>Note: Specific tradeoffs not explicitly discussed in source material</em></p>
+<p>Implied Considerations:<br />
+- AWS ecosystem lock-in vs. rapid development<br />
+- Managed services vs. custom implementation<br />
+- Tool abstraction flexibility vs. complexity</p>
+<h2>Development Environment</h2>
+<ul>
+<li>VS Code</li>
+<li>UV Package Manager</li>
+<li>NBSI Studio</li>
+</ul>
+<h2>Resources</h2>
+<ul>
+<li>GitHub Repository: them200/awesome-apps [4:30]</li>
+<li>AWS Strands Agent SDK Documentation (not specified)</li>
+<li>National Weather Service API Documentation (not specified)</li>
+</ul>
+<h2>Limitations &amp; Gaps</h2>
+<p>The source material lacks specific details about:<br />
+- Security architecture<br />
+- Deployment patterns<br />
+- Specific scalability features<br />
+- Performance metrics<br />
+- Error handling patterns<br />
+- Data persistence strategy</p>
+<h2>References</h2>
+<blockquote>
+<p>"AWS recently launched their own agent SDK with which you can easily ship production ready multi-agent applications with a few lines" [0:00]</p>
+</blockquote>
+<p>This architecture overview represents the available information from the source material. Several architectural aspects remain undefined or unclear based on the provided extraction.</p>
+      </div>
+      <!-- Manager -->
+      <div id="role-manager" class="role-panel" role="tabpanel" aria-labelledby="tab-manager">
+        <div class="persona-meta-small">
+          <span class="model-tag">anthropic/claude-3.5-sonnet</span>
+          <span class="token-tag">921 tokens</span>
+          <button class="copy-btn" data-copy-target="role-manager" aria-label="Copy summary">📋 Copy</button>
+        </div>
+        <h1>Executive Summary: AWS Strands Agent Implementation Assessment</h1>
+<h2>TL;DR</h2>
+<p>AWS Strands Agent SDK enables rapid development of production-ready AI agents, with specific focus on implementing automated workflows through an agent loop architecture. This represents an opportunity to accelerate our AI implementation capabilities.</p>
+<h2>Business &amp; Team Impact</h2>
+<ul>
+<li>Enables quick deployment of production-ready AI agents [0:00]</li>
+<li>Reduces development complexity through structured SDK approach</li>
+<li>Team can leverage existing AWS infrastructure and tools (NBSI studio, D6V3 model)</li>
+<li>Potential to streamline automated workflows through agent architecture</li>
+</ul>
+<h2>Key Decisions &amp; Actions Needed</h2>
+<ol>
+<li>Evaluate technical fit with current AWS stack</li>
+<li>Assess team capabilities with required tools:</li>
+<li>VS Code</li>
+<li>uv package manager</li>
+<li>HTTP request tooling</li>
+<li>Determine initial use cases (weather reporting demonstrated as example)</li>
+</ol>
+<h2>Resource &amp; Timeline Implications</h2>
+<p><em>Note: Specific timeline details not provided in source material</em></p>
+<p>Required Resources:<br />
+- AWS infrastructure access<br />
+- Development tools: VS Code, uv package manager<br />
+- API integrations (e.g., National Weather Service API)<br />
+- Developer training on AWS Strands Agent SDK</p>
+<h2>Risks &amp; Dependencies</h2>
+<ol>
+<li>Technical Dependencies:</li>
+<li>AWS infrastructure</li>
+<li>External API availability</li>
+<li>
+<p>Tool compatibility</p>
+</li>
+<li>
+<p>Potential Risks:</p>
+</li>
+<li>API reliability and rate limits</li>
+<li>Learning curve for team</li>
+<li>Integration complexity with existing systems</li>
+</ol>
+<h2>Strategic Value</h2>
+<ul>
+<li>Accelerates AI agent development capabilities</li>
+<li>Leverages existing AWS investment</li>
+<li>Enables scalable, production-ready agent implementations</li>
+<li>Supports automated workflow objectives</li>
+</ul>
+<h2>Action Items</h2>
+<ol>
+<li>Review AWS Starter Agents repository (github: them200/awesome-apps) [4:30]</li>
+<li>Assess current team AWS expertise</li>
+<li>Identify pilot use case for initial implementation</li>
+<li>Develop training plan for SDK adoption</li>
+</ol>
+<p><em>Note: Many implementation specifics and exact resource requirements are not detailed in the source material. A deeper technical assessment is recommended for precise planning.</em></p>
+      </div>
+      <!-- Technical Writer -->
+      <div id="role-technical_writer" class="role-panel" role="tabpanel" aria-labelledby="tab-technical_writer">
+        <div class="persona-meta-small">
+          <span class="model-tag">anthropic/claude-3.5-sonnet</span>
+          <span class="token-tag">1009 tokens</span>
+          <button class="copy-btn" data-copy-target="role-technical_writer" aria-label="Copy summary">📋 Copy</button>
+        </div>
+        <h1>AWS Strands Agent Development Documentation</h1>
+<h2>Core Concepts &amp; Definitions (Glossary)</h2>
+<ul>
+<li><strong>Agent Loop</strong> [0:00]: The fundamental workflow where:</li>
+<li>User submits query</li>
+<li>Agent invokes model</li>
+<li>Agent evaluates tool usage</li>
+<li>Tool execution (if needed)</li>
+<li>Result processing</li>
+<li>
+<p>Response generation</p>
+</li>
+<li>
+<p><strong>AWS Strands Agent SDK</strong>: AWS's toolkit for building production-ready multi-agent applications</p>
+<blockquote>
+<p>"AWS recently launched their own agent SDK with which you can easily ship production ready multi-agent applications with a few lines" [0:00]</p>
+</blockquote>
+</li>
+</ul>
+<h2>Technologies &amp; Tools</h2>
+<ul>
+<li>AWS Strands Agent SDK</li>
+<li>NBSI studio</li>
+<li>D6V3 model</li>
+<li>VS Code</li>
+<li>uv (package manager)</li>
+<li>HTTP request capabilities</li>
+<li>National Weather Service API</li>
+</ul>
+<h2>Prerequisites</h2>
+<p><em>Note: Complete prerequisite information not provided in source material</em><br />
+- Basic familiarity with AWS services<br />
+- Development environment with VS Code<br />
+- Understanding of API concepts</p>
+<h2>Implementation Process</h2>
+<p><em>Note: Detailed step-by-step process not fully provided in source material</em><br />
+The implementation appears to focus on creating a weather report agent, but specific steps are not detailed in the extraction.</p>
+<h2>Examples &amp; Use Cases</h2>
+<p>Primary Example: Weather Report Agent Implementation<br />
+- Integrates with National Weather Service API<br />
+- Demonstrates basic agent loop functionality</p>
+<h2>FAQ-Style Questions</h2>
+<p><em>Note: Specific FAQs not provided in source material. These are derived from the context:</em></p>
+<p>Q: What is the basic flow of an AWS Strands agent?<br />
+A: The agent follows the agent loop pattern: receiving queries, model invocation, tool evaluation, execution, and response generation.</p>
+<p>Q: What tools are needed to get started?<br />
+A: Core tools include AWS Strands Agent SDK, VS Code, uv package manager, and relevant APIs for your use case.</p>
+<h2>Additional Resources</h2>
+<ul>
+<li>GitHub Repository: them200/awesome-apps [4:30]<br />
+  Contains AWS Starter Agents code examples</li>
+</ul>
+<h2>Limitations &amp; Notes</h2>
+<p>This documentation summary has several gaps due to limited source information:<br />
+- Detailed implementation steps not provided<br />
+- Specific configuration requirements missing<br />
+- Complete error handling procedures not included<br />
+- Performance considerations not addressed</p>
+<h2>Best Practices</h2>
+<p><em>Note: Specific best practices not explicitly mentioned in source material</em></p>
+<hr />
+<p><em>Documentation Status: Initial Draft - Requires additional source material for complete coverage</em></p>
+      </div>
+      <!-- Learner -->
+      <div id="role-learner" class="role-panel" role="tabpanel" aria-labelledby="tab-learner">
+        <div class="persona-meta-small">
+          <span class="model-tag">anthropic/claude-3.5-sonnet</span>
+          <span class="token-tag">1098 tokens</span>
+          <button class="copy-btn" data-copy-target="role-learner" aria-label="Copy summary">📋 Copy</button>
+        </div>
+        <h1>Getting Started with AWS Strands Agent SDK</h1>
+<p><em>A beginner-friendly guide to building AI agents</em></p>
+<h2>What You'll Learn</h2>
+<ul>
+<li>Understanding the basic concept of AI agents and the agent loop</li>
+<li>Introduction to AWS Strands Agent SDK</li>
+<li>Building a practical weather report agent</li>
+<li>Working with essential tools and APIs</li>
+</ul>
+<h2>Key Concepts Explained</h2>
+<h3>The Agent Loop [0:00]</h3>
+<p>Think of the agent loop as a conversation flow:<br />
+1. User asks a question<br />
+2. Agent processes it using AI<br />
+3. Agent decides if it needs tools<br />
+4. Agent uses tools if needed<br />
+5. Agent thinks about the results<br />
+6. Agent responds to the user</p>
+<p>This is like having a smart assistant that knows when to look things up to help you!</p>
+<h3>Tools &amp; Technologies</h3>
+<ul>
+<li>AWS Strands Agent SDK: A new toolkit from AWS for building production-ready agents</li>
+<li>National Weather Service API: For getting real weather data</li>
+<li>Supporting tools: VS Code, uv package manager, NBSI studio</li>
+</ul>
+<h2>Why This Matters</h2>
+<p>As quoted at [0:00], "AWS recently launched their own agent SDK with which you can easily ship production ready multi-agent applications with a few lines." This means you can create practical AI applications that:<br />
+- Respond intelligently to user queries<br />
+- Access real-world data (like weather information)<br />
+- Make decisions based on available information</p>
+<h2>Learning Path</h2>
+<ol>
+<li>Set up your development environment</li>
+<li>Install required tools (VS Code, uv package manager)</li>
+<li>Get familiar with AWS Strands Agent SDK</li>
+<li>Understand the agent loop concept</li>
+<li>Learn to work with the Weather API</li>
+<li>Build your first agent</li>
+<li>Test and improve your implementation</li>
+</ol>
+<h2>Next Steps &amp; Resources</h2>
+<ul>
+<li>Visit the AWS Starter Agents repository: github.com/them200/awesome-apps [4:30]</li>
+<li>Practice with the National Weather Service API</li>
+<li>Experiment with the D6V3 model mentioned in the extraction</li>
+</ul>
+<p>⚠️ Note: Some specific implementation details and code examples were not provided in the source material.</p>
+<h2>Glossary</h2>
+<ul>
+<li><strong>Agent Loop</strong>: The core process flow of how an AI agent handles user queries</li>
+<li><strong>SDK (Software Development Kit)</strong>: Tools and resources for building software applications</li>
+<li><strong>API (Application Programming Interface)</strong>: A way for different software systems to communicate</li>
+</ul>
+<h2>Practice Exercise Suggestions</h2>
+<ol>
+<li>Set up your development environment</li>
+<li>Create a simple agent that responds to basic queries</li>
+<li>Implement a weather query feature using the National Weather Service API</li>
+</ol>
+<p>Remember: This is Part 1 of a series, so focus on understanding the fundamentals before moving to more advanced concepts.</p>
+<hr />
+<p><em>Note: This summary is based on available information from the video extraction. For complete implementation details, please refer to AWS documentation and the provided GitHub repository.</em></p>
+      </div>
+    </div>
+
+    <!-- Transcript Section -->
+    <h2 id="transcript">Transcript</h2>
+    <p>[0:00]</p>
+    <p>Hey there everyone, I am Random and today I'm going to show you how you can build your first AI agent with AWS stands agent SDK. So if you don't know what is stands AWS recently launched their own agent SDK with which you can easily ship production ready multi- aent applications with a few lines of before moving forward let's go to the core concept of the stands agent SDK. So let's go to our excal drop. So the core concept is the agent loop. So here first user passes the query then the agent exit first invokes the model and then based on the query it decides whether to call the tool or not and then based on that it executes the tool and gets the results and then reasons it and finally it generates a response. So that is one of the core concept of stands agent SDK.</p>
+    <p>So awesome. Now we will go to our VS code and start building it. I have opened my VS code. Now I will just initialize the project using UV. So it has initialized the project. Now we will add the required packages.</p>
+    <p>Awesome. Now the requirements are done. Now let's minimize this and go to our main.py file. So this will be the entry point for our agents and we'll write the whole logic here. So first let me clear it and import the packages that we needed. Awesome.</p>
+    <p>So now we will add the prompt for our agent. So let me just remove the sidebar and increase the font a bit. So we will be building an weather report agent. So let me add the prompt here. Okay. So I have added the prompt here.</p>
+    <p>So as you can see here it breaks the HTTP request with the national weather service API. It process and display the weather forecast data. So based on your use case you can change the prompt here. So next up we'll be adding our model. So for the model part we'll be using NBSI studio models via light. You can use different model provider as per your need.</p>
+    <p>So we will be using the deepc model provided by NSI studio. If you don't know about Navia CI studio, Navia CI studio provides state-of-the-art opensource model. You can find models from DFCR13. You can also find embedding models, text image model, vision models and a lot more. So if you're building AI agents, you should definitely give it a try. So as I have mentioned before for this project, I am using D6V3 model.</p>
+    <p>You can use different models as well. Now let's get back to our VS code. So we have configured our model. I have added all the params, the max tokens, the temperatures. You can change it based on your use case. Now we will define the weather agent.</p>
+    <p>So here we are passing the system prompt as the weather system prompt. The tools is the HTTP request tool that will request the weather forecast API and get all the results. And we are just passing the lightm model that we have just defined here. Now we will just pass the query and print the response. So for this example we'll be asking it to compare the temperature in New York and Chicago this weekend and it will print the result. Now we will add our Navius API keys and we are good to go.</p>
+    <p>So for that you can go to this get API section. You can create API key and you'll get the API key here. I will copy it and paste it to my VS code. go to our env file and that's it. Now we will just run it. So let me open my terminal uv run main. py.</p>
+    <p>As you can see here it is doing the tool calling here the http request tool that it has and it is doing multiple tool calling and it has started generating the response here. As you can see here on Saturday 26th July the daytime high, nighttime low and all these things are mentioned here. So you can use it on different use cases as well. Awesome. So our first agent is up and running. Now you can create more complex agentic workflows or you can also use MCP tools within it and in the next videos I will be covering those.</p>
+    <p>Also the code is public. You can find them at them 200/ awesome apps. All you have to do is go to this starter agents and then you will find an AWS standarter and when you will get all the code here, all the code here also if you're building agents, you can contribute to this project. We are actively looking for contributors. So you can create a pull request and share your projects. We'll be more than happy to add them up.</p>
+    <p>If you like this project, do give it a start. This motivates me a lot to create more projects like this. And thanks a</p>
+    <p>[5:00]</p>
+    <p>lot for watching this video till the end. I will see you in the next video.</p>
+
+    <!-- Channel Info -->
+    <h2>About the Channel</h2>
+    <p>
+    <strong>Arindam Majumder</strong>
+    <br/>📊 1,450 subscribers
+    </p>
+    <p>Simplifying LLMs, RAG &amp; AI Agent Workflows - Join in 👇🏼</p>
+  </div>
+</div>
+
+<footer>
+  Generated by <a href="https://github.com/your-org/agents-pub" target="_blank">agents-pub</a>
+  on 2025-11-01 10:04 UTC
+</footer>
+
+<script src="assets/js/theme-switcher.js"></script>
+<script src="assets/js/tabs.js"></script>
+<script src="assets/js/clipboard.js"></script>
+</body>
+</html>
