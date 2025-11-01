@@ -21,7 +21,6 @@ from .personas import (
     load_personas,
     PersonaSummarizer,
     SummaryValidator,
-    GenerationConfig,
     ExtractionResult,
     ValidationResult,
 )
@@ -44,7 +43,6 @@ __all__ = [
     "load_personas",
     "PersonaSummarizer",
     "SummaryValidator",
-    "GenerationConfig",
     "ExtractionResult",
     "ValidationResult",
     "__version__",

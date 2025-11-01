@@ -1,7 +1,7 @@
 """
 Tests for persona generator module.
 
-Tests LLM-based summary generation with mocked OpenRouter API.
+Tests LLM-based summary generation with mocked LLM provider.
 """
 
 import json
@@ -11,12 +11,8 @@ from unittest.mock import Mock, patch
 
 import pytest
 
-from ..personas.generator import (
-    PersonaSummarizer,
-    OpenRouterClient,
-    GenerationConfig,
-    ExtractionResult,
-)
+from ..llm import LLMProvider
+from ..personas.generator import PersonaSummarizer, ExtractionResult
 from ..personas.models import PersonaConfig
 from ..personas.loader import load_personas
 
@@ -30,34 +26,15 @@ def mock_env(monkeypatch):
     """Set up mock environment variables."""
     monkeypatch.setenv("OPENROUTER_API_KEY", "test_api_key")
     monkeypatch.setenv("OPENROUTER_MODEL", "anthropic/claude-3.5-sonnet")
-    monkeypatch.setenv("MAX_RETRIES", "3")
-    monkeypatch.setenv("TIMEOUT_SECONDS", "60")
 
 
 @pytest.fixture
-def generation_config():
-    """Create test generation config."""
-    return GenerationConfig(
-        api_key="test_api_key",
-        model="anthropic/claude-3.5-sonnet",
-        max_retries=2,
-        timeout_seconds=30,
-    )
-
-
-@pytest.fixture
-def mock_openai_client():
-    """Create mock OpenAI client."""
-    mock_client = Mock()
-
-    # Mock response structure
-    mock_response = Mock()
-    mock_response.choices = [Mock(message=Mock(content="Test response"))]
-    mock_response.usage = Mock(total_tokens=100)
-
-    mock_client.chat.completions.create.return_value = mock_response
-
-    return mock_client
+def mock_llm_provider():
+    """Create mock LLM provider implementing Protocol."""
+    mock_provider = Mock(spec=LLMProvider)
+    mock_provider.model_name = "anthropic/claude-3.5-sonnet"
+    mock_provider.complete.return_value = ("Test response", 100)
+    return mock_provider
 
 
 @pytest.fixture
@@ -166,114 +143,6 @@ def sample_persona():
 
 
 # ============================================================================
-# GenerationConfig Tests
-# ============================================================================
-
-def test_generation_config_from_env(mock_env):
-    """Test loading config from environment."""
-    config = GenerationConfig.from_env()
-
-    assert config.api_key == "test_api_key"
-    assert config.model == "anthropic/claude-3.5-sonnet"
-    assert config.max_retries == 3
-    assert config.timeout_seconds == 60
-
-
-def test_generation_config_missing_api_key(monkeypatch):
-    """Test that missing API key raises error."""
-    monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
-
-    with pytest.raises(ValueError, match="OPENROUTER_API_KEY not found"):
-        GenerationConfig.from_env()
-
-
-def test_generation_config_defaults():
-    """Test default values."""
-    config = GenerationConfig(api_key="test_key")
-
-    assert config.model == "anthropic/claude-3.5-sonnet"
-    assert config.base_url == "https://openrouter.ai/api/v1"
-    assert config.max_retries == 3
-    assert config.timeout_seconds == 60
-
-
-# ============================================================================
-# OpenRouterClient Tests
-# ============================================================================
-
-def test_openrouter_client_init(generation_config):
-    """Test client initialization."""
-    client = OpenRouterClient(generation_config)
-
-    assert client.config == generation_config
-    assert client.client is not None
-
-
-def test_openrouter_client_complete_success(generation_config):
-    """Test successful API call."""
-    client = OpenRouterClient(generation_config)
-
-    # Mock the OpenAI client
-    with patch.object(client, 'client') as mock_client:
-        mock_response = Mock()
-        mock_response.choices = [Mock(message=Mock(content="Test response"))]
-        mock_response.usage = Mock(total_tokens=123)
-        mock_client.chat.completions.create.return_value = mock_response
-
-        content, tokens = client.complete(
-            system_prompt="Test system",
-            user_prompt="Test user",
-        )
-
-        assert content == "Test response"
-        assert tokens == 123
-        assert mock_client.chat.completions.create.called
-
-
-def test_openrouter_client_retry_logic(generation_config):
-    """Test retry logic on failure."""
-    generation_config.max_retries = 2
-    client = OpenRouterClient(generation_config)
-
-    with patch.object(client, 'client') as mock_client:
-        # First call fails, second succeeds
-        mock_response = Mock()
-        mock_response.choices = [Mock(message=Mock(content="Success"))]
-        mock_response.usage = Mock(total_tokens=50)
-
-        mock_client.chat.completions.create.side_effect = [
-            Exception("API Error"),
-            mock_response,
-        ]
-
-        with patch('time.sleep'):  # Skip actual sleep
-            content, tokens = client.complete(
-                system_prompt="Test",
-                user_prompt="Test",
-            )
-
-        assert content == "Success"
-        assert tokens == 50
-        assert mock_client.chat.completions.create.call_count == 2
-
-
-def test_openrouter_client_all_retries_fail(generation_config):
-    """Test that all retries failing raises exception."""
-    generation_config.max_retries = 2
-    client = OpenRouterClient(generation_config)
-
-    with patch.object(client, 'client') as mock_client:
-        mock_client.chat.completions.create.side_effect = Exception("API Error")
-
-        with patch('time.sleep'):  # Skip actual sleep
-            with pytest.raises(Exception, match="All 2 API call attempts failed"):
-                client.complete(
-                    system_prompt="Test",
-                    user_prompt="Test",
-                )
-
-
-# ============================================================================
 # ExtractionResult Tests
 # ============================================================================
 
@@ -313,25 +182,27 @@ def test_extraction_result_from_dict():
 # PersonaSummarizer Tests
 # ============================================================================
 
-def test_persona_summarizer_init_with_config(generation_config):
-    """Test summarizer initialization with config."""
-    summarizer = PersonaSummarizer(generation_config)
+def test_persona_summarizer_init_with_provider(mock_llm_provider):
+    """Test summarizer initialization with provider."""
+    summarizer = PersonaSummarizer(client=mock_llm_provider)
 
-    assert summarizer.config == generation_config
-    assert summarizer.client is not None
+    assert summarizer.client is mock_llm_provider
 
 
 def test_persona_summarizer_init_from_env(mock_env):
     """Test summarizer initialization from environment."""
+    from ..llm import reset_client
+    reset_client()  # Clear cache
+
     summarizer = PersonaSummarizer()
 
-    assert summarizer.config.api_key == "test_api_key"
     assert summarizer.client is not None
+    assert summarizer.client.model_name == "anthropic/claude-3.5-sonnet"
 
 
-def test_extraction_pass(generation_config, sample_transcript, sample_metadata):
+def test_extraction_pass(mock_llm_provider, sample_transcript, sample_metadata):
     """Test extraction pass (Pass 1)."""
-    summarizer = PersonaSummarizer(generation_config)
+    summarizer = PersonaSummarizer(client=mock_llm_provider)
 
     # Mock API response with valid JSON
     extraction_json = json.dumps({
@@ -343,11 +214,11 @@ def test_extraction_pass(generation_config, sample_transcript, sample_metadata):
         "resources": [],
     })
 
-    with patch.object(summarizer.client, 'complete', return_value=(extraction_json, 500)):
-        extraction = summarizer._extract_structured_info(
-            sample_transcript,
-            sample_metadata,
-        )
+    mock_llm_provider.complete.return_value = (extraction_json, 500)
+    extraction = summarizer._extract_structured_info(
+        sample_transcript,
+        sample_metadata,
+    )
 
     assert extraction.main_topics == ["MCP", "Java"]
     assert extraction.technologies == ["LangChain4j"]
@@ -355,9 +226,9 @@ def test_extraction_pass(generation_config, sample_transcript, sample_metadata):
     assert len(extraction.extraction_hash) == 8
 
 
-def test_extraction_pass_strips_markdown_code_blocks(generation_config, sample_transcript, sample_metadata):
+def test_extraction_pass_strips_markdown_code_blocks(mock_llm_provider, sample_transcript, sample_metadata):
     """Test that extraction strips markdown code blocks from JSON."""
-    summarizer = PersonaSummarizer(generation_config)
+    summarizer = PersonaSummarizer(client=mock_llm_provider)
 
     # Mock API response with markdown code block
     response = """```json
@@ -371,30 +242,30 @@ def test_extraction_pass_strips_markdown_code_blocks(generation_config, sample_t
 }
 ```"""
 
-    with patch.object(summarizer.client, 'complete', return_value=(response, 100)):
-        extraction = summarizer._extract_structured_info(
-            sample_transcript,
-            sample_metadata,
-        )
+    mock_llm_provider.complete.return_value = (response, 100)
+    extraction = summarizer._extract_structured_info(
+        sample_transcript,
+        sample_metadata,
+    )
 
     assert extraction.main_topics == ["Test"]
 
 
-def test_extraction_pass_invalid_json_raises(generation_config, sample_transcript, sample_metadata):
+def test_extraction_pass_invalid_json_raises(mock_llm_provider, sample_transcript, sample_metadata):
     """Test that invalid JSON in extraction raises error."""
-    summarizer = PersonaSummarizer(generation_config)
+    summarizer = PersonaSummarizer(client=mock_llm_provider)
 
-    with patch.object(summarizer.client, 'complete', return_value=("not valid json", 100)):
-        with pytest.raises(Exception, match="invalid JSON"):
-            summarizer._extract_structured_info(
-                sample_transcript,
-                sample_metadata,
-            )
+    mock_llm_provider.complete.return_value = ("not valid json", 100)
+    with pytest.raises(Exception, match="invalid JSON"):
+        summarizer._extract_structured_info(
+            sample_transcript,
+            sample_metadata,
+        )
 
 
-def test_synthesis_pass(generation_config, sample_extraction, sample_persona, sample_metadata):
+def test_synthesis_pass(mock_llm_provider, sample_extraction, sample_persona, sample_metadata):
     """Test synthesis pass (Pass 2)."""
-    summarizer = PersonaSummarizer(generation_config)
+    summarizer = PersonaSummarizer(client=mock_llm_provider)
 
     summary_text = """# Developer Summary
 
@@ -404,12 +275,12 @@ Key points:
 
 [1:00] Code example shows basic setup."""
 
-    with patch.object(summarizer.client, 'complete', return_value=(summary_text, 300)):
-        summary = summarizer._synthesize_persona_summary(
-            extraction=sample_extraction,
-            persona=sample_persona,
-            metadata=sample_metadata,
-        )
+    mock_llm_provider.complete.return_value = (summary_text, 300)
+    summary = summarizer._synthesize_persona_summary(
+        extraction=sample_extraction,
+        persona=sample_persona,
+        metadata=sample_metadata,
+    )
 
     assert summary.persona_id == "developer"
     assert summary.persona_name == "Developer"
@@ -418,13 +289,13 @@ Key points:
 
 
 def test_generate_summaries_full_pipeline(
-    generation_config,
+    mock_llm_provider,
     sample_transcript,
     sample_metadata,
     sample_persona,
 ):
     """Test full generation pipeline with mocked API."""
-    summarizer = PersonaSummarizer(generation_config)
+    summarizer = PersonaSummarizer(client=mock_llm_provider)
 
     # Mock both passes
     extraction_json = json.dumps({
@@ -438,17 +309,13 @@ def test_generate_summaries_full_pipeline(
 
     synthesis_text = "# Developer Summary\nKey points about MCP and Java."
 
-    with patch.object(
-        summarizer.client,
-        'complete',
-        side_effect=[(extraction_json, 500), (synthesis_text, 300)],
-    ):
-        collection = summarizer.generate_summaries(
-            transcript_text=sample_transcript,
-            personas=[sample_persona],
-            metadata=sample_metadata,
-            video_id="HQQavvdrAA0",
-        )
+    mock_llm_provider.complete.side_effect = [(extraction_json, 500), (synthesis_text, 300)]
+    collection = summarizer.generate_summaries(
+        transcript_text=sample_transcript,
+        personas=[sample_persona],
+        metadata=sample_metadata,
+        video_id="HQQavvdrAA0",
+    )
 
     assert collection.video_id == "HQQavvdrAA0"
     assert collection.video_title == "MCP and Java Apps: Building a Client"
@@ -459,13 +326,13 @@ def test_generate_summaries_full_pipeline(
 
 
 def test_generate_summaries_skips_disabled_personas(
-    generation_config,
+    mock_llm_provider,
     sample_transcript,
     sample_metadata,
     sample_persona,
 ):
     """Test that disabled personas are skipped."""
-    summarizer = PersonaSummarizer(generation_config)
+    summarizer = PersonaSummarizer(client=mock_llm_provider)
 
     # Disable persona
     sample_persona.enabled = False
@@ -479,17 +346,17 @@ def test_generate_summaries_skips_disabled_personas(
         "resources": [],
     })
 
-    with patch.object(summarizer.client, 'complete', return_value=(extraction_json, 100)):
-        with pytest.raises(Exception, match="Failed to generate any summaries"):
-            summarizer.generate_summaries(
-                transcript_text=sample_transcript,
-                personas=[sample_persona],
-                metadata=sample_metadata,
-            )
+    mock_llm_provider.complete.return_value = (extraction_json, 100)
+    with pytest.raises(Exception, match="Failed to generate any summaries"):
+        summarizer.generate_summaries(
+            transcript_text=sample_transcript,
+            personas=[sample_persona],
+            metadata=sample_metadata,
+        )
 
 
 def test_generate_summaries_graceful_degradation(
-    generation_config,
+    mock_llm_provider,
     sample_transcript,
     sample_metadata,
     sample_persona,
@@ -497,7 +364,7 @@ def test_generate_summaries_graceful_degradation(
     """Test that one failing persona doesn't break others."""
     from ..personas.models import PersonaSummarization, PersonaPromptTemplate
 
-    summarizer = PersonaSummarizer(generation_config)
+    summarizer = PersonaSummarizer(client=mock_llm_provider)
 
     # Create two personas
     persona1 = sample_persona

@@ -11,14 +11,11 @@ Quality controls ensure grounded, consistent outputs across personas.
 import hashlib
 import json
 import logging
-import os
-import time
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from typing import Any, Dict, List, Optional
 
-from openai import OpenAI
-
+from ..llm import LLMProvider, get_client
 from .models import PersonaConfig, PersonaSummary, SummaryCollection
 
 logger = logging.getLogger(__name__)
@@ -70,132 +67,19 @@ class ExtractionResult:
         )
 
 
-@dataclass
-class GenerationConfig:
-    """Configuration for LLM generation."""
-
-    api_key: str
-    model: str = "anthropic/claude-3.5-sonnet"
-    base_url: str = "https://openrouter.ai/api/v1"
-    max_retries: int = 3
-    timeout_seconds: int = 60
-    site_url: Optional[str] = None
-    site_name: Optional[str] = None
-
-    @classmethod
-    def from_env(cls) -> 'GenerationConfig':
-        """Load configuration from environment variables."""
-        api_key = os.getenv("OPENROUTER_API_KEY", "")
-        if not api_key:
-            raise ValueError(
-                "OPENROUTER_API_KEY not found in environment. "
-                "Please set it in .env file or environment."
-            )
-
-        return cls(
-            api_key=api_key,
-            model=os.getenv("OPENROUTER_MODEL", "anthropic/claude-3.5-sonnet"),
-            base_url=os.getenv("OPENROUTER_BASE_URL", "https://openrouter.ai/api/v1"),
-            max_retries=int(os.getenv("MAX_RETRIES", "3")),
-            timeout_seconds=int(os.getenv("TIMEOUT_SECONDS", "60")),
-            site_url=os.getenv("OPENROUTER_SITE_URL"),
-            site_name=os.getenv("OPENROUTER_SITE_NAME", "agents-pub"),
-        )
-
-
-class OpenRouterClient:
-    """Client for OpenRouter API with retry logic."""
-
-    def __init__(self, config: GenerationConfig):
-        """Initialize client with configuration."""
-        self.config = config
-        self.client = OpenAI(
-            api_key=config.api_key,
-            base_url=config.base_url,
-            timeout=config.timeout_seconds,
-        )
-
-    def complete(
-        self,
-        system_prompt: str,
-        user_prompt: str,
-        max_tokens: int = 2000,
-        temperature: float = 0.3,
-    ) -> tuple[str, int]:
-        """
-        Call OpenRouter API with retry logic.
-
-        Args:
-            system_prompt: System prompt for the model
-            user_prompt: User prompt for the model
-            max_tokens: Maximum tokens to generate
-            temperature: Sampling temperature (0.0-1.0)
-
-        Returns:
-            Tuple of (response_text, token_count)
-
-        Raises:
-            Exception: If all retries fail
-        """
-        messages = [
-            {"role": "system", "content": system_prompt},
-            {"role": "user", "content": user_prompt},
-        ]
-
-        # Build headers
-        headers = {}
-        if self.config.site_url:
-            headers["HTTP-Referer"] = self.config.site_url
-        if self.config.site_name:
-            headers["X-Title"] = self.config.site_name
-
-        last_error = None
-        for attempt in range(1, self.config.max_retries + 1):
-            try:
-                logger.info(f"API call attempt {attempt}/{self.config.max_retries}")
-
-                response = self.client.chat.completions.create(
-                    model=self.config.model,
-                    messages=messages,
-                    max_tokens=max_tokens,
-                    temperature=temperature,
-                    extra_headers=headers,
-                )
-
-                content = response.choices[0].message.content or ""
-                tokens = response.usage.total_tokens if response.usage else 0
-
-                logger.info(f"API call succeeded: {tokens} tokens used")
-                return content, tokens
-
-            except Exception as e:
-                last_error = e
-                logger.warning(f"API call attempt {attempt} failed: {e}")
-
-                if attempt < self.config.max_retries:
-                    # Exponential backoff: 2^attempt seconds
-                    wait_time = 2 ** attempt
-                    logger.info(f"Retrying in {wait_time} seconds...")
-                    time.sleep(wait_time)
-
-        # All retries failed
-        raise Exception(f"All {self.config.max_retries} API call attempts failed: {last_error}")
-
-
 class PersonaSummarizer:
     """Generate persona-specific summaries from transcripts."""
 
     PROMPT_VERSION = "0.1.0"
 
-    def __init__(self, config: Optional[GenerationConfig] = None):
+    def __init__(self, client: Optional[LLMProvider] = None):
         """
         Initialize summarizer.
 
         Args:
-            config: Generation configuration (defaults to environment config)
+            client: LLM provider instance (defaults to OpenRouter from env)
         """
-        self.config = config or GenerationConfig.from_env()
-        self.client = OpenRouterClient(self.config)
+        self.client = client or get_client()
 
     def generate_summaries(
         self,
@@ -260,7 +144,7 @@ class PersonaSummarizer:
             personas=summaries,
             extraction=extraction.to_dict(),
             generated_at=datetime.now(timezone.utc).isoformat(),
-            model_used=self.config.model,
+            model_used=self.client.model_name,
             prompt_version=self.PROMPT_VERSION,
         )
 
@@ -454,7 +338,7 @@ Generate the summary now."""
                 persona_name=persona.name,
                 summary=response_text.strip(),
                 generated_at=datetime.now(timezone.utc).isoformat(),
-                model_used=self.config.model,
+                model_used=self.client.model_name,
                 token_count=tokens,
             )
 

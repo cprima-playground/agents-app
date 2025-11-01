@@ -183,7 +183,16 @@ def test_module_skeletons_import():
     from ..llm import __all__ as llm_all
     from ..rendering import __all__ as rendering_all
 
-    # Should be empty (no implementations yet)
+    # transcripts and rendering should be empty (no implementations yet)
     assert transcripts_all == []
-    assert llm_all == []
     assert rendering_all == []
+
+    # llm module is now fully implemented
+    assert llm_all == [
+        "LLMProvider",
+        "OpenRouterConfig",
+        "OpenRouterError",
+        "RequestsOpenRouterClient",
+        "get_client",
+        "reset_client",
+    ]

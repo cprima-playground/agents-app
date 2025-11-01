@@ -13,7 +13,6 @@ Public API:
     load_personas - Convenience function to load all personas
     PersonaSummarizer - Generate summaries from transcripts
     SummaryValidator - Validate summary quality
-    GenerationConfig - LLM generation configuration
 
 Example:
     >>> from agents_pub.personas import load_personas, PersonaSummarizer
@@ -47,12 +46,7 @@ from .models import (
     PersonaOutput,
 )
 from .loader import PersonaLoader, load_personas
-from .generator import (
-    PersonaSummarizer,
-    OpenRouterClient,
-    GenerationConfig,
-    ExtractionResult,
-)
+from .generator import PersonaSummarizer, ExtractionResult
 from .validator import SummaryValidator, ValidationResult
 
 __all__ = [
@@ -71,8 +65,6 @@ __all__ = [
     "load_personas",
     # Generator
     "PersonaSummarizer",
-    "OpenRouterClient",
-    "GenerationConfig",
     "ExtractionResult",
     # Validator
     "SummaryValidator",
