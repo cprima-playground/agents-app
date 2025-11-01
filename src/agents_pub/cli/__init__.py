@@ -41,7 +41,7 @@ except ImportError:
     pass
 
 # Import command modules
-from .commands import summarize, build, config as config_cmd
+from .commands import summarize, build, config as config_cmd, publish
 
 # Create main Typer app
 app = typer.Typer(
@@ -136,6 +136,7 @@ def main(
 app.add_typer(summarize.app, name="summarize")
 app.add_typer(build.app, name="build")
 app.add_typer(config_cmd.app, name="config")
+app.add_typer(publish.app, name="publish")
 
 
 if __name__ == "__main__":

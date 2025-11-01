@@ -108,3 +108,75 @@ def check():
     console.print("[yellow]Checking environment...[/yellow]")
     console.print("[dim]Command coming soon...[/dim]")
     raise NotImplementedError("Config check command not yet implemented")
+
+
+@app.command()
+def channels(
+    show_all: bool = typer.Option(
+        False,
+        "--all",
+        "-a",
+        help="Show all channels including disabled",
+    ),
+):
+    """
+    List available publication channels.
+
+    Shows all channels defined in data/channels/catalog.yaml with their
+    type, owner, and metadata (repo, branch, staging directory).
+
+    Example:
+        agents-pub config channels
+        agents-pub config channels --all
+    """
+    from agents_pub.channels import load_catalog
+
+    try:
+        catalog = load_catalog()
+    except FileNotFoundError as e:
+        console.print(f"[red]Error:[/red] {e}")
+        console.print("[dim]Run from project root or create data/channels/catalog.yaml[/dim]")
+        raise typer.Exit(1)
+    except Exception as e:
+        console.print(f"[red]Failed to load channel catalog:[/red] {e}")
+        raise typer.Exit(1)
+
+    # Filter channels
+    channels_to_show = catalog.channels if show_all else catalog.list_enabled_channels()
+
+    if not channels_to_show:
+        console.print("[yellow]No channels found[/yellow]")
+        return
+
+    # Create table
+    table = Table(title="Publication Channels", show_header=True, header_style="bold cyan")
+    table.add_column("ID", style="cyan", no_wrap=True)
+    table.add_column("Label", style="white")
+    table.add_column("Type", style="magenta")
+    table.add_column("Owner", style="blue")
+    table.add_column("Repo", style="green")
+    table.add_column("Branch", style="yellow")
+    table.add_column("Staging", style="dim")
+    table.add_column("Status", justify="center")
+
+    for channel in channels_to_show:
+        status = "✓" if channel.enabled else "✗"
+        status_style = "green" if channel.enabled else "red"
+
+        table.add_row(
+            channel.id,
+            channel.label,
+            channel.type,
+            channel.owner,
+            channel.metadata.repo or "-",
+            channel.metadata.branch or "-",
+            channel.metadata.staging_dir or "-",
+            f"[{status_style}]{status}[/{status_style}]",
+        )
+
+    console.print(table)
+    console.print(f"\n[dim]Total: {len(channels_to_show)} channel(s)[/dim]")
+
+    if not show_all and len(channels_to_show) < len(catalog.channels):
+        disabled_count = len(catalog.channels) - len(channels_to_show)
+        console.print(f"[dim]({disabled_count} disabled channel(s) hidden, use --all to show)[/dim]")

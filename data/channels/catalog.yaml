@@ -1,0 +1,56 @@
+# Channel Catalog
+# Defines publication channels for distributing generated content
+
+channels:
+  # Production channel for agents-app
+  - id: agents-app-gh-pages
+    label: "Agents App GitHub Pages"
+    type: github-pages
+    owner: cprima-playground
+    enabled: true
+    description: "Production site for AI agent video summaries"
+    metadata:
+      repo: cprima-playground/agents-app
+      branch: gh-pages
+      pages_dir: docs
+      staging_dir: build/docs
+
+  # Example GitHub Pages channel
+  - id: example-gh-pages
+    label: "Example GitHub Pages Site"
+    type: github-pages
+    owner: example-org
+    enabled: false
+    description: "Example channel configuration for GitHub Pages deployment"
+    metadata:
+      repo: example-org/example-repo
+      branch: gh-pages
+      pages_dir: docs
+      staging_dir: build/docs
+
+  # Example Teams channel (placeholder for future implementation)
+  - id: example-teams-channel
+    label: "Example MS Teams Channel"
+    type: teams
+    owner: example-team
+    enabled: false
+    description: "Example channel configuration for MS Teams posting"
+    metadata:
+      repo: ""  # Teams channels don't use git repos
+      branch: ""
+      pages_dir: ""
+      staging_dir: ""
+
+# Add your own channels below using this template:
+#
+# - id: my-channel-id
+#   label: "My Channel Name"
+#   type: github-pages
+#   owner: my-org
+#   enabled: true
+#   description: "Description of this channel"
+#   metadata:
+#     repo: my-org/my-repo
+#     branch: gh-pages
+#     pages_dir: docs
+#     staging_dir: build/docs

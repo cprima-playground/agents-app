@@ -1,0 +1,23 @@
+entries:
+- channel: agents-app-gh-pages
+  status: shipped
+  publication_id: mcp-and-java-apps-building-a-client
+  summary_path: workspace/transcripts/mcp-and-java-apps-building-a-client/summaries.json
+  transcript_source: workspace/transcripts/mcp-and-java-apps-building-a-client
+  persona_ids:
+  - developer
+  - architect
+  - manager
+  published_at: '2025-11-01T12:37:30.385915Z'
+  notes: 'MCP and Java Apps: Building a Client - Microsoft Developer video'
+- channel: agents-app-gh-pages
+  status: shipped
+  publication_id: aws-strands-agents-part-1
+  summary_path: workspace/transcripts/aws-strands-agents-part-1/summaries.json
+  transcript_source: workspace/transcripts/aws-strands-agents-part-1
+  persona_ids:
+  - developer
+  - architect
+  - manager
+  published_at: '2025-11-01T12:37:30.385915Z'
+  notes: AWS Strands Agents Part 1 - Arindam Majumder video
