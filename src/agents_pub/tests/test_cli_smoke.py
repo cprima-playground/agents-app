@@ -31,15 +31,13 @@ runner = CliRunner()
 def test_cli_imports():
     """Test that CLI modules import without errors."""
     from ..cli import app
-    from ..cli.commands import summarize, build, publish, serve
+    from ..cli.commands import summarize, build
     from ..cli.commands import config as config_cmd
 
     # Should import successfully
     assert app is not None
     assert summarize.app is not None
     assert build.app is not None
-    assert publish.app is not None
-    assert serve.app is not None
     assert config_cmd.app is not None
 
 
@@ -49,7 +47,7 @@ def test_cli_help():
 
     assert result.exit_code == 0
     assert "agents-pub" in result.stdout
-    assert "Generate and publish persona-based content summaries" in result.stdout
+    assert "Generate persona-based summaries" in result.stdout
 
 
 def test_cli_version():
@@ -71,8 +69,6 @@ def test_all_commands_discoverable():
     # All main commands should be listed
     assert "summarize" in result.stdout
     assert "build" in result.stdout
-    assert "publish" in result.stdout
-    assert "serve" in result.stdout
     assert "config" in result.stdout
 
 
@@ -96,24 +92,6 @@ def test_build_help():
     assert result.exit_code == 0
     assert "build" in result.stdout.lower()
     assert "html" in result.stdout.lower() or "page" in result.stdout.lower()
-
-
-def test_publish_help():
-    """Test publish command help."""
-    result = runner.invoke(app, ["publish", "--help"])
-
-    assert result.exit_code == 0
-    assert "publish" in result.stdout.lower()
-    assert "workflow" in result.stdout.lower()
-
-
-def test_serve_help():
-    """Test serve command help."""
-    result = runner.invoke(app, ["serve", "--help"])
-
-    assert result.exit_code == 0
-    assert "serve" in result.stdout.lower()
-    assert "server" in result.stdout.lower() or "preview" in result.stdout.lower()
 
 
 def test_config_help():
@@ -148,24 +126,6 @@ def test_build_pages_raises_not_implemented(tmp_path):
     summary_file.write_text("{}")
 
     result = runner.invoke(app, ["build", "pages", str(summary_file)])
-
-    # Should exit with error
-    assert result.exit_code != 0
-    assert "coming soon" in result.stdout.lower()
-
-
-def test_publish_workflow_raises_not_implemented():
-    """Test that publish workflow command raises NotImplementedError."""
-    result = runner.invoke(app, ["publish", "workflow", "https://example.com/video"])
-
-    # Should exit with error
-    assert result.exit_code != 0
-    assert "coming soon" in result.stdout.lower()
-
-
-def test_serve_start_raises_not_implemented():
-    """Test that serve start command raises NotImplementedError."""
-    result = runner.invoke(app, ["serve", "start"])
 
     # Should exit with error
     assert result.exit_code != 0

@@ -1,16 +1,13 @@
 """
 Command-line interface for agents-pub.
 
-This CLI provides commands for extracting transcripts, generating persona-based
-summaries, building HTML pages, and managing the publication workflow.
+This CLI provides commands for generating persona-based summaries and
+building HTML pages from video transcripts.
 
 Usage:
     agents-pub --help
-    agents-pub extract <url>
     agents-pub summarize <transcript-file>
     agents-pub build <summary-file>
-    agents-pub publish <url>
-    agents-pub serve
     agents-pub config validate
 """
 
@@ -22,13 +19,13 @@ import typer
 from rich.console import Console
 from rich.logging import RichHandler
 
-# Import command modules (will be created)
-from .commands import summarize, build, publish, serve, config as config_cmd
+# Import command modules
+from .commands import summarize, build, config as config_cmd
 
 # Create main Typer app
 app = typer.Typer(
     name="agents-pub",
-    help="Generate and publish persona-based content summaries from video transcripts.",
+    help="Generate persona-based summaries and build HTML pages from video transcripts.",
     add_completion=False,
     rich_markup_mode="rich",
 )
@@ -100,10 +97,10 @@ def main(
     ),
 ):
     """
-    agents-pub: Generate and publish persona-based content summaries.
+    agents-pub: Generate persona-based content summaries.
 
-    This tool extracts transcripts from videos, generates persona-specific summaries
-    using LLMs, and builds publication-ready HTML pages.
+    This tool generates persona-specific summaries from video transcripts
+    using LLMs and builds publication-ready HTML pages.
     """
     # Update global state
     state.verbose = verbose
@@ -117,8 +114,6 @@ def main(
 # Register commands
 app.add_typer(summarize.app, name="summarize")
 app.add_typer(build.app, name="build")
-app.add_typer(publish.app, name="publish")
-app.add_typer(serve.app, name="serve")
 app.add_typer(config_cmd.app, name="config")
 
 
