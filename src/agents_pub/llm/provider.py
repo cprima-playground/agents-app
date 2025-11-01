@@ -273,6 +273,8 @@ class RequestsOpenRouterClient:
                 logger.info(
                     f"OpenRouter API call attempt {attempt + 1}/{self.config.max_retries}"
                 )
+                logger.debug(f"Payload: {payload}")
+                logger.debug(f"Headers: {dict(headers, Authorization='Bearer ***')}")
 
                 resp = self.session.post(
                     f"{self.config.base_url}/chat/completions",
@@ -282,6 +284,7 @@ class RequestsOpenRouterClient:
                 )
                 resp.raise_for_status()
                 data = resp.json()
+                logger.debug(f"Response: {data}")
 
                 # Validate response structure
                 if "choices" not in data or not data["choices"]:
@@ -311,6 +314,7 @@ class RequestsOpenRouterClient:
                 tokens = usage.get("total_tokens", 0)
 
                 logger.info(f"API call succeeded: {tokens} tokens used")
+                logger.debug(f"Extracted text: {text[:200]}")
                 return (text, tokens)
 
             except requests.HTTPError as exc:
