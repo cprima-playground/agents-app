@@ -227,7 +227,7 @@ def load_transcript_metadata(transcript_path: Path) -> Dict[str, Any]:
     with open(transcript_path, 'r', encoding='utf-8') as f:
         data = json.load(f)
 
-    metadata = data.get('metadata', {})
+    metadata = data.get('metadata') or {}  # Handle None case when metadata is null in JSON
 
     # Format upload date
     upload_date = metadata.get('upload_date', '')
@@ -246,6 +246,7 @@ def load_transcript_metadata(transcript_path: Path) -> Dict[str, Any]:
         'channel_url': metadata.get('channel_url', ''),
         'channel_follower_count': metadata.get('channel_follower_count'),
         'channel_is_verified': metadata.get('channel_is_verified', False),
+        'channel_description': metadata.get('channel_description', ''),
         'duration_string': metadata.get('duration_string', ''),
         'upload_date': upload_date,
         'upload_date_formatted': upload_date_formatted,
@@ -297,6 +298,33 @@ def build_html_page(
     if transcript_json and transcript_json.exists():
         transcript_metadata = load_transcript_metadata(transcript_json)
         template_context.update(transcript_metadata)
+
+        # Also load metadata-{hash}.json if it exists (for channel_description and other extended metadata)
+        metadata_pattern = transcript_json.parent / 'metadata-*.json'
+        metadata_files = list(transcript_json.parent.glob('metadata-*.json'))
+        if metadata_files:
+            metadata_file = metadata_files[0]  # Use first match
+            try:
+                with open(metadata_file, 'r', encoding='utf-8') as f:
+                    extended_metadata = json.load(f)
+                # Merge channel metadata fields from extended metadata
+                if 'channel_description' in extended_metadata:
+                    template_context['channel_description'] = extended_metadata['channel_description']
+                if 'channel_follower_count' in extended_metadata:
+                    if not template_context.get('channel_follower_count'):
+                        template_context['channel_follower_count'] = extended_metadata['channel_follower_count']
+                if 'channel_is_verified' in extended_metadata:
+                    if not template_context.get('channel_is_verified'):
+                        template_context['channel_is_verified'] = extended_metadata['channel_is_verified']
+                # Also load uploader if not already set (for cases where transcript metadata is null)
+                if 'uploader' in extended_metadata:
+                    if not template_context.get('uploader'):
+                        template_context['uploader'] = extended_metadata['uploader']
+            except Exception as e:
+                # Log errors loading extended metadata for debugging
+                import logging
+                logging.warning(f"Failed to load extended metadata from {metadata_file}: {e}")
+                pass
 
     # Determine output path
     if output_path is None:
