@@ -19,6 +19,27 @@ import typer
 from rich.console import Console
 from rich.logging import RichHandler
 
+# Set UTF-8 encoding for Windows console
+import sys
+import os
+if sys.platform == "win32":
+    # Force UTF-8 encoding to support Rich Unicode characters
+    if hasattr(sys.stdout, 'reconfigure'):
+        sys.stdout.reconfigure(encoding='utf-8')
+    if hasattr(sys.stderr, 'reconfigure'):
+        sys.stderr.reconfigure(encoding='utf-8')
+    # Set environment variable for subprocesses
+    os.environ['PYTHONIOENCODING'] = 'utf-8'
+
+# Load .env file if available
+try:
+    from dotenv import load_dotenv
+    # Look for .env in current directory or parent directories
+    load_dotenv(dotenv_path=Path.cwd() / ".env", verbose=False)
+except ImportError:
+    # python-dotenv not installed, rely on existing environment
+    pass
+
 # Import command modules
 from .commands import summarize, build, config as config_cmd
 
