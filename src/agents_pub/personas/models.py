@@ -237,3 +237,43 @@ class SummaryCollection:
             result['extraction'] = self.extraction
 
         return result
+
+    @classmethod
+    def from_dict(cls, data: Dict[str, Any]) -> 'SummaryCollection':
+        """
+        Create SummaryCollection from dictionary (loaded from JSON).
+
+        Args:
+            data: Dictionary containing summary collection data
+
+        Returns:
+            SummaryCollection instance
+        """
+        personas = [
+            PersonaSummary(
+                persona_id=p['persona_id'],
+                persona_name=p['persona_name'],
+                summary=p['summary'],
+                generated_at=p['generated_at'],
+                model_used=p['model_used'],
+                icon=p.get('icon'),
+                color=p.get('color'),
+                token_count=p.get('token_count'),
+                confidence_score=p.get('confidence_score'),
+            )
+            for p in data['personas']
+        ]
+
+        return cls(
+            video_id=data['video_id'],
+            video_title=data['video_title'],
+            personas=personas,
+            generated_at=data['generated_at'],
+            model_used=data['model_used'],
+            prompt_version=data['prompt_version'],
+            transcript_hash=data.get('transcript_hash', ''),
+            video_url=data.get('video_url', ''),
+            video_duration=data.get('video_duration', ''),
+            pipeline_version=data.get('pipeline_version'),
+            extraction=data.get('extraction'),
+        )

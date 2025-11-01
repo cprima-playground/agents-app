@@ -5,9 +5,11 @@ This adapter handles transcript JSON produced by YouTube ingestion
 (via yt-dlp and subxx toolkit).
 """
 
+from datetime import datetime
 from typing import Any, Dict, List, Optional
 
 from .base_adapter import TranscriptAdapter
+from ..models.creative_work import VideoWork, Creator, Publisher, Identifier
 
 
 class YouTubeTranscriptAdapter(TranscriptAdapter):
@@ -30,6 +32,96 @@ class YouTubeTranscriptAdapter(TranscriptAdapter):
         adapter, so it acts as a fallback.
         """
         return "extracted_paragraphs" in transcript
+
+    def extract_work(self, transcript: Dict[str, Any]) -> VideoWork:
+        """
+        Extract VideoWork metadata from YouTube transcript JSON.
+
+        Converts yt-dlp metadata to library-standard VideoWork model
+        following Dublin Core / Schema.org conventions.
+
+        Args:
+            transcript: Dictionary containing YouTube transcript data
+
+        Returns:
+            VideoWork instance with normalized metadata
+
+        Raises:
+            ValueError: If required metadata fields are missing
+        """
+        meta = transcript.get("metadata", {})
+        if not meta:
+            raise ValueError("transcript has no metadata section")
+
+        # Extract creator (uploader)
+        creators = []
+        uploader_name = meta.get("uploader") or meta.get("channel")
+        if uploader_name:
+            creators.append(Creator(
+                name=uploader_name,
+                type="person",  # Could be org, but yt-dlp doesn't distinguish
+                url=meta.get("channel_url"),
+                identifier=meta.get("channel_id")
+            ))
+
+        # Extract channel as publisher
+        channel = None
+        channel_name = meta.get("channel")
+        if channel_name:
+            channel = Publisher(
+                name=channel_name,
+                url=meta.get("channel_url")
+            )
+
+        # Extract identifiers
+        identifiers = []
+        video_id = meta.get("id")
+        if video_id:
+            identifiers.append(Identifier(scheme="youtube_id", value=video_id))
+
+        webpage_url = meta.get("webpage_url")
+        if webpage_url:
+            identifiers.append(Identifier(scheme="url", value=webpage_url))
+
+        # Parse upload date (yt-dlp format: "20250729")
+        published_date = None
+        upload_date_str = meta.get("upload_date")
+        if upload_date_str:
+            try:
+                published_date = datetime.strptime(upload_date_str, "%Y%m%d")
+            except (ValueError, TypeError):
+                pass
+
+        # Extract tags/subjects
+        subjects = []
+        if meta.get("tags"):
+            subjects.extend(meta["tags"])
+        if meta.get("categories"):
+            subjects.extend(meta["categories"])
+
+        # Create VideoWork instance
+        return VideoWork(
+            title=meta.get("title", "Untitled"),
+            creators=creators,
+            publisher=Publisher(name="YouTube", url="https://www.youtube.com"),
+            created_date=published_date,
+            published_date=published_date,
+            identifiers=identifiers,
+            source_url=webpage_url,
+            format="video",
+            language=meta.get("language", "en"),
+            subjects=subjects,
+            duration=meta.get("duration"),
+            thumbnail_url=meta.get("thumbnail"),
+            channel=channel,
+            view_count=meta.get("view_count"),
+            like_count=meta.get("like_count"),
+            extra={
+                "description": meta.get("description"),
+                "age_limit": meta.get("age_limit"),
+                "live_status": meta.get("live_status"),
+            }
+        )
 
     def _normalize_paragraph_item(self, item: Any) -> Optional[str]:
         """

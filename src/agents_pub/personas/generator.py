@@ -169,7 +169,11 @@ GROUNDING RULES:
 - If something is unclear, note it as such
 - Do NOT add your own interpretations or knowledge
 
-Output must be valid JSON matching the specified schema."""
+OUTPUT FORMAT:
+- Output ONLY valid JSON matching the specified schema
+- Do NOT include any explanatory text before or after the JSON
+- Do NOT add notes, comments, or additional explanations
+- The response must be parseable as pure JSON"""
 
         title = metadata.get("title", "Unknown")
         duration = metadata.get("duration", "Unknown")
@@ -218,7 +222,7 @@ Extract the following information as JSON:
   ]
 }}
 
-Ensure all timestamps are accurate and all content is grounded in the transcript."""
+IMPORTANT: Output ONLY the JSON object above with no additional text, explanations, or commentary before or after. Ensure all timestamps are accurate and all content is grounded in the transcript."""
 
         try:
             response_text, tokens = self.client.complete(
@@ -228,6 +232,15 @@ Ensure all timestamps are accurate and all content is grounded in the transcript
                 temperature=0.1,  # Low temperature for factual extraction
             )
 
+            # DEBUG: Save raw response to workspace/temp
+            from pathlib import Path
+            import time
+            debug_dir = Path("workspace/temp")
+            debug_dir.mkdir(parents=True, exist_ok=True)
+            debug_file = debug_dir / f"extraction_response_{int(time.time())}.txt"
+            debug_file.write_text(response_text, encoding='utf-8')
+            logger.info(f"Saved raw extraction response to: {debug_file}")
+
             # Parse JSON response
             # Strip markdown code blocks if present
             response_text = response_text.strip()
@@ -236,7 +249,18 @@ Ensure all timestamps are accurate and all content is grounded in the transcript
                 lines = response_text.split("\n")
                 response_text = "\n".join(lines[1:-1])
 
-            data = json.loads(response_text)
+            # Parse JSON - handle case where LLM adds extra text after JSON
+            try:
+                data = json.loads(response_text)
+            except json.JSONDecodeError as e:
+                # If there's extra data after the JSON, try parsing just the JSON part
+                if "Extra data" in str(e):
+                    # Find the end of the first complete JSON object
+                    decoder = json.JSONDecoder()
+                    data, idx = decoder.raw_decode(response_text)
+                    logger.warning(f"LLM added extra text after JSON (ignored): {response_text[idx:].strip()[:100]}")
+                else:
+                    raise
 
             # Create hash of extraction for versioning
             extraction_str = json.dumps(data, sort_keys=True)

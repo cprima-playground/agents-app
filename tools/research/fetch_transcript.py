@@ -69,15 +69,22 @@ def extract_video_id(input_str):
 
 def get_video_metadata(youtube_url):
     """
-    Fetch full video metadata using yt-dlp via uv.
+    Fetch full video metadata using yt-dlp from subxx venv.
 
     Returns:
         dict: Video metadata, or None if failed
     """
     try:
-        # Use uv run yt-dlp to get video info
+        # Get repo root and construct path to yt-dlp in subxx venv
+        repo_root = Path(__file__).resolve().parent.parent.parent
+        if sys.platform == "win32":
+            yt_dlp_path = repo_root / "vendor" / "cprima" / "subxx-gist" / ".venv" / "Scripts" / "yt-dlp.exe"
+        else:
+            yt_dlp_path = repo_root / "vendor" / "cprima" / "subxx-gist" / ".venv" / "bin" / "yt-dlp"
+
+        # Use yt-dlp from subxx venv to get video info
         result = subprocess.run(
-            ["uv", "run", "yt-dlp", "--dump-json", "--no-playlist", youtube_url],
+            [str(yt_dlp_path), "--dump-json", "--no-playlist", youtube_url],
             capture_output=True,
             text=True,
             check=True,
@@ -165,8 +172,8 @@ def main():
     # Get repo root (script is in tools/research/, repo root is 2 levels up)
     repo_root = Path(__file__).resolve().parent.parent.parent
 
-    # Construct command
-    subxx_path = repo_root / "vendor" / "cprima" / "subxx-gist" / "__main__.py"
+    # Setup paths
+    subxx_dir = repo_root / "vendor" / "cprima" / "subxx-gist"
     output_dir = repo_root / "workspace" / "transcripts"
     folder_path = output_dir / slugified
 
@@ -186,8 +193,14 @@ def main():
     # Download thumbnails first
     print("Downloading thumbnails...")
     try:
+        # Use yt-dlp from subxx venv
+        if sys.platform == "win32":
+            yt_dlp_path = repo_root / "vendor" / "cprima" / "subxx-gist" / ".venv" / "Scripts" / "yt-dlp.exe"
+        else:
+            yt_dlp_path = repo_root / "vendor" / "cprima" / "subxx-gist" / ".venv" / "bin" / "yt-dlp"
+
         thumbnail_cmd = [
-            "uv", "run", "yt-dlp",
+            str(yt_dlp_path),
             "--write-thumbnail",
             "--skip-download",
             "--convert-thumbnails", "jpg",
@@ -200,9 +213,10 @@ def main():
         print("[WARN] Thumbnail download failed (continuing anyway)")
 
     # Download and extract subtitles (with 5-minute timestamp markers)
+    # Use uv run --directory to run subxx in its own environment
     cmd = [
-        "uv", "run", "python", str(subxx_path),
-        "subs", youtube_url,
+        "uv", "run", "--directory", str(subxx_dir),
+        "subxx", "subs", youtube_url,
         "--langs", "en",
         "--md",
         "--timestamps", "300",  # 5-minute intervals

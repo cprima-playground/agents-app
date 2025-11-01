@@ -20,7 +20,7 @@ from ...personas import (
     SummaryValidator,
     load_personas,
 )
-from ...transcript_utils import build_llm_input
+from ...transcript_utils import build_llm_input, get_adapter
 
 app = typer.Typer(help="Generate persona-based summaries from transcripts")
 console = Console()
@@ -85,16 +85,41 @@ def generate(
         with open(transcript, "r", encoding="utf-8") as f:
             transcript_data = json.load(f)
 
-        # Extract metadata
-        metadata = {
-            "title": transcript_data.get("title", "Unknown"),
-            "id": transcript_data.get("id", "unknown"),
-            "uploader": transcript_data.get("uploader"),
-            "duration": transcript_data.get("duration"),
-        }
+        # Get appropriate adapter and extract metadata
+        adapter = get_adapter(transcript_data)
 
-        console.print(f"[dim]Title:[/dim] {metadata['title']}")
-        console.print(f"[dim]Video ID:[/dim] {metadata['id']}")
+        # Extract structured metadata using the adapter
+        try:
+            work = adapter.extract_work(transcript_data)
+            console.print(f"[dim]Title:[/dim] {work.title}")
+
+            # Get video ID from identifiers
+            video_id = "unknown"
+            for identifier in work.identifiers:
+                if identifier.scheme == "youtube_id":
+                    video_id = identifier.value
+                    break
+            console.print(f"[dim]Video ID:[/dim] {video_id}")
+
+            # Prepare metadata dict for downstream use
+            metadata = {
+                "title": work.title,
+                "id": video_id,
+                "uploader": work.creators[0].name if work.creators else None,
+                "duration": work.duration,
+            }
+        except (AttributeError, ValueError) as e:
+            # Fallback to simple extraction if adapter doesn't support extract_work()
+            logger.warning(f"Could not extract structured metadata: {e}")
+            meta = transcript_data.get("metadata", {})
+            metadata = {
+                "title": meta.get("title", "Unknown"),
+                "id": meta.get("id", "unknown"),
+                "uploader": meta.get("uploader"),
+                "duration": meta.get("duration"),
+            }
+            console.print(f"[dim]Title:[/dim] {metadata['title']}")
+            console.print(f"[dim]Video ID:[/dim] {metadata['id']}")
 
         # Convert transcript to LLM input format
         logger.info("Converting transcript to LLM input format")
