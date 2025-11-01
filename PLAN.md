@@ -19,18 +19,18 @@
   - [x] Persona inheritance resolution with deep merge
 - [x] Create src/agents_pub/personas/generator.py (LLM summary generation)
 - [x] Create src/agents_pub/personas/validator.py (quality controls)
-- [x] Add comprehensive tests (87 total tests, all passing)
+- [x] Add comprehensive tests (122 total tests passing, 1 skipped)
 - [x] Move persona data to src/agents_pub/data/ for package bundling
-- [ ] Add persona configuration files in personas/profiles/
+- [x] Persona configurations in data/agents_pub/personas.json (JSON format)
 
 ### Phase 1.3: Summary Generation Pipeline
-- [x] Implement OpenRouter API client (in generator.py)
+- [x] Implement OpenRouter API client (src/agents_pub/llm/provider.py - Protocol-based)
 - [x] Parse transcript JSON from subxx output (via transcript_utils)
 - [x] Generate summaries for each configured persona (two-pass approach)
-- [x] Add error handling and retry logic (exponential backoff)
+- [x] Add error handling and retry logic (exponential backoff with TOML config)
 - [x] Implement quality validation system (validator.py)
-- [ ] Create tools/generate_summaries.py CLI tool
-- [ ] Output unified summaries JSON file: summaries-{hash}.json
+- [x] Create CLI command: `agents-pub summarize generate`
+- [x] Output unified summaries JSON file: summaries.json
 
 ### Phase 1.4: GitHub Pages Structure
 - [ ] Create docs/ directory structure

@@ -1,3 +1,6 @@
 [submodule "vendor/cprima/subxx-gist"]
 	path = vendor/cprima/subxx-gist
 	url = https://gist.github.com/cprima/1ec077cb315295e349ee61dccf13f6b2
+[submodule "vendor/cprima-forge/cli-manifest"]
+	path = vendor/cprima-forge/cli-manifest
+	url = git@github.com:cprima-forge/cli-manifest.git

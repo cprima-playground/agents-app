@@ -106,17 +106,19 @@ def test_config_help():
 # NotImplementedError Tests
 # ============================================================================
 
-def test_summarize_generate_raises_not_implemented(tmp_path):
-    """Test that summarize generate command raises NotImplementedError."""
-    # Create dummy transcript file
-    transcript_file = tmp_path / "transcript.json"
-    transcript_file.write_text("{}")
+def test_summarize_generate_requires_valid_transcript(tmp_path):
+    """Test that summarize generate command is implemented and validates input.
+
+    The command should fail gracefully with invalid transcript data.
+    We only verify exit code due to Rich console compatibility with test runners.
+    """
+    # Create file that doesn't exist
+    transcript_file = tmp_path / "nonexistent.json"
 
     result = runner.invoke(app, ["summarize", "generate", str(transcript_file)])
 
-    # Should exit with error
+    # Should exit with error (file not found)
     assert result.exit_code != 0
-    assert "coming soon" in result.stdout.lower()
 
 
 def test_build_pages_raises_not_implemented(tmp_path):
