@@ -9,13 +9,66 @@ from __future__ import annotations
 
 import logging
 import os
+import sys
 import time
 from dataclasses import dataclass
-from typing import Protocol, Tuple
+from pathlib import Path
+from typing import Any, Protocol, Tuple
 
 import requests
 
+# Use tomllib (3.11+) or tomli (3.9-3.10)
+if sys.version_info >= (3, 11):
+    import tomllib
+else:
+    try:
+        import tomli as tomllib
+    except ImportError:
+        tomllib = None  # type: ignore[assignment]
+
 logger = logging.getLogger(__name__)
+
+
+def _load_toml_config() -> dict[str, Any]:
+    """Load configuration from .openrouter.toml file.
+
+    Searches for .openrouter.toml in:
+    1. Current working directory
+    2. User's home directory (~/.openrouter.toml)
+
+    Returns:
+        Dictionary with config sections (empty dict if no file found)
+
+    Example .openrouter.toml:
+        [retry]
+        max_retries = 5
+        base_delay = 2.0
+        max_delay = 120.0
+
+        [connection]
+        timeout = 90.0
+    """
+    if tomllib is None:
+        return {}
+
+    # Search paths in order
+    search_paths = [
+        Path.cwd() / ".openrouter.toml",
+        Path.home() / ".openrouter.toml",
+    ]
+
+    for config_path in search_paths:
+        if config_path.exists():
+            try:
+                with open(config_path, "rb") as f:
+                    config = tomllib.load(f)
+                logger.info(f"Loaded config from {config_path}")
+                return config
+            except Exception as exc:
+                logger.warning(f"Failed to load {config_path}: {exc}")
+                continue
+
+    return {}
 
 
 class LLMProvider(Protocol):
@@ -84,16 +137,28 @@ class OpenRouterConfig:
 
     @classmethod
     def from_env(cls) -> OpenRouterConfig:
-        """Load configuration from environment variables.
+        """Load configuration from .openrouter.toml and environment variables.
 
-        Environment variables:
+        Loading priority (later overrides earlier):
+        1. Dataclass defaults
+        2. .openrouter.toml file (cwd or ~/.openrouter.toml)
+        3. Environment variables
+
+        Environment variables (deployment config):
             OPENROUTER_API_KEY: API key (required)
             OPENROUTER_MODEL: Model identifier
             OPENROUTER_BASE_URL: API base URL
-            OPENROUTER_TIMEOUT: Request timeout in seconds
-            OPENROUTER_MAX_RETRIES: Maximum retry attempts
             OPENROUTER_SITE_URL: Site URL for tracking
             OPENROUTER_SITE_NAME: Site name for tracking
+
+        TOML config file (operational tuning):
+            [connection]
+            timeout = 90.0
+
+            [retry]
+            max_retries = 5
+            base_delay = 2.0
+            max_delay = 120.0
 
         Returns:
             OpenRouterConfig instance
@@ -101,6 +166,12 @@ class OpenRouterConfig:
         Raises:
             OpenRouterError: If OPENROUTER_API_KEY is not set
         """
+        # Load TOML config
+        toml_config = _load_toml_config()
+        connection = toml_config.get("connection", {})
+        retry = toml_config.get("retry", {})
+
+        # Check required API key
         api_key = os.getenv("OPENROUTER_API_KEY")
         if not api_key:
             raise OpenRouterError(
@@ -108,12 +179,15 @@ class OpenRouterConfig:
                 "Please set it in your .env file or environment."
             )
 
+        # Build config with priority: defaults → TOML → env vars
         return cls(
             api_key=api_key,
             model=os.getenv("OPENROUTER_MODEL", "anthropic/claude-3.5-sonnet"),
             base_url=os.getenv("OPENROUTER_BASE_URL", "https://openrouter.ai/api/v1"),
-            timeout=float(os.getenv("OPENROUTER_TIMEOUT", "60.0")),
-            max_retries=int(os.getenv("OPENROUTER_MAX_RETRIES", "3")),
+            timeout=float(os.getenv("OPENROUTER_TIMEOUT", str(connection.get("timeout", 60.0)))),
+            max_retries=int(os.getenv("OPENROUTER_MAX_RETRIES", str(retry.get("max_retries", 3)))),
+            base_delay=float(str(retry.get("base_delay", 1.0))),
+            max_delay=float(str(retry.get("max_delay", 60.0))),
             site_url=os.getenv("OPENROUTER_SITE_URL"),
             site_name=os.getenv("OPENROUTER_SITE_NAME"),
         )
@@ -188,7 +262,7 @@ class RequestsOpenRouterClient:
 
         # Add optional tracking headers
         if self.config.site_url:
-            headers["HTTP-Referer"] = self.config.site_url
+            headers["Referer"] = self.config.site_url
         if self.config.site_name:
             headers["X-Title"] = self.config.site_name
 
@@ -222,7 +296,17 @@ class RequestsOpenRouterClient:
                         f"Invalid choice structure: {str(choice)[:200]}"
                     )
 
-                text = choice["message"]["content"]
+                # Handle both string and list-based content (some providers return segments)
+                content = choice["message"]["content"]
+                if isinstance(content, list):
+                    # Concatenate text segments
+                    text = "".join(
+                        segment.get("text", "") if isinstance(segment, dict) else str(segment)
+                        for segment in content
+                    )
+                else:
+                    text = content
+
                 usage = data.get("usage", {})
                 tokens = usage.get("total_tokens", 0)
 
@@ -248,7 +332,8 @@ class RequestsOpenRouterClient:
                         self.config.max_delay,
                     )
                     logger.warning(
-                        f"Retryable HTTP {status}, retrying in {delay}s..."
+                        f"HTTP {status} on attempt {attempt + 1}/{self.config.max_retries}, "
+                        f"retrying in {delay}s: {body_snippet[:200]}"
                     )
                     time.sleep(delay)
                     continue
@@ -268,7 +353,10 @@ class RequestsOpenRouterClient:
                         self.config.base_delay * (2 ** attempt),
                         self.config.max_delay,
                     )
-                    logger.warning(f"Request failed, retrying in {delay}s...")
+                    logger.warning(
+                        f"Request failed on attempt {attempt + 1}/{self.config.max_retries}, "
+                        f"retrying in {delay}s: {exc}"
+                    )
                     time.sleep(delay)
                     continue
 

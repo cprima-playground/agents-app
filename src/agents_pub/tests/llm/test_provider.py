@@ -93,6 +93,65 @@ def test_openrouter_config_defaults():
     assert config.max_delay == 60.0
 
 
+def test_openrouter_config_from_toml(monkeypatch, tmp_path):
+    """Test loading config from .openrouter.toml file."""
+    # Create a temporary .openrouter.toml
+    toml_content = """
+[retry]
+max_retries = 5
+base_delay = 2.0
+max_delay = 120.0
+
+[connection]
+timeout = 90.0
+"""
+    toml_file = tmp_path / ".openrouter.toml"
+    toml_file.write_text(toml_content)
+
+    # Change to temp directory so it finds our config
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setenv("OPENROUTER_API_KEY", "test-key")
+
+    config = OpenRouterConfig.from_env()
+
+    # Values from TOML
+    assert config.timeout == 90.0
+    assert config.max_retries == 5
+    assert config.base_delay == 2.0
+    assert config.max_delay == 120.0
+
+    # Defaults for other fields
+    assert config.model == "anthropic/claude-3.5-sonnet"
+    assert config.base_url == "https://openrouter.ai/api/v1"
+
+
+def test_openrouter_config_env_overrides_toml(monkeypatch, tmp_path):
+    """Test that environment variables override TOML config."""
+    toml_content = """
+[retry]
+max_retries = 5
+
+[connection]
+timeout = 90.0
+"""
+    toml_file = tmp_path / ".openrouter.toml"
+    toml_file.write_text(toml_content)
+
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setenv("OPENROUTER_API_KEY", "test-key")
+    monkeypatch.setenv("OPENROUTER_TIMEOUT", "120.0")  # Override TOML
+    monkeypatch.setenv("OPENROUTER_MAX_RETRIES", "7")  # Override TOML
+
+    config = OpenRouterConfig.from_env()
+
+    # Env vars win
+    assert config.timeout == 120.0
+    assert config.max_retries == 7
+
+    # TOML value for fields not in env
+    assert config.base_delay == 1.0  # default (not in TOML)
+
+
 # ==============================================================================
 # Client Tests
 # ==============================================================================
@@ -172,8 +231,68 @@ def test_client_complete_with_site_metadata():
     client.complete("system", "user")
 
     headers = mock_session.post.call_args[1]["headers"]
-    assert headers["HTTP-Referer"] == "https://mysite.com"
+    assert headers["Referer"] == "https://mysite.com"
     assert headers["X-Title"] == "MyApp"
+
+
+def test_client_complete_list_based_content():
+    """Test handling of list-based message content from providers."""
+    config = OpenRouterConfig(api_key="test-key")
+    mock_session = Mock(spec=requests.Session)
+    mock_response = Mock()
+
+    # Some providers return content as list of segments
+    mock_response.json.return_value = {
+        "choices": [
+            {
+                "message": {
+                    "content": [
+                        {"text": "Hello "},
+                        {"text": "world"},
+                        {"text": "!"},
+                    ]
+                }
+            }
+        ],
+        "usage": {"total_tokens": 10},
+    }
+    mock_session.post.return_value = mock_response
+
+    client = RequestsOpenRouterClient(config, session=mock_session)
+    text, tokens = client.complete("system", "user")
+
+    # Should concatenate segments
+    assert text == "Hello world!"
+    assert tokens == 10
+
+
+def test_client_complete_mixed_list_content():
+    """Test handling of mixed content types in list."""
+    config = OpenRouterConfig(api_key="test-key")
+    mock_session = Mock(spec=requests.Session)
+    mock_response = Mock()
+
+    # Mixed dict and string segments
+    mock_response.json.return_value = {
+        "choices": [
+            {
+                "message": {
+                    "content": [
+                        {"text": "Start "},
+                        "middle ",  # Plain string
+                        {"text": "end"},
+                    ]
+                }
+            }
+        ],
+        "usage": {"total_tokens": 5},
+    }
+    mock_session.post.return_value = mock_response
+
+    client = RequestsOpenRouterClient(config, session=mock_session)
+    text, tokens = client.complete("system", "user")
+
+    assert text == "Start middle end"
 
 
 def test_client_complete_http_error_retryable():
