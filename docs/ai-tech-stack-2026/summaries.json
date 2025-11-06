@@ -5,66 +5,63 @@
     {
       "persona_id": "developer",
       "persona_name": "Developer",
-      "summary": "# AI Development Tech Stack Summary\n\n## 🔧 Key Implementation Patterns\n\n1. AI-First Development [0:45]\n- Design systems with AI integration as core functionality\n- Prioritize capabilities over specific tools\n- Focus on solving problems rather than tool selection\n\n2. Agent Authorization & Security [9:30]\n- Implement secure access management for AI agents\n- Handle user account access and service integration\n- (Note: Specific implementation details not provided in source)\n\n## 🛠️ Technology Stack Components\n\n### Data Storage Options\n- Relational: Postgres, Neon, Supabase\n- NoSQL: MongoDB, Firestore\n- Cache: Redis\n- Graph: Neo4j, Grafetti\n\n### AI Development Tools\n- Agent Frameworks:\n  - Valky\n  - Claude Code\n  - Archon\n  - Pydantic AI\n  - Langraph\n\n- Workflow Tools:\n  - N8N\n  - Langflow\n  - Flowwise\n\n- Monitoring & Analytics:\n  - Langfuse\n  - Ragas\n\n### Web Development\n- Backend: FastAPI\n- Frontend: \n  - React\n  - Vite\n  - Shadcn\n  - Tailwind CSS\n- UI Tools:\n  - Streamlit\n  - OpenWebUI\n\n### Web Automation\n- Crawlee\n- Brave\n- Browserbase\n\n### Deployment\n- Docker\n- GitHub Actions\n- Ollama (self-hosting)\n\n## ⚠️ Notable Considerations & Pitfalls\n\n1. Tool Selection\n```\n\"The biggest recommendation that I have for you is to find what works well for you and just stick with it\" [1:45]\n```\n- Avoid tool-hopping\n- Focus on capability needs rather than trending technologies\n\n2. AI Integration Strategy [0:45]\n```\n\"My tech stack is AI first cuz I really don't see another way to do it these days\"\n```\n- Consider AI capabilities during initial architecture\n- Plan for AI integration from the start\n\n## 📚 Resources & Documentation\n\n1. Core Documentation:\n- Arcade MCP Server Documentation [9:45]\n- Arcade Integration with Langraph [10:02]\n\n## 🚫 Missing Information (Gaps in Source)\n\n- No specific code examples provided\n- Implementation details for agent authorization missing\n- Performance metrics and benchmarks not included\n- Specific API integration examples not shown\n- Debugging techniques not covered\n\n## ✅ Action Items for Developers\n\n1. Infrastructure Setup:\n- Choose appropriate database based on data structure needs\n- Set up monitoring with Langfuse or similar tools\n- Implement basic security controls for AI agents\n\n2. Development Environment:\n- Configure local development with Docker\n- Set up CI/CD with GitHub Actions\n- Implement self-hosting solution if required\n\n3. Integration Planning:\n- Map out AI agent authorization requirements\n- Plan data flow between services\n- Design monitoring and logging strategy\n\nNote: This summary focuses on available tools and high-level patterns. For specific implementation details, consult individual tool documentation as specific code examples were not provided in the source material.",
-      "generated_at": "2025-11-06T07:14:58.231853+00:00",
+      "summary": "# AI-First Development Stack Summary\n\n## 🔧 Key Implementation Patterns\n\n1. AI-First Architecture [0:45]\n   - Design systems with AI capabilities as core functionality\n   - Build infrastructure that supports AI integration from the ground up\n   - Focus on capabilities over specific tools [2:15]\n\n2. Data Storage & Retrieval\n   - Primary databases:\n     - Postgres (via Neon/Supabase)\n     - Redis for caching\n     - Neo4j for graph relationships\n   \n3. Agent Authorization Pattern [15:30]\n   - Implement OAuth flows for secure agent access\n   - Enable AI agents to interact with user accounts safely\n   - *(Note: Specific implementation details not provided in source)*\n\n## 🛠️ Tools & Libraries Ecosystem\n\n### Core Infrastructure\n- **Databases**\n  - Postgres: Primary data storage\n  - Redis: Caching layer\n  - Neo4j: Graph relationships\n  - Supabase/Neon: Managed Postgres\n\n### AI Development\n- **Agent Development**\n  - Archon [7:30]\n  - Pydantic AI\n  - Langraph\n  - Langfuse (monitoring)\n\n### Web & Automation\n- **Frontend**\n  - React\n  - Vite\n  - Shadcn\n  - Tailwind CSS\n  \n- **Backend**\n  - FastAPI\n  - Streamlit\n  \n- **Automation**\n  - N8N\n  - Langflow\n  - Flowwise\n  - Crawlee AI\n\n### Deployment\n- RunPod\n- Render\n- Docker\n- GitHub Actions\n- Caddy\n\n## ⚠️ Common Pitfalls & Solutions\n\n1. Tool Overemphasis\n   - Pitfall: Getting caught up in specific tools rather than solving problems\n   - Solution: \"Capabilities over tools\" approach [2:20]\n   \n2. Infrastructure Complexity\n   - Pitfall: Over-engineering the stack\n   - Solution: Focus on core capabilities needed for your use case\n   *(Note: Specific solutions not detailed in source)*\n\n## 📝 Action Items\n\n1. Infrastructure Setup\n   - [ ] Set up basic Postgres database (Neon/Supabase)\n   - [ ] Configure Redis caching layer\n   - [ ] Implement OAuth flow for agent authorization\n\n2. AI Integration\n   - [ ] Evaluate Archon for agent development\n   - [ ] Set up monitoring with Langfuse\n   - [ ] Implement RAG using available tools\n\n3. Development Environment\n   - [ ] Configure Docker development environment\n   - [ ] Set up CI/CD with GitHub Actions\n   - [ ] Implement local development with Ollama\n\n## 📚 Resources\n\n- Archon GitHub repository [7:30]\n- Arcade MCP Server Documentation [16:45]\n- *(Note: Specific URLs not provided in source)*\n\n## ⚠️ Limitations & Gaps\n\n1. No specific code examples were provided in the source material\n2. Detailed implementation patterns are limited\n3. Configuration details for most tools are not specified\n4. Performance benchmarks and scaling guidelines not included\n\n> \"My tech stack is AI first cuz I really don't see another way to do it these days\" [0:45]\n\nThis summary focuses on practical implementation aspects, but note that the source material was light on specific code examples and detailed implementation patterns. Developers should consult official documentation for detailed setup instructions for each tool.",
+      "generated_at": "2025-11-06T14:08:02.316949+00:00",
       "model_used": "anthropic/claude-3.5-sonnet",
-      "token_count": 1355
+      "token_count": 1470
     },
     {
       "persona_id": "architect",
       "persona_name": "Architect",
-      "summary": "# AI-First Architecture Overview\n\n## Key Architectural Principles\n\n1. **AI-First Design Philosophy** [0:45]\n- Architecture built with AI integration as the foundational consideration\n- Emphasis on capabilities over specific tooling [1:30]\n- Modular design allowing for tool substitution based on needs\n\n2. **Core System Components**\n\nDatabase Layer:\n- Relational: Postgres (via Neon, Supabase)\n- NoSQL options: MongoDB, Firestore\n- Caching: Redis\n- Graph Database: Neo4j\n\nAI Processing Layer:\n- Agent Management: Valky, Archon\n- Workflow Engines: N8N, Langflow, Flowwise\n- Monitoring: Langfuse\n- RAG Implementation Tools: Ragas\n\nFrontend/API Layer:\n- API Framework: FastAPI\n- UI Framework: React with Vite\n- Design System: Shadcn with Tailwind CSS\n- Alternative UI: Streamlit\n\n## Integration Patterns\n\n1. **Agent Authorization Framework** [9:30]\n- Secure access management for AI agents\n- Service-to-service authentication\n- User account delegation\n\n2. **Web Automation Integration**\n- Crawlee for web scraping\n- Browserbase for browser automation\n- Brave browser integration\n\n## Scalability Considerations\n\nInfrastructure:\n- Containerization: Docker\n- CI/CD: GitHub Actions\n- Self-hosting options: OpenWebUI, Ollama\n\n*Note: Detailed performance metrics and scaling thresholds not provided in source material*\n\n## Design Patterns & Architecture Decisions\n\n1. **Capability-Driven Design** [1:30]\nQuote: \"The biggest recommendation that I have for you is to find what works well for you and just stick with it\" [1:45]\n- Focus on problem-solving capabilities\n- Tool selection based on practical effectiveness\n- Flexibility in implementation\n\n2. **AI Agent Architecture**\n- RAG Agents integration\n- Graph-based knowledge representation (via Neo4j)\n- Workflow orchestration through Langflow/Flowwise\n\n## Notable Tradeoffs\n\n*Note: Specific tradeoff discussions were not detailed in the source material, but the architecture suggests:*\n- Flexibility vs. Standardization\n- Self-hosting vs. Managed Services\n- Multiple database options suggesting different use case optimizations\n\n## Integration Resources\n\nDocumentation:\n- Arcade MCP Server Documentation [9:45]\n- Arcade Integration with Langraph [10:02]\n\n## Architecture Evolution\n\nThe architecture demonstrates an AI-first approach [0:45], with the quote \"My tech stack is AI first cuz I really don't see another way to do it these days\" highlighting the forward-looking nature of the design.\n\n*Note: Detailed implementation specifics and performance characteristics were not provided in the source material.*\n\nThis architecture prioritizes:\n- AI integration capabilities\n- Flexible tool selection\n- Secure agent operations\n- Scalable infrastructure options\n- Modern web technologies\n- Multiple database paradigms for different use cases",
-      "generated_at": "2025-11-06T07:15:14.489364+00:00",
+      "summary": "# AI-First Architecture Overview\n\n## Key Architectural Principles\n\n1. **AI-First Design Philosophy** [0:45]\n- Architecture built with AI capabilities as core foundation\n- Integration points designed for AI services and agents\n- Quote: \"My tech stack is AI first cuz I really don't see another way to do it these days\"\n\n2. **Capability-Driven Architecture** [2:15]\n- Focus on solving business problems rather than tool selection\n- Quote: \"The mantra that I always have is capabilities over tools\"\n\n## System Components & Relationships\n\n### Core Infrastructure Layer\n- Database Systems: Postgres, Neon, Supabase\n- Caching: Redis\n- Graph Database: Neo4j\n- Search Infrastructure: Brave Search\n\n### AI Service Layer\n- Agent Framework: Archon\n- RAG Components: Ragas\n- Workflow Engines: N8N, Langflow, Flowwise\n- AI Development Tools: Pydantic AI, Langraph\n\n### Application Layer\n- Backend: FastAPI\n- Frontend: React, Vite, Shadcn, Tailwind CSS\n- Development UI: Streamlit\n- Web Automation: Crawlee AI, Browserbase\n\n### DevOps & Deployment\n- Container Infrastructure: Docker, RunPod\n- CI/CD: GitHub Actions\n- Reverse Proxy: Caddy\n- Hosting: Render\n\n## Key Design Patterns & Integration Points\n\n1. **Agent Authorization Pattern** [15:30]\n- OAuth-based authentication for AI agents\n- Secure service access delegation\n- Integration with user account systems\n\n2. **RAG (Retrieval Augmented Generation)**\n- Integrated knowledge retrieval\n- Document processing pipeline\n- (Note: Detailed implementation details not provided in source)\n\n## Scalability & Performance Considerations\n\n1. **Distributed Systems**\n- Multiple database options (Postgres, Neo4j)\n- Caching layer with Redis\n- Container-based deployment\n\n2. **Service Isolation**\n- Microservices architecture implied by tool selection\n- Separate concerns between AI and application layers\n- (Note: Specific scaling strategies not detailed in source)\n\n## Architectural Tradeoffs\n\n1. **Tool Selection Philosophy**\n- Prioritizes capabilities over specific tools [2:15]\n- Balance between self-hosted and managed services\n- Flexibility in implementation choices\n\n2. **Integration Complexity**\n- Multiple specialized tools increase integration complexity\n- Balanced by focused capability delivery\n- (Note: Detailed tradeoff analysis not provided in source)\n\n## Resources & References\n\n1. **Development Resources**\n- Archon GitHub Repository [7:30]\n- Arcade MCP Server Documentation [16:45]\n\n2. **Core Technologies**\n- AI Development: Claude Code, Volky\n- Monitoring: Langfuse, Dockling\n- Self-hosted Solutions: OpenWebUI, Ollama\n\nNote: While the source provides a comprehensive tool list, some architectural details regarding specific implementation patterns, data flows, and detailed scaling strategies are not explicitly covered in the extracted information.",
+      "generated_at": "2025-11-06T14:08:18.400134+00:00",
       "model_used": "anthropic/claude-3.5-sonnet",
-      "token_count": 1330
+      "token_count": 1362
     },
     {
       "persona_id": "manager",
       "persona_name": "Manager",
-      "summary": "# Executive Summary: AI-First Tech Stack Implementation\n**TL;DR**: Transition to an AI-first development approach with focus on practical capabilities over specific tools, requiring strategic infrastructure and security planning.\n\n## Business & Team Impact\n- Paradigm shift to AI-first development approach [0:45]\n- Emphasis on capability-driven solutions rather than tool-specific implementations [1:30]\n- Requires team adaptation to diverse technology ecosystem including databases, AI agents, and automation tools\n\n## Key Decisions Required\n1. Infrastructure selection between:\n   - Database options (Postgres, MongoDB, Firestore)\n   - Agent development frameworks (Valky, Claude Code, Archon)\n   - Deployment strategies (self-hosting vs. managed services)\n2. Security architecture for AI agent authorization [9:30]\n3. Development methodology alignment with AI-first approach\n\n## Resource & Timeline Implications\n*Note: Specific timeline details not provided in source material*\n- Technical expertise needed across:\n  - Full stack development (FastAPI, React, Vite)\n  - AI/ML integration\n  - Infrastructure management (Docker, GitHub Actions)\n- Training requirements for team adaptation to AI-first development\n\n## Risks & Dependencies\n1. Security concerns around AI agent access management [9:30]\n2. Tool ecosystem volatility and maintenance overhead\n3. Integration complexity between multiple systems\n4. Dependencies on external services and frameworks\n\n## Strategic Value\n- Positions organization for AI-driven development future\n- Enables rapid capability development through AI integration\n- Aligns with modern development practices and tools\n\n## Action Items\n1. Assess current technical capabilities against required stack\n2. Define security protocols for AI agent authorization\n3. Establish infrastructure requirements and hosting strategy\n4. Create training plan for team upskilling\n\n## Key Quote\n\"The biggest recommendation that I have for you is to find what works well for you and just stick with it\" [1:45]\n\n*Note: Several aspects including specific cost implications, detailed timelines, and team size requirements were not addressed in the source material.*",
-      "generated_at": "2025-11-06T07:15:27.500790+00:00",
+      "summary": "# Executive Summary: AI-First Technology Stack Implementation\n\n## TL;DR\nA comprehensive AI-first technology stack implementation focusing on core infrastructure, agent development, and full-stack capabilities. Emphasis on practical capabilities over specific tools, with significant implications for development approach and team structure.\n\n## Business & Team Impact\n- Fundamental shift to AI-first development approach [0:45], requiring team adaptation\n- Focus on capabilities over specific tools [2:15] enables more flexible, solution-oriented development\n- Potential for improved efficiency through AI agent automation and integration\n- Team needs to develop expertise across multiple domains (infrastructure, AI, web development)\n\n## Key Decisions Required\n1. Infrastructure selection between self-hosted vs. cloud solutions\n2. Authentication and security framework, especially for AI agent authorization [15:30]\n3. Core technology stack components selection from identified tools\n4. Team structure and skill development priorities\n\n## Resource & Timeline Implications\n*Note: Specific timeline details not provided in source material*\n\nAnticipated requirements:\n- Full-stack development team with AI expertise\n- Infrastructure and DevOps capabilities\n- Training/upskilling in AI technologies\n- Security expertise for agent authorization implementation\n\n## Risks & Dependencies\n1. Security concerns around AI agent authorization and access\n2. Tool ecosystem volatility and maintenance\n3. Integration complexity across multiple systems\n4. Skill gap in emerging technologies\n5. Dependency on multiple third-party services and tools\n\n## Strategic Value\n- Positions organization for AI-driven future\n- Enables scalable automation capabilities\n- Supports flexible, capability-focused development\n- Aligns with modern development practices\n\n## Action Items\n1. Assess current team capabilities against required skills\n2. Develop security framework for AI agent authorization\n3. Create training plan for team upskilling\n4. Establish infrastructure requirements and hosting strategy\n5. Define success metrics for implementation\n\n## Key Technologies to Evaluate\n- Core Infrastructure: Postgres, Redis, Neo4j\n- AI Development: Claude Code, Archon, Langflow\n- Web Development: FastAPI, React, Vite\n- Deployment: Docker, GitHub Actions, RunPod\n\n*Note: Detailed cost implications and specific implementation timelines were not provided in the source material and would need to be developed based on organizational context.*",
+      "generated_at": "2025-11-06T14:08:31.802435+00:00",
       "model_used": "anthropic/claude-3.5-sonnet",
-      "token_count": 1095
+      "token_count": 1163
     },
     {
       "persona_id": "technical_writer",
       "persona_name": "Technical Writer",
-      "summary": "# AI Technology Stack Documentation Guide\n\n## Core Concepts & Definitions (Glossary)\n\n**AI-First Development** [0:45]\n- Development approach that prioritizes AI integration as a fundamental component rather than an add-on\n- Considered essential in modern software development\n\n**Capabilities-Based Architecture** [1:30]\n- Philosophy emphasizing problem-solving capabilities over specific tool selection\n- Focus on \"what needs to be done\" rather than \"which tools to use\"\n\n**Agent Authorization** [9:30]\n- Security framework for managing AI agent access to user accounts and services\n- Critical component in AI system architecture\n\n## Key Processes & Workflows\n\n### Infrastructure Components\n1. Databases:\n   - Traditional: Postgres, MongoDB\n   - Cloud-native: Neon, Supabase, Firestore\n   - Caching: Redis\n\n### Development Tools\n1. AI Agent Development:\n   - Valky\n   - Claude Code\n   - Archon\n   - Langraph\n\n2. Workflow Automation:\n   - N8N\n   - Langflow\n   - Flowwise\n\n3. Frontend Development:\n   - React\n   - Vite\n   - Shadcn\n   - Tailwind CSS\n\n4. Backend Development:\n   - FastAPI\n   - Streamlit\n\n5. Deployment:\n   - Docker\n   - GitHub Actions\n   - OpenWebUI\n   - Ollama\n\n## Best Practices & Guidelines\n\n> \"The biggest recommendation that I have for you is to find what works well for you and just stick with it\" [1:45]\n\n1. Focus on capability requirements before tool selection\n2. Adopt an AI-first mindset in development [0:45]\n3. Prioritize security in agent authorization systems [9:30]\n\n## Prerequisites & Background Knowledge\n\n*Note: Specific prerequisites were not explicitly mentioned in the source material, but based on the technologies listed, the following would be relevant:*\n\n- Basic understanding of full-stack development\n- Familiarity with AI/ML concepts\n- Knowledge of deployment and infrastructure management\n\n## Common Questions (FAQ)\n\nQ: What should be the primary consideration when choosing tools?\nA: According to [1:30], focus on capabilities and problem-solving requirements rather than specific tools.\n\nQ: Is AI integration necessary for modern development?\nA: Yes, according to [0:45], the presenter considers AI-first development essential in modern development.\n\n## Additional Resources\n\n1. Technical Documentation:\n   - Arcade MCP Server Documentation [9:45]\n   - Arcade Integration with Langraph video guide [10:02]\n\n## Monitoring & Analytics Tools\n- Langfuse\n- Ragas\n- Grafetti\n\n*Note: While many tools are mentioned, specific implementation details and step-by-step processes are not provided in the source material.*\n\n## Web Automation Tools\n- Crawlee\n- Brave\n- Browserbase\n\n---\n\n*This documentation is based on extracted information from \"The ONLY AI Tech Stack You Need in 2026\" by Cole Medin. Some sections may be incomplete due to limited information in the source material.*",
-      "generated_at": "2025-11-06T07:15:43.636558+00:00",
+      "summary": "# AI-First Tech Stack Documentation\n\n## Core Concepts & Definitions (Glossary)\n\n**AI-First Tech Stack** [0:45]\n- Definition: Software architecture that incorporates AI capabilities as a fundamental component rather than an add-on\n- Core principle: Building with AI integration as a primary consideration\n\n**Capabilities over Tools** [2:15]\n- Philosophy emphasizing solution-focused development rather than tool-specific approaches\n- Quote: \"The mantra that I always have is capabilities over tools\" [2:20]\n\n**Agent Authorization** [15:30]\n- Security framework for AI agents to access user accounts and services\n- Implements OAuth flows for secure access management\n\n## Key Components\n\n### Infrastructure\n- Databases: Postgres, Neon, Supabase\n- Caching: Redis\n- Graph Database: Neo4j\n- Search: Brave Search\n\n### Development Tools\n- AI Development: Claude Code, Pydantic AI, Langraph\n- Workflow Automation: N8N, Langflow, Flowwise\n- Web Development: FastAPI, React, Vite\n- Styling: Shadcn, Tailwind CSS\n- Monitoring: Langfuse\n\n### Deployment\n- Hosting: Render, RunPod\n- Containerization: Docker\n- CI/CD: GitHub Actions\n- Server: Caddy\n\n## Prerequisites & Background Knowledge\n*Note: Specific prerequisites were not explicitly mentioned in the source material. However, based on the tools listed, the following areas would be relevant:*\n\n- Basic understanding of:\n  - Web development\n  - Database systems\n  - API development\n  - Container technologies\n  - AI/ML concepts\n\n## Common Questions (FAQ)\n\nQ: Why adopt an AI-first approach?\nA: According to the speaker [0:45]: \"I really don't see another way to do it these days\" - suggesting it's becoming a fundamental requirement for modern software development.\n\nQ: Should I focus on specific tools or capabilities?\nA: Focus on capabilities over specific tools [2:15]. The emphasis should be on solving problems rather than becoming attached to particular technologies.\n\nQ: How do AI agents securely access user services?\nA: Through Agent Authorization [15:30] using OAuth flows for secure access management.\n\n## Additional Resources\n\n1. Archon\n- Referenced at [7:30]\n- Available on GitHub\n- *Note: Specific details about functionality not provided in source*\n\n2. Arcade MCP Server Documentation\n- Referenced at [16:45]\n- *Note: Specific content details not provided in source*\n\n## Limitations & Gaps\n\nThe source material doesn't provide:\n- Detailed implementation steps\n- Specific code examples\n- Performance metrics\n- Detailed architecture diagrams\n- Specific use cases or case studies\n\n---\n\nNote: This documentation summary is based on extracted information from a video titled \"The ONLY AI Tech Stack You Need in 2026\" by Cole Medin. Some sections are limited due to the scope of information provided in the source material.",
+      "generated_at": "2025-11-06T14:08:49.892038+00:00",
       "model_used": "anthropic/claude-3.5-sonnet",
-      "token_count": 1347
+      "token_count": 1344
     },
     {
       "persona_id": "learner",
       "persona_name": "Learner",
-      "summary": "# Getting Started with Modern AI Development: A Beginner's Guide\n\n## What You'll Learn\n- Fundamentals of AI-first development approach\n- Core infrastructure and tools for AI applications\n- Building and deploying AI agents\n- Full-stack development with AI integration\n- Practical deployment and hosting options\n\n## Key Concepts Explained\n1. **AI-First Development** [0:45]\n   - Approaching software development with AI integration as a core feature\n   - Focus on building systems that work seamlessly with AI capabilities\n\n2. **Capabilities Over Tools** [1:30]\n   - Emphasis on solving problems rather than getting caught up in specific tools\n   - As quoted: \"Find what works well for you and just stick with it\" [1:45]\n\n3. **Security and Authorization** [9:30]\n   - Understanding how to manage AI agent access to services\n   - Implementing secure authentication systems\n\n## Why This Matters\nModern software development is increasingly AI-driven, making these skills essential for:\n- Building more intelligent applications\n- Creating automated solutions\n- Developing scalable AI-integrated systems\n- Staying competitive in the evolving tech landscape\n\n## Learning Path (Recommended Order)\n\n1. **Foundation Layer**\n   - Database fundamentals (Postgres, MongoDB, Redis)\n   - Basic web development (React, FastAPI)\n   - Core infrastructure concepts\n\n2. **AI Integration**\n   - RAG Agents basics\n   - AI agent development\n   - Integration tools (Langflow, Flowwise)\n\n3. **Advanced Implementation**\n   - Web automation\n   - Full stack development\n   - Deployment and hosting\n\n## Next Steps and Resources\n\n### Getting Started\n- Begin with basic infrastructure setup\n- Practice with simple AI integrations\n- Experiment with different database options\n\n### Available Resources\n- Arcade MCP Server Documentation [9:45]\n- Arcade Integration with Langraph video tutorial [10:02]\n\n### Tools to Explore\n- Development: FastAPI, React, Vite\n- Styling: Shadcn, Tailwind CSS\n- Deployment: Docker, GitHub Actions\n- AI Tools: Langflow, Flowwise, Pydantic AI\n\n## Note on Missing Information\nWhile the extraction provides a good overview of topics and tools, specific practice exercises and detailed learning paths are not included in the source material. Consider consulting additional resources for hands-on exercises.\n\n## Key Takeaway\nRemember this core principle from the source: Focus on capabilities and finding tools that work for you, rather than getting overwhelmed by the many options available. As stated at [1:45], find what works and stick with it.",
-      "generated_at": "2025-11-06T07:15:58.238119+00:00",
+      "summary": "# Getting Started with AI-First Development\n## What You'll Learn\n\nThis guide introduces modern AI-first software development, focusing on core infrastructure and practical implementation.\n\n**TL;DR**: Learn how to build software with AI capabilities as a fundamental component, focusing on solving real problems rather than getting caught up in specific tools.\n\n## Key Concepts Explained\n\n1. **AI-First Approach** [0:45]\n   - Building software with AI capabilities as a core feature\n   - Integrating AI from the beginning, not as an afterthought\n\n2. **Capabilities Over Tools** [2:15]\n   - Focus on what you need to accomplish\n   - Choose tools based on problems you're solving\n   > \"The mantra that I always have is capabilities over tools\" [2:20]\n\n3. **Secure AI Integration** [15:30]\n   - Agent authorization through OAuth flows\n   - Secure access management for AI systems\n\n## Why This Matters\n\nModern software development is increasingly AI-driven. Understanding how to properly integrate AI capabilities helps you:\n- Build more powerful and intelligent applications\n- Stay competitive in the evolving tech landscape\n- Create secure and scalable AI solutions\n\n## Learning Path\n\n1. **Foundation Layer**\n   - Core Infrastructure basics\n   - Database fundamentals (Postgres, Redis)\n   - Basic web development concepts\n\n2. **AI Integration**\n   - RAG (Retrieval Augmented Generation)\n   - AI Agent Development\n   - Authorization and security\n\n3. **Implementation**\n   - Web Automation\n   - Full Stack Development\n   - Deployment & Infrastructure\n\n## Next Steps & Resources\n\n**Available Tools:**\n- Databases: Postgres, Neon, Supabase, Redis\n- AI Tools: Claude Code, Archon, Langflow\n- Development: FastAPI, React, Vite\n- Deployment: Docker, RunPod, GitHub Actions\n\n**Documentation:**\n- Archon (github) [7:30]\n- Arcade MCP Server Documentation [16:45]\n\n## Knowledge Check\n- What does \"AI-first\" mean in software development?\n- Why is focusing on capabilities more important than specific tools?\n- How does OAuth flow relate to AI agent authorization?\n\n## Notes\n- Some specific implementation details and code examples were not provided in the source material\n- Practical exercises would need to be developed separately\n- Additional resources may be needed for complete understanding\n\nRemember: Focus on understanding core concepts before diving into specific tools. As quoted at [0:45], \"My tech stack is AI first cuz I really don't see another way to do it these days\" - this highlights the growing importance of AI integration in modern development.",
+      "generated_at": "2025-11-06T14:09:07.067598+00:00",
       "model_used": "anthropic/claude-3.5-sonnet",
-      "token_count": 1242
+      "token_count": 1273
     }
   ],
-  "generated_at": "2025-11-06T07:15:58.240069+00:00",
+  "generated_at": "2025-11-06T14:09:07.069995+00:00",
   "model_used": "anthropic/claude-3.5-sonnet",
   "prompt_version": "0.1.0",
   "extraction": {
     "main_topics": [
-      "AI Tech Stack",
       "Core Infrastructure",
       "AI Agent Development",
-      "RAG Agents",
+      "RAG (Retrieval Augmented Generation)",
       "Web Automation",
       "Full Stack Development",
-      "Deployment and Infrastructure",
-      "Self-hosting Options"
+      "Deployment & Infrastructure",
+      "Self-Hosted Tools"
     ],
     "technologies": [
       "Postgres",
       "Neon",
       "Supabase",
-      "MongoDB",
-      "Firestore",
       "Redis",
-      "Valky",
+      "Volky",
       "Claude Code",
       "Archon",
       "N8N",
@@ -75,11 +72,11 @@
       "Arcade",
       "Langfuse",
       "Dockling",
-      "Crawlee",
+      "Crawlee AI",
       "Neo4j",
       "Grafetti",
       "Ragas",
-      "Brave",
+      "Brave Search",
       "Browserbase",
       "FastAPI",
       "React",
@@ -87,57 +84,62 @@
       "Shadcn",
       "Tailwind CSS",
       "Streamlit",
+      "Render",
+      "RunPod",
       "Docker",
       "GitHub Actions",
       "OpenWebUI",
-      "Ollama"
+      "Ollama",
+      "Caddy"
     ],
     "code_snippets": [],
     "core_concepts": [
       {
-        "concept": "Capabilities over tools",
-        "explanation": "Focus on solving problems rather than obsessing over specific tools",
-        "timestamp": "1:30"
-      },
-      {
-        "concept": "AI-first development",
-        "explanation": "Building software with AI integration as a primary consideration",
+        "concept": "AI-First Tech Stack",
+        "explanation": "Building software with AI capabilities as a fundamental consideration rather than an afterthought",
         "timestamp": "0:45"
       },
       {
+        "concept": "Capabilities over Tools",
+        "explanation": "Focus on solving problems rather than obsessing over specific tools",
+        "timestamp": "2:15"
+      },
+      {
         "concept": "Agent Authorization",
-        "explanation": "Managing secure access for AI agents to user accounts and services",
-        "timestamp": "9:30"
+        "explanation": "Secure way for AI agents to access user accounts and services through OAuth flows",
+        "timestamp": "15:30"
       }
     ],
     "quotes": [
       {
-        "text": "The biggest recommendation that I have for you is to find what works well for you and just stick with it",
-        "timestamp": "1:45",
-        "speaker": "presenter",
-        "context": "Key advice about choosing technology stack"
+        "text": "The mantra that I always have is capabilities over tools",
+        "timestamp": "2:20",
+        "speaker": "Speaker",
+        "context": "Emphasizes focusing on solving problems rather than getting caught up in specific tools"
       },
       {
         "text": "My tech stack is AI first cuz I really don't see another way to do it these days",
         "timestamp": "0:45",
-        "speaker": "presenter",
-        "context": "Philosophy behind technology choices"
+        "speaker": "Speaker",
+        "context": "Highlights the importance of considering AI capabilities in modern software development"
       }
     ],
     "resources": [
       {
-        "type": "docs",
-        "title": "Arcade MCP Server Documentation",
-        "timestamp": "9:45"
+        "type": "github",
+        "title": "Archon",
+        "description": "Knowledge and task management for AI coding assistants",
+        "timestamp": "7:30"
       },
       {
-        "type": "video",
-        "title": "Arcade Integration with Langraph",
-        "timestamp": "10:02"
+        "type": "docs",
+        "title": "Arcade MCP Server Documentation",
+        "description": "Guide for building MCP servers with Arcade authorization",
+        "timestamp": "16:45"
       }
     ],
-    "extraction_hash": "21242018",
-    "extracted_at": "2025-11-06T07:14:41.281388+00:00",
-    "token_count": 10038
+    "extraction_hash": "d617ac05",
+    "extracted_at": "2025-11-06T14:07:43.978651+00:00",
+    "token_count": 10131
   }
 }

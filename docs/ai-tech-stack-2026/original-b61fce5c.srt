@@ -1907,28 +1907,28 @@ library to help us insert data into
 Neoforj and search our knowledge graphs
 
 478
-00:16:27,920 --> 00:16:33,920
+00:16:27,920 --> 00:16:33,040
 here. I love using graffiti and so cover
 
 479
-00:16:31,120 --> 00:16:35,759
-this on my channel as well. It's a very
+00:16:31,120 --> 00:16:35,120
+this on my channel as well. [snorts]
 
 480
-00:16:33,920 --> 00:16:37,680
-intelligent entity and relationship
+00:16:33,040 --> 00:16:37,120
+It's a very intelligent entity and
 
 481
-00:16:35,759 --> 00:16:39,440
-extraction. And so going back to our
+00:16:35,120 --> 00:16:39,199
+relationship extraction. And so going
 
 482
-00:16:37,680 --> 00:16:41,199
-graph here, we have these different
+00:16:37,120 --> 00:16:41,199
+back to our graph here, we have these
 
 483
-00:16:39,440 --> 00:16:43,040
-entities and then we also have
+00:16:39,199 --> 00:16:43,040
+different entities and then we also have
 
 484
 00:16:41,199 --> 00:16:45,759
