@@ -1,0 +1,1294 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>The ONLY AI Tech Stack You Need in 2026</title>
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<style>:root {
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+}
+
+/* Solarized Light (default) */
+body.theme-solarized-light,
+body {
+  --bg: #fdf6e3;
+  --paper: #fff;
+  --ink: #24292f;
+  --muted: #6e7781;
+  --border: rgba(0,0,0,.08);
+  --topbar: #cb4b16; /* solarized orange */
+  --accent: #268bd2;
+}
+
+/* Solarized Dark */
+body.theme-solarized-dark {
+  --bg: #002b36; /* solarized base03 */
+  --paper: #073642; /* solarized base02 */
+  --ink: #839496; /* solarized base0 */
+  --muted: #586e75; /* solarized base01 */
+  --border: rgba(147,161,161,.1);
+  --topbar: #cb4b16; /* solarized orange */
+  --accent: #268bd2; /* solarized blue */
+}
+
+/* DHL Brand Theme */
+body.theme-dhl {
+  --bg: #ffcc00; /* DHL yellow */
+  --paper: #fff;
+  --ink: #1a1a1a;
+  --muted: #333;
+  --border: rgba(0,0,0,.2);
+  --topbar: #ba0c2f; /* DHL red */
+  --accent: #ba0c2f;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Top Bar */
+header {
+  background: var(--topbar);
+  color: #fff;
+}
+
+.header-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: .6rem 1rem;
+  display: flex;
+  gap: .75rem;
+  align-items: center;
+}
+
+.brand {
+  font-weight: 600;
+}
+
+.theme-switcher {
+  margin-left: auto;
+  display: flex;
+  gap: .4rem;
+}
+
+.theme-switcher button {
+  background: rgba(255,255,255,.12);
+  border: 1px solid rgba(255,255,255,.2);
+  color: #fff;
+  border-radius: .25rem;
+  padding: .25rem .6rem;
+  font: inherit;
+  cursor: pointer;
+  transition: all .2s ease;
+}
+
+.theme-switcher button:hover {
+  background: rgba(255,255,255,.2);
+}
+
+.theme-switcher button.active {
+  background: #fff;
+  color: var(--topbar);
+}
+
+/* Main Page */
+#main {
+  max-width: 1100px;
+  width: 100%;
+  margin: 1.15rem auto 2.5rem;
+  padding: 0 1rem;
+}
+
+.article {
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: .5rem;
+  padding: 1.25rem 1.25rem 1.75rem;
+  box-shadow: 0 1px 2px rgba(0,0,0,.02);
+}
+
+/* Markdown-like Styling */
+.markdown-body {
+  line-height: 1.6;
+  word-wrap: break-word;
+  font-size: .94rem;
+}
+
+.markdown-body h1 {
+  font-size: 1.5rem;
+  border-bottom: 1px solid rgba(0,0,0,.04);
+  padding-bottom: .35rem;
+  margin-top: 0;
+  margin-bottom: .75rem;
+}
+
+.markdown-body h2 {
+  font-size: 1.25rem;
+  border-bottom: 1px solid rgba(0,0,0,.04);
+  padding-bottom: .25rem;
+  margin-top: 1.2rem;
+}
+
+.markdown-body h3 {
+  font-size: 1.05rem;
+  margin-top: 1rem;
+}
+
+.markdown-body p {
+  margin: .5rem 0;
+}
+
+.markdown-body a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.markdown-body a:hover {
+  text-decoration: underline;
+}
+
+.markdown-body code {
+  background: rgba(0,0,0,.04);
+  padding: .1rem .4rem;
+  border-radius: .25rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  font-size: .85em;
+}
+
+.markdown-body pre {
+  background: rgba(0,0,0,.04);
+  padding: .75rem .9rem;
+  border-radius: .35rem;
+  overflow-x: auto;
+  font-size: .85rem;
+}
+
+.markdown-body pre code {
+  background: none;
+  padding: 0;
+}
+
+.markdown-body hr {
+  border: 0;
+  border-top: 1px solid rgba(0,0,0,.06);
+  margin: 1rem 0;
+}
+
+.markdown-body ul,
+.markdown-body ol {
+  padding-left: 2em;
+}
+
+.markdown-body blockquote {
+  margin: .5rem 0;
+  padding-left: 1rem;
+  border-left: .25rem solid var(--border);
+  color: var(--muted);
+}
+
+.markdown-body table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: .5rem 0;
+}
+
+.markdown-body th,
+.markdown-body td {
+  border: 1px solid var(--border);
+  padding: .4rem .6rem;
+}
+
+.markdown-body th {
+  background: rgba(0,0,0,.03);
+  font-weight: 600;
+}
+
+/* Video Meta */
+.meta {
+  display: flex;
+  gap: .75rem;
+  flex-wrap: wrap;
+  font-size: .8rem;
+  color: var(--muted);
+  margin-bottom: .5rem;
+}
+
+.thumb {
+  max-width: 100%;
+  border-radius: .4rem;
+  border: 1px solid rgba(0,0,0,.04);
+  margin: .5rem 0 .75rem;
+}
+
+/* Persona Tabs */
+.role-tabs {
+  margin-top: 1.75rem;
+  margin-bottom: 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: .4rem;
+  overflow: hidden;
+}
+
+.role-tablist {
+  display: flex;
+  background: var(--topbar);
+  overflow-x: auto;
+}
+
+.role-tablist button {
+  background: none;
+  border: 0;
+  color: rgba(255,255,255,.85);
+  padding: .6rem .8rem;
+  font: inherit;
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+  white-space: nowrap;
+  transition: all .2s ease;
+}
+
+.role-tablist button:hover {
+  background: rgba(0,0,0,.05);
+  color: #fff;
+}
+
+.role-tablist button[aria-selected="true"] {
+  color: #fff;
+  border-bottom-color: #fff;
+  background: rgba(0,0,0,.08);
+  font-weight: 600;
+}
+
+.role-panel {
+  display: none;
+  background: var(--paper);
+  padding: .85rem 1rem 1rem;
+}
+
+.role-panel.active {
+  display: block;
+}
+
+/* Persona Meta */
+.persona-meta-small {
+  display: flex;
+  gap: .5rem;
+  align-items: center;
+  margin-bottom: .75rem;
+  font-size: .75rem;
+  color: var(--muted);
+  flex-wrap: wrap;
+}
+
+.model-tag,
+.token-tag {
+  background: rgba(0,0,0,.05);
+  padding: .2rem .5rem;
+  border-radius: .25rem;
+  font-family: ui-monospace, monospace;
+}
+
+.copy-btn {
+  margin-left: auto;
+  background: rgba(0,0,0,.04);
+  border: 1px solid var(--border);
+  color: var(--ink);
+  padding: .2rem .5rem;
+  border-radius: .25rem;
+  font-size: .75rem;
+  cursor: pointer;
+  transition: all .2s ease;
+}
+
+.copy-btn:hover {
+  background: rgba(0,0,0,.08);
+}
+
+.copy-btn.copied {
+  background: #28a745;
+  color: #fff;
+  border-color: #28a745;
+}
+
+/* Footer */
+footer {
+  margin-top: auto;
+  text-align: center;
+  font-size: .75rem;
+  color: var(--muted);
+  padding: 1rem .5rem 1.5rem;
+}
+
+footer a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+footer a:hover {
+  text-decoration: underline;
+}
+
+/* Solarized Dark theme adjustments */
+body.theme-solarized-dark .markdown-body code,
+body.theme-solarized-dark .markdown-body pre {
+  background: rgba(255,255,255,.05);
+}
+
+body.theme-solarized-dark .markdown-body th {
+  background: rgba(255,255,255,.05);
+}
+
+body.theme-solarized-dark .markdown-body h1,
+body.theme-solarized-dark .markdown-body h2 {
+  border-bottom-color: rgba(147,161,161,.2);
+}
+</style>
+</head>
+<body class="theme-solarized-light">
+<header>
+  <div class="header-inner">
+    <div class="brand">cprima.net – Persona Summaries</div>
+    <div class="theme-switcher">
+      <button data-theme="solarized-light" class="active">Solarized Light</button>
+      <button data-theme="solarized-dark">Solarized Dark</button>
+      <button data-theme="dhl">DHL</button>
+    </div>
+  </div>
+</header>
+
+<div id="main">
+  <div class="article markdown-body">
+    <h1>The ONLY AI Tech Stack You Need in 2026</h1>
+
+    <div class="meta">
+      <span>📺 Source: <a href="https://www.youtube.com/watch?v=21_k2St8bBI" target="_blank">Watch on YouTube</a></span>
+      <span>👤 Channel: <a href="https://www.youtube.com/channel/UCMwVTLZIRRUyyVrkjDpn4pA" target="_blank">Cole Medin</a></span>
+      <span>⏱ Duration: 34:25</span>
+      <span>📅 Published: 2025-11-06</span>
+      <span>👁 Views: 2,997</span>
+    </div>
+
+    <a href="https://www.youtube.com/watch?v=21_k2St8bBI" target="_blank" class="video-link">
+      <img src="https://i.ytimg.com/vi_webp/21_k2St8bBI/maxresdefault.webp" alt="Watch on YouTube" class="thumb">
+      <div style="text-align:center;margin-top:.3rem">▶ Watch on YouTube</div>
+    </a>
+
+    <!-- persona-specific summaries -->
+    <div class="role-tabs" aria-label="LLM summaries per persona">
+      <div class="role-tablist" role="tablist">
+        <button
+          role="tab"
+          aria-selected="true"
+          aria-controls="role-developer"
+          id="tab-developer"
+        >Developer</button>
+        <button
+          role="tab"
+          aria-selected="false"
+          aria-controls="role-architect"
+          id="tab-architect"
+        >Architect</button>
+        <button
+          role="tab"
+          aria-selected="false"
+          aria-controls="role-manager"
+          id="tab-manager"
+        >Manager</button>
+        <button
+          role="tab"
+          aria-selected="false"
+          aria-controls="role-technical_writer"
+          id="tab-technical_writer"
+        >Technical Writer</button>
+        <button
+          role="tab"
+          aria-selected="false"
+          aria-controls="role-learner"
+          id="tab-learner"
+        >Learner</button>
+      </div>
+
+      <!-- Developer -->
+      <div id="role-developer" class="role-panel active" role="tabpanel" aria-labelledby="tab-developer">
+        <div class="persona-meta-small">
+          <span class="model-tag">anthropic/claude-3.5-sonnet</span>
+          <span class="token-tag">1355 tokens</span>
+          <button class="copy-btn" data-copy-target="role-developer" aria-label="Copy summary">📋 Copy</button>
+        </div>
+        <h1>AI Development Tech Stack Summary</h1>
+<h2>🔧 Key Implementation Patterns</h2>
+<ol>
+<li>AI-First Development [0:45]</li>
+<li>Design systems with AI integration as core functionality</li>
+<li>Prioritize capabilities over specific tools</li>
+<li>
+<p>Focus on solving problems rather than tool selection</p>
+</li>
+<li>
+<p>Agent Authorization &amp; Security [9:30]</p>
+</li>
+<li>Implement secure access management for AI agents</li>
+<li>Handle user account access and service integration</li>
+<li>(Note: Specific implementation details not provided in source)</li>
+</ol>
+<h2>🛠️ Technology Stack Components</h2>
+<h3>Data Storage Options</h3>
+<ul>
+<li>Relational: Postgres, Neon, Supabase</li>
+<li>NoSQL: MongoDB, Firestore</li>
+<li>Cache: Redis</li>
+<li>Graph: Neo4j, Grafetti</li>
+</ul>
+<h3>AI Development Tools</h3>
+<ul>
+<li>Agent Frameworks:</li>
+<li>Valky</li>
+<li>Claude Code</li>
+<li>Archon</li>
+<li>Pydantic AI</li>
+<li>
+<p>Langraph</p>
+</li>
+<li>
+<p>Workflow Tools:</p>
+</li>
+<li>N8N</li>
+<li>Langflow</li>
+<li>
+<p>Flowwise</p>
+</li>
+<li>
+<p>Monitoring &amp; Analytics:</p>
+</li>
+<li>Langfuse</li>
+<li>Ragas</li>
+</ul>
+<h3>Web Development</h3>
+<ul>
+<li>Backend: FastAPI</li>
+<li>Frontend: </li>
+<li>React</li>
+<li>Vite</li>
+<li>Shadcn</li>
+<li>Tailwind CSS</li>
+<li>UI Tools:</li>
+<li>Streamlit</li>
+<li>OpenWebUI</li>
+</ul>
+<h3>Web Automation</h3>
+<ul>
+<li>Crawlee</li>
+<li>Brave</li>
+<li>Browserbase</li>
+</ul>
+<h3>Deployment</h3>
+<ul>
+<li>Docker</li>
+<li>GitHub Actions</li>
+<li>Ollama (self-hosting)</li>
+</ul>
+<h2>⚠️ Notable Considerations &amp; Pitfalls</h2>
+<ol>
+<li>Tool Selection</li>
+</ol>
+<div class="codehilite"><pre><span></span><code><span class="s2">&quot;The biggest recommendation that I have for you is to find what works well for you and just stick with it&quot;</span><span class="w"> </span>[<span class="mi">1</span>:<span class="mi">45</span>]
+</code></pre></div>
+
+<ul>
+<li>Avoid tool-hopping</li>
+<li>
+<p>Focus on capability needs rather than trending technologies</p>
+</li>
+<li>
+<p>AI Integration Strategy [0:45]</p>
+</li>
+</ul>
+<div class="codehilite"><pre><span></span><code><span class="s2">&quot;My tech stack is AI first cuz I really don&#39;t see another way to do it these days&quot;</span>
+</code></pre></div>
+
+<ul>
+<li>Consider AI capabilities during initial architecture</li>
+<li>Plan for AI integration from the start</li>
+</ul>
+<h2>📚 Resources &amp; Documentation</h2>
+<ol>
+<li>Core Documentation:</li>
+<li>Arcade MCP Server Documentation [9:45]</li>
+<li>Arcade Integration with Langraph [10:02]</li>
+</ol>
+<h2>🚫 Missing Information (Gaps in Source)</h2>
+<ul>
+<li>No specific code examples provided</li>
+<li>Implementation details for agent authorization missing</li>
+<li>Performance metrics and benchmarks not included</li>
+<li>Specific API integration examples not shown</li>
+<li>Debugging techniques not covered</li>
+</ul>
+<h2>✅ Action Items for Developers</h2>
+<ol>
+<li>Infrastructure Setup:</li>
+<li>Choose appropriate database based on data structure needs</li>
+<li>Set up monitoring with Langfuse or similar tools</li>
+<li>
+<p>Implement basic security controls for AI agents</p>
+</li>
+<li>
+<p>Development Environment:</p>
+</li>
+<li>Configure local development with Docker</li>
+<li>Set up CI/CD with GitHub Actions</li>
+<li>
+<p>Implement self-hosting solution if required</p>
+</li>
+<li>
+<p>Integration Planning:</p>
+</li>
+<li>Map out AI agent authorization requirements</li>
+<li>Plan data flow between services</li>
+<li>Design monitoring and logging strategy</li>
+</ol>
+<p>Note: This summary focuses on available tools and high-level patterns. For specific implementation details, consult individual tool documentation as specific code examples were not provided in the source material.</p>
+      </div>
+      <!-- Architect -->
+      <div id="role-architect" class="role-panel" role="tabpanel" aria-labelledby="tab-architect">
+        <div class="persona-meta-small">
+          <span class="model-tag">anthropic/claude-3.5-sonnet</span>
+          <span class="token-tag">1330 tokens</span>
+          <button class="copy-btn" data-copy-target="role-architect" aria-label="Copy summary">📋 Copy</button>
+        </div>
+        <h1>AI-First Architecture Overview</h1>
+<h2>Key Architectural Principles</h2>
+<ol>
+<li><strong>AI-First Design Philosophy</strong> [0:45]</li>
+<li>Architecture built with AI integration as the foundational consideration</li>
+<li>Emphasis on capabilities over specific tooling [1:30]</li>
+<li>
+<p>Modular design allowing for tool substitution based on needs</p>
+</li>
+<li>
+<p><strong>Core System Components</strong></p>
+</li>
+</ol>
+<p>Database Layer:<br />
+- Relational: Postgres (via Neon, Supabase)<br />
+- NoSQL options: MongoDB, Firestore<br />
+- Caching: Redis<br />
+- Graph Database: Neo4j</p>
+<p>AI Processing Layer:<br />
+- Agent Management: Valky, Archon<br />
+- Workflow Engines: N8N, Langflow, Flowwise<br />
+- Monitoring: Langfuse<br />
+- RAG Implementation Tools: Ragas</p>
+<p>Frontend/API Layer:<br />
+- API Framework: FastAPI<br />
+- UI Framework: React with Vite<br />
+- Design System: Shadcn with Tailwind CSS<br />
+- Alternative UI: Streamlit</p>
+<h2>Integration Patterns</h2>
+<ol>
+<li><strong>Agent Authorization Framework</strong> [9:30]</li>
+<li>Secure access management for AI agents</li>
+<li>Service-to-service authentication</li>
+<li>
+<p>User account delegation</p>
+</li>
+<li>
+<p><strong>Web Automation Integration</strong></p>
+</li>
+<li>Crawlee for web scraping</li>
+<li>Browserbase for browser automation</li>
+<li>Brave browser integration</li>
+</ol>
+<h2>Scalability Considerations</h2>
+<p>Infrastructure:<br />
+- Containerization: Docker<br />
+- CI/CD: GitHub Actions<br />
+- Self-hosting options: OpenWebUI, Ollama</p>
+<p><em>Note: Detailed performance metrics and scaling thresholds not provided in source material</em></p>
+<h2>Design Patterns &amp; Architecture Decisions</h2>
+<ol>
+<li><strong>Capability-Driven Design</strong> [1:30]<br />
+Quote: "The biggest recommendation that I have for you is to find what works well for you and just stick with it" [1:45]</li>
+<li>Focus on problem-solving capabilities</li>
+<li>Tool selection based on practical effectiveness</li>
+<li>
+<p>Flexibility in implementation</p>
+</li>
+<li>
+<p><strong>AI Agent Architecture</strong></p>
+</li>
+<li>RAG Agents integration</li>
+<li>Graph-based knowledge representation (via Neo4j)</li>
+<li>Workflow orchestration through Langflow/Flowwise</li>
+</ol>
+<h2>Notable Tradeoffs</h2>
+<p><em>Note: Specific tradeoff discussions were not detailed in the source material, but the architecture suggests:</em><br />
+- Flexibility vs. Standardization<br />
+- Self-hosting vs. Managed Services<br />
+- Multiple database options suggesting different use case optimizations</p>
+<h2>Integration Resources</h2>
+<p>Documentation:<br />
+- Arcade MCP Server Documentation [9:45]<br />
+- Arcade Integration with Langraph [10:02]</p>
+<h2>Architecture Evolution</h2>
+<p>The architecture demonstrates an AI-first approach [0:45], with the quote "My tech stack is AI first cuz I really don't see another way to do it these days" highlighting the forward-looking nature of the design.</p>
+<p><em>Note: Detailed implementation specifics and performance characteristics were not provided in the source material.</em></p>
+<p>This architecture prioritizes:<br />
+- AI integration capabilities<br />
+- Flexible tool selection<br />
+- Secure agent operations<br />
+- Scalable infrastructure options<br />
+- Modern web technologies<br />
+- Multiple database paradigms for different use cases</p>
+      </div>
+      <!-- Manager -->
+      <div id="role-manager" class="role-panel" role="tabpanel" aria-labelledby="tab-manager">
+        <div class="persona-meta-small">
+          <span class="model-tag">anthropic/claude-3.5-sonnet</span>
+          <span class="token-tag">1095 tokens</span>
+          <button class="copy-btn" data-copy-target="role-manager" aria-label="Copy summary">📋 Copy</button>
+        </div>
+        <h1>Executive Summary: AI-First Tech Stack Implementation</h1>
+<p><strong>TL;DR</strong>: Transition to an AI-first development approach with focus on practical capabilities over specific tools, requiring strategic infrastructure and security planning.</p>
+<h2>Business &amp; Team Impact</h2>
+<ul>
+<li>Paradigm shift to AI-first development approach [0:45]</li>
+<li>Emphasis on capability-driven solutions rather than tool-specific implementations [1:30]</li>
+<li>Requires team adaptation to diverse technology ecosystem including databases, AI agents, and automation tools</li>
+</ul>
+<h2>Key Decisions Required</h2>
+<ol>
+<li>Infrastructure selection between:</li>
+<li>Database options (Postgres, MongoDB, Firestore)</li>
+<li>Agent development frameworks (Valky, Claude Code, Archon)</li>
+<li>Deployment strategies (self-hosting vs. managed services)</li>
+<li>Security architecture for AI agent authorization [9:30]</li>
+<li>Development methodology alignment with AI-first approach</li>
+</ol>
+<h2>Resource &amp; Timeline Implications</h2>
+<p><em>Note: Specific timeline details not provided in source material</em><br />
+- Technical expertise needed across:<br />
+  - Full stack development (FastAPI, React, Vite)<br />
+  - AI/ML integration<br />
+  - Infrastructure management (Docker, GitHub Actions)<br />
+- Training requirements for team adaptation to AI-first development</p>
+<h2>Risks &amp; Dependencies</h2>
+<ol>
+<li>Security concerns around AI agent access management [9:30]</li>
+<li>Tool ecosystem volatility and maintenance overhead</li>
+<li>Integration complexity between multiple systems</li>
+<li>Dependencies on external services and frameworks</li>
+</ol>
+<h2>Strategic Value</h2>
+<ul>
+<li>Positions organization for AI-driven development future</li>
+<li>Enables rapid capability development through AI integration</li>
+<li>Aligns with modern development practices and tools</li>
+</ul>
+<h2>Action Items</h2>
+<ol>
+<li>Assess current technical capabilities against required stack</li>
+<li>Define security protocols for AI agent authorization</li>
+<li>Establish infrastructure requirements and hosting strategy</li>
+<li>Create training plan for team upskilling</li>
+</ol>
+<h2>Key Quote</h2>
+<p>"The biggest recommendation that I have for you is to find what works well for you and just stick with it" [1:45]</p>
+<p><em>Note: Several aspects including specific cost implications, detailed timelines, and team size requirements were not addressed in the source material.</em></p>
+      </div>
+      <!-- Technical Writer -->
+      <div id="role-technical_writer" class="role-panel" role="tabpanel" aria-labelledby="tab-technical_writer">
+        <div class="persona-meta-small">
+          <span class="model-tag">anthropic/claude-3.5-sonnet</span>
+          <span class="token-tag">1347 tokens</span>
+          <button class="copy-btn" data-copy-target="role-technical_writer" aria-label="Copy summary">📋 Copy</button>
+        </div>
+        <h1>AI Technology Stack Documentation Guide</h1>
+<h2>Core Concepts &amp; Definitions (Glossary)</h2>
+<p><strong>AI-First Development</strong> [0:45]<br />
+- Development approach that prioritizes AI integration as a fundamental component rather than an add-on<br />
+- Considered essential in modern software development</p>
+<p><strong>Capabilities-Based Architecture</strong> [1:30]<br />
+- Philosophy emphasizing problem-solving capabilities over specific tool selection<br />
+- Focus on "what needs to be done" rather than "which tools to use"</p>
+<p><strong>Agent Authorization</strong> [9:30]<br />
+- Security framework for managing AI agent access to user accounts and services<br />
+- Critical component in AI system architecture</p>
+<h2>Key Processes &amp; Workflows</h2>
+<h3>Infrastructure Components</h3>
+<ol>
+<li>Databases:</li>
+<li>Traditional: Postgres, MongoDB</li>
+<li>Cloud-native: Neon, Supabase, Firestore</li>
+<li>Caching: Redis</li>
+</ol>
+<h3>Development Tools</h3>
+<ol>
+<li>AI Agent Development:</li>
+<li>Valky</li>
+<li>Claude Code</li>
+<li>Archon</li>
+<li>
+<p>Langraph</p>
+</li>
+<li>
+<p>Workflow Automation:</p>
+</li>
+<li>N8N</li>
+<li>Langflow</li>
+<li>
+<p>Flowwise</p>
+</li>
+<li>
+<p>Frontend Development:</p>
+</li>
+<li>React</li>
+<li>Vite</li>
+<li>Shadcn</li>
+<li>
+<p>Tailwind CSS</p>
+</li>
+<li>
+<p>Backend Development:</p>
+</li>
+<li>FastAPI</li>
+<li>
+<p>Streamlit</p>
+</li>
+<li>
+<p>Deployment:</p>
+</li>
+<li>Docker</li>
+<li>GitHub Actions</li>
+<li>OpenWebUI</li>
+<li>Ollama</li>
+</ol>
+<h2>Best Practices &amp; Guidelines</h2>
+<blockquote>
+<p>"The biggest recommendation that I have for you is to find what works well for you and just stick with it" [1:45]</p>
+</blockquote>
+<ol>
+<li>Focus on capability requirements before tool selection</li>
+<li>Adopt an AI-first mindset in development [0:45]</li>
+<li>Prioritize security in agent authorization systems [9:30]</li>
+</ol>
+<h2>Prerequisites &amp; Background Knowledge</h2>
+<p><em>Note: Specific prerequisites were not explicitly mentioned in the source material, but based on the technologies listed, the following would be relevant:</em></p>
+<ul>
+<li>Basic understanding of full-stack development</li>
+<li>Familiarity with AI/ML concepts</li>
+<li>Knowledge of deployment and infrastructure management</li>
+</ul>
+<h2>Common Questions (FAQ)</h2>
+<p>Q: What should be the primary consideration when choosing tools?<br />
+A: According to [1:30], focus on capabilities and problem-solving requirements rather than specific tools.</p>
+<p>Q: Is AI integration necessary for modern development?<br />
+A: Yes, according to [0:45], the presenter considers AI-first development essential in modern development.</p>
+<h2>Additional Resources</h2>
+<ol>
+<li>Technical Documentation:</li>
+<li>Arcade MCP Server Documentation [9:45]</li>
+<li>Arcade Integration with Langraph video guide [10:02]</li>
+</ol>
+<h2>Monitoring &amp; Analytics Tools</h2>
+<ul>
+<li>Langfuse</li>
+<li>Ragas</li>
+<li>Grafetti</li>
+</ul>
+<p><em>Note: While many tools are mentioned, specific implementation details and step-by-step processes are not provided in the source material.</em></p>
+<h2>Web Automation Tools</h2>
+<ul>
+<li>Crawlee</li>
+<li>Brave</li>
+<li>Browserbase</li>
+</ul>
+<hr />
+<p><em>This documentation is based on extracted information from "The ONLY AI Tech Stack You Need in 2026" by Cole Medin. Some sections may be incomplete due to limited information in the source material.</em></p>
+      </div>
+      <!-- Learner -->
+      <div id="role-learner" class="role-panel" role="tabpanel" aria-labelledby="tab-learner">
+        <div class="persona-meta-small">
+          <span class="model-tag">anthropic/claude-3.5-sonnet</span>
+          <span class="token-tag">1242 tokens</span>
+          <button class="copy-btn" data-copy-target="role-learner" aria-label="Copy summary">📋 Copy</button>
+        </div>
+        <h1>Getting Started with Modern AI Development: A Beginner's Guide</h1>
+<h2>What You'll Learn</h2>
+<ul>
+<li>Fundamentals of AI-first development approach</li>
+<li>Core infrastructure and tools for AI applications</li>
+<li>Building and deploying AI agents</li>
+<li>Full-stack development with AI integration</li>
+<li>Practical deployment and hosting options</li>
+</ul>
+<h2>Key Concepts Explained</h2>
+<ol>
+<li><strong>AI-First Development</strong> [0:45]</li>
+<li>Approaching software development with AI integration as a core feature</li>
+<li>
+<p>Focus on building systems that work seamlessly with AI capabilities</p>
+</li>
+<li>
+<p><strong>Capabilities Over Tools</strong> [1:30]</p>
+</li>
+<li>Emphasis on solving problems rather than getting caught up in specific tools</li>
+<li>
+<p>As quoted: "Find what works well for you and just stick with it" [1:45]</p>
+</li>
+<li>
+<p><strong>Security and Authorization</strong> [9:30]</p>
+</li>
+<li>Understanding how to manage AI agent access to services</li>
+<li>Implementing secure authentication systems</li>
+</ol>
+<h2>Why This Matters</h2>
+<p>Modern software development is increasingly AI-driven, making these skills essential for:<br />
+- Building more intelligent applications<br />
+- Creating automated solutions<br />
+- Developing scalable AI-integrated systems<br />
+- Staying competitive in the evolving tech landscape</p>
+<h2>Learning Path (Recommended Order)</h2>
+<ol>
+<li><strong>Foundation Layer</strong></li>
+<li>Database fundamentals (Postgres, MongoDB, Redis)</li>
+<li>Basic web development (React, FastAPI)</li>
+<li>
+<p>Core infrastructure concepts</p>
+</li>
+<li>
+<p><strong>AI Integration</strong></p>
+</li>
+<li>RAG Agents basics</li>
+<li>AI agent development</li>
+<li>
+<p>Integration tools (Langflow, Flowwise)</p>
+</li>
+<li>
+<p><strong>Advanced Implementation</strong></p>
+</li>
+<li>Web automation</li>
+<li>Full stack development</li>
+<li>Deployment and hosting</li>
+</ol>
+<h2>Next Steps and Resources</h2>
+<h3>Getting Started</h3>
+<ul>
+<li>Begin with basic infrastructure setup</li>
+<li>Practice with simple AI integrations</li>
+<li>Experiment with different database options</li>
+</ul>
+<h3>Available Resources</h3>
+<ul>
+<li>Arcade MCP Server Documentation [9:45]</li>
+<li>Arcade Integration with Langraph video tutorial [10:02]</li>
+</ul>
+<h3>Tools to Explore</h3>
+<ul>
+<li>Development: FastAPI, React, Vite</li>
+<li>Styling: Shadcn, Tailwind CSS</li>
+<li>Deployment: Docker, GitHub Actions</li>
+<li>AI Tools: Langflow, Flowwise, Pydantic AI</li>
+</ul>
+<h2>Note on Missing Information</h2>
+<p>While the extraction provides a good overview of topics and tools, specific practice exercises and detailed learning paths are not included in the source material. Consider consulting additional resources for hands-on exercises.</p>
+<h2>Key Takeaway</h2>
+<p>Remember this core principle from the source: Focus on capabilities and finding tools that work for you, rather than getting overwhelmed by the many options available. As stated at [1:45], find what works and stick with it.</p>
+      </div>
+    </div>
+
+    <!-- Transcript Section -->
+    <h2 id="transcript">Transcript</h2>
+    <p>[0:00]</p>
+    <p>At this point, I have basically already covered all the technologies that I use throughout my content. But what I have never done before is created a single video going over my entire tech stack and why I use the tools that I use. And so that, my friend, is what I have for you today. So, if you're looking to build any software going into 2026, listen up cuz I got some really solid recommendations for you. My tech stack is AI first cuz I really don't see another way to do it these days. And I've been using pretty much the same tech stack except for some of the newer technologies for over a year now.</p>
+    <p>So it doesn't change often. It is very stable. And I consider this a good thing. In fact, before we even get into all of the individual tools here, the biggest recommendation that I have for you is to find what works well for you and just stick with it. Now, you still want to be flexible. Like sometimes there are tools outside of your normal stack that will solve a problem better. you want to do that.</p>
+    <p>But generally just finding what works well for you. The mantra that I always have is capabilities over tools. And what that means for this video specifically is instead of this being like, oh, let's dive into the nitty-g gritties of every single tool here and obsess over them, I more just want this to be a resource for you. If there's ever a certain technology as a part of your stack that you're unsure of, then just take my recommendation so you can get right into solving the actual problem, building the actual software instead of worrying about the tools cuz in the end, problems come first. And so that's what I have for you in this video. All right, so here's how I have things laid out for you in categories.</p>
+    <p>I'm going to start by going over my core infrastructure, the technologies that apply to basically anything that I am building. And then I have things split into the different types of applications. So the tech I use for basically all my AI agents, what I use for rag agents specifically, then agents based around web automations. Then I'll get into my full stack development tech stack. And then I'll end things off with some deployment and infrastructure, and then also self-hosting options for things I haven't already covered because local AI is a big part of what I do as well. And for each of the technologies, I'm also going to be covering alternatives, like a couple of alternatives for Postgress, for example.</p>
+    <p>I think this will really help frame how the technology fits into my stack and also just show you that I'm not just trying to give you one tool as the end- all beall. I want to talk about some alternatives and how that relates to what I end up using and why I use that over some of the other options out there. So, kicking things off with my core infrastructure, the foundation that powers everything. Not that I use these technologies all of the time, but they apply to every type of software that I build. So for my database, most of the time I am using Postgress and I'm either using it through Neon or Superbase generally. So they are both platforms that host Postgress under the hood and I've been using Superbase for longer but experimenting with Neon more recently especially because of their scalability.</p>
+    <p>They both look very similar and operate similarly. Like this is my dashboard for Superbase. This is the one for neon both running Postgress under the hood and then I also have Postgress su through superbase as a part of the local AI package. So a lot of the stack that I cover today that's open source I have that as a part of the single package for you to run everything on your own hardware and so yeah Postgress is fantastic and for anything that's open source going forward by the way I'll have this check mark and oss label right here so I don't have to just like say it every single time because that is one of the benefits of a lot of the things that I'm covering in this video as far as alternatives we have MongoDB and fire store and so just speaking to a couple of NoSQL alternatives And I used to be a big fire store guy, even using MongoDB a bit maybe like four or five years ago. And I switched a lot more to SQL recently because it's definitely the industry standard for building AI agents. And I feel like LLMs understand SQL a lot more than writing queries for NoSQL like fire store and MongoDB.</p>
+    <p>And because of pricing and scaling, I just know a lot of people including myself that have switched to SQL. And Postgress is just the standard for that. So that is my database that powers most things. We'll see Postgress a lot going forward as well. And then for caching specifically, I use Reddus. It is blazing fast.</p>
+    <p>And then also we have Valky as an open- source alternative. That's one of the things I have in the local AI package. And it's completely compatible. So I can use Reddus if I want something hosted and convenient, but then always switch to something local if I want. And oh, did I mention that it is blazing fast? So great tool for caching. And then for my AI coding assistant, honestly, probably the tool that I have open most up on my computer is Claude Code.</p>
+    <p>And I'm always using it with Archon, which is my open source project. I'll link to a video right here. It's knowledge and task management for AI coding assistance. And so this enhances my AI coding experience a lot, but Cloud Code is my primary driver. There are some fantastic alternatives like cursor with their new 2.0. Codeex is definitely catching up to cloud code,</p>
+    <p>[5:01]</p>
+    <p>but right now it is generally considered the best AI coding assistant, though it is a bit pricier and has some rate limit issues that people are dealing with right now, but it is still my daily driver. And just the features they have around slash commands and sub agents and the new Claude skills is very, very cool. And so I'm using Archon along with it for everything that I'm creating. Like literally all of the different types of software that you'll see in the rest of this video, I'm building it with the help of Claude Code. And as much as I'm using AI coding assistants all of the time, I still love using no code tools to help me prototype what I'm building, especially when I'm creating AI agents. And there are some good alternatives like Langflow and Flowwise.</p>
+    <p>I even covered Flowwise on my channel one time and it's also in the local AI package. But N8N for me is where it's at, and I feel like it's going to be like that long term. It is a phenomenal platform that I've covered so much on my channel, building things like rag agents like you're looking at right here. And so I'll use it as a tool to quickly prototype ideas, validate the tools I'm giving my agents and system prompts, things like that. And then I'll usually move to a coded solution once I'm confident in my prototype. And and is great because of all their app integrations.</p>
+    <p>It's very AI focused. They're building in features all the time to help with creating agents. And of course, it's open sourced and self-hostable. And again, I'm not going to mention that as a benefit going forward, but you'll see the label right here. And as we move on from core infrastructure, the last thing I want to say as I'm going through everything here is that obviously I'm not listing every alternative, but I just want to list a couple to help frame the conversation here. And then also for some tools, I don't actually have alternatives because I just haven't tried something comparable or I just genuinely don't think there's another tool worth looking into.</p>
+    <p>And so with that, that'll take us into the next category here for the tools that I'm using for all of the AI agents that I create. Now, for my AI agent framework, right now, I'm pretty much exclusively using Pideantic AI, which people ask me why all of the time because there are so many good alternatives, even using no framework at all. A lot of people like just using raw LLM calls, and I respect that as well, because a lot of these frameworks are what I like to call an abstraction distraction. You end up fighting the framework more than it's actually helping you because it's hard to really customize things once you get into the nitty-gritty of building your agents. But I feel like I don't have that issue with Pyantic AI. It's a lot easier for me to build agents than just raw LLM calls, especially when I'm swapping between different providers.</p>
+    <p>But I still feel like I have all the flexibility and control that I need as if I was doing raw LLM calls. Plus, Pyantic AI is constantly supporting new protocols like MCPU when that first came out, A2A for UI event streams. We have AGUI, the new Versell uh data streaming protocol. And so it's easy to just build on top of the latest in in AI thanks to Pyantic AI. And then for multi- aents specifically, I love using Langraph. And a lot of times I'll be actually using these two together.</p>
+    <p>So Pantic AI is how I create my individual agents. And then Langraphph is how I connect them together in more complex workflows when the use case actually calls for multi-agent. I don't want to overengineer and always do multi-agent. So I'm only using lang graph for the more complex use cases but it is a lifesaver. It is so easy to manage state human in the loop for more complex workflows routing between my different agents graph persistence. They have a user interface to help us visualize our graphs.</p>
+    <p>Langraph is awesome and there are some alternatives like a lot of people love using crew AI for building multi-agent. Pidantic AI graphs and so I could actually use the same framework to build multi- aent that I use for building single but I feel like langraph is just the most mature handling some of the core components of these more complex workflows like human in the loop for example now frameworks like pideantic AI make it very easy to add tools into our AI agents but what they don't handle is agent authorization and tool security that is where arcade comes in and so for example if your AI agent needs to get permission to access a user's account like to view emails in their Gmail, send a message on their behalf in Slack, the agent needs some sort of way to authorize with those accounts and that is where Arcade comes in. That is a very hard thing to engineer without a tool like Arcade and I don't actually know of any alternatives that do it the way that they do. Plus, they've recently released an MCP server SDK, so we can build secure MCP servers directly with Arcade, leveraging their tool sets, leveraging their tool authorization right within the platform. And so, I'll actually show you the docs really quickly. They have this entire guide now, how we can build our own MCP server.</p>
+    <p>So, it's basically building MCP servers like fast MCP, if you've ever built a server in Python with that before. But now we can bake in the arcade tool authorization right into these servers. And so this is a Reddit example. We got different tools to like get subreddit posts for example, get post content. But then for the ones that need authorization specifically, we just add this decorator here so that when we call this tool, it's going to send a</p>
+    <p>[10:02]</p>
+    <p>user through a ooth flow. So the agent has access to their Reddit account to, you know, for example, get their username or submit a text on their behalf. So, our agent can do things for individual users. Now, that's the kind of authorization that's very hard to engineer for without something like Arcade. And in a video on my channel that I'll link to right here, I did a demonstration incorporating Arcade into Langraph. So, I have this AI agent where, for example, I can say, "What emails do I have from today?" And take a look at this.</p>
+    <p>The agent doesn't have access to my account yet. And so, it sends me this link. So, I click on this link to go through an ooth flow. So I go through this, I sign into Arcade. Now the AI agent going forward is going to have access to my account to do things on my behalf, but also just with the permissions that I set up in the application. So it's also very secure, very granular.</p>
+    <p>And so authorization successful. Now, if I go back to my agent, it's going to list out my emails. And you can do this whole OOTH flow directly through MCP as well. I just wanted to show you the example from my longer video in case you're interested in checking that out. But yeah, the last thing that is core to all of my AI agents is Langfuse. This is for agent observability.</p>
+    <p>And you cannot skip this step. It is so important, especially when your agents are running in production to be able to monitor them. So for every single run, you can see the token usage, the total cost, the latency, the tool calls that your agents are making. And with their Langraph integration, so just like Arcade, they integrate with Langraph. All my tools work very well together. You can also see the different agents in a multi- aent system. and the decisions that are made like what what agents are being routed to in this execution.</p>
+    <p>So without something like this, there's no way to set up evaluations, AB test or system prompts for example. When you're serious about making your agents reliable, you need a tool like this for observability. There are some other good options as well like Langmith and Helone for example. But I find Langfuse to be the most featurerich. And Langmith is very popular but also not 100% open- source and self-hostable. And so that's one of the things I love about Langfuse.</p>
+    <p>It's another one of those technologies that I have in the local AI package as well. Next up, I want to talk about all the tools that I'm using for rag agents specifically. So, I just covered what I use for all AI agents. So, these four do apply in general to rag agents too, but now these are tools specifically for data extraction. We have data storage, knowledge graphs, and then evalarch I would include in rag. And so first of all for data extraction you don't always need a framework but for more complex documents specifically like PDFs with diagrams Excel files it's helpful to have something out of the box like dockling to help.</p>
+    <p>And there are some good alternatives like llama index has a lot. It's a agent framework specifically for rag. We've got unstructured but man dockling has been crushing it for me pretty recently. This is actually one of the newest additions to my tech stack. a lot of before I've just been kind of doing manual extraction without a framework, but this has just made it so much easier for me and it's easy to use self-hosted models and it's completely open- source unlike a lot of data extraction tools. And then for website data specifically, I use crawl for AAI. It's very fast and efficient.</p>
+    <p>It automatically cleans junk. They have LLM integrations. You can send it into a website and use an LLM and just kind of like ask it for what text you want to extract specifically. So it's very very featurerich. And so think of it this way and I'll go to the documentation here. If you are working with files, use dockling.</p>
+    <p>If you are working with websites, use crawl for AAI. That's my decision process. These are the two core tools that I use for data extraction specifically. And then for storage, I love using Postgress. So not only is it my regular database that powers all my applications, but thanks to PG vector, I can basically use Postgress as a vector database. Now it's not a dedicated vector database like something like Quadrant or Pine Cone.</p>
+    <p>These are alternatives that are going to be faster. So it is a trade-off. When you have a dedicated vector database, they are faster. But the reason I like using Postgress is a lot of my rag strategies, they need a regular database as well. like they just need a SQL database to store document data or to store user data as it relates to rag. And so that kind of thing I really like using Postgress for and it also scales extremely well.</p>
+    <p>And then for long-term memory specifically, the reason I have this here in my rag agent tools is because long-term memory is just a form of rag. It's an implementation of rag and I love using mem cover this on my channel as well. By the way, I'm going to keep linking to videos that relate to these technologies cuz like I said, I have most covered most of them in my content already. But I love Mem Zero because it integrates with really any database that I want. So I can use Mem directly with PG Vector, which is very nice. They're right next to each other and they also integrate together.</p>
+    <p>Um, and it's just super easy to add into any AI agent. So there are some other great long-term memory frameworks. Let's example that I'm not putting here</p>
+    <p>[15:03]</p>
+    <p>because it's actually more of an AI agent framework focused on long-term memory. But mem zero we can incorporate this with any AI agent like I can build my agent with pideantic AI and then I can search for memories inject them into the system prompt and then extract memories after. So I can kind of just sandwich my agent no matter how I build it with mem zero. And then Zep is an alternative uh that is not open source like me zero which is why I generally prefer it. So that is long-term memory. Now I want to get on to the fun part here with knowledge graphs. a lot of content I've done on knowledge graphs recently.</p>
+    <p>And so for knowledge graphs, there's really two parts. We have the graph database and then generally you're going to use some kind of library to help you insert data and search through data in your knowledge graphs. And so for the graph database, what I like to call the engine, I love using Neo4j. They have a really beautiful UI. It's easy to query through our data and work with it. And then also one of the great things with Neo4j is that it is supported by most knowledger graph libraries like a couple that I'm going to talk about in a second here.</p>
+    <p>It's also very high-speed and very very scalable. Now the licensing is not ideal for Neo4j uh even though it is open source. So when you get into commercial use it's something to look into if you're interested in Neo4j. There are some great alternatives as well like memaph and folklore DB. And now for the library to help us insert data into Neoforj and search our knowledge graphs here. I love using graffiti and so cover this on my channel as well.</p>
+    <p>It's a very intelligent entity and relationship extraction. And so going back to our graph here, we have these different entities and then we also have information or metadata for how they relate together. And obviously unless we have a super specific use case where we can somehow extract this deterministically, we need to use a large language model to extract entities and relationships from raw text and that is what graffiti helps us with. So this is where we store the data. This is how we get the data in the format to store and how we search it as well. Light rag is another alternative I've covered on my channel quite a bit.</p>
+    <p>Uh but light rag is more like vector database and knowledge graph. Graffiti is focused just on knowledge graphs and I like to have them separated and so I've even done implementations on my channel where I have a gentic rag. I give an AI agent the ability to search both a vector database and a knowledge graph depending on the user question. Very powerful stuff for evaluation. I love using regos. It is I'm not sure if I'm pronouncing that regos.</p>
+    <p>I don't know if I'm pronouncing it right, but I love using it for setting up eval pipelines. And so specialized metrics for rag like faithfulness, relevance, very very powerful. A tool like Langfuse we can use for agent evals overall, but that's more around like the tool calling of agents. But when you want to look at things like these metrics specifically, that's when Raos is fantastic. And it also helps with automated test data set generation and works with any LLM provider. And then last but not least here, web search.</p>
+    <p>You could kind of consider this a part of web automation agents, but also this just was the last spot I had to fill in this section. And it is a part of rag, right? Like retriegal augmented generation. It's not just searching your own knowledge. It's just searching the general knowledge, the wider web. And that's what Brave helps me with. And perplexity is another great tool for this as well.</p>
+    <p>I definitely use both. Uh this is more of like a highle faster implementation. And then perplexity is more in detail but slower for AI agents to leverage. And Brave is privacy focused and no tracking. So it's not stupid like our AI browsers like Atlas right now. Uh independent index so no Google proxy.</p>
+    <p>And they also have AI search functionality built in that I leverage quite a bit. Next up we got web automation agents. Now the difference between these two is when I do the data extraction like with crawl for the web here. It's when I'm pulling documentation ahead of time to store in my knowledge base. But for web automation, this is when I'm giving tools to my AI agent to pull information from the web live. And so sometimes I'll give my agents a crawl for AI tool so it can extract text from a specific URL live instead of as a part of my rag pipeline.</p>
+    <p>Firecrawl is another good alternative for this. But yeah, crawl for AAI is open source, fast, and so featurerich. And then the one thing it doesn't handle well is social platforms specifically like LinkedIn X, Instagram. Agents that have to work with that, I'll often use something like Ampify or Bright Data. And then for simpler browser automations when I just want to like quickly code up some automations for web testing or using the Playright MCP server for my AI coding assistant to be able to visually validate website changes it makes. I love using Playright.</p>
+    <p>And then Puppeteer and Selenium are good options as well. Well, I used Selenium for years and years and years, but have switched to Playright within the last year here. And so, yeah, it's great multi browser support. It is in my mind the deterministic web automation king. Like I said, the Playright MCP, that's a golden nugget. It's really awesome when you're using coding assistants to work on your frontends.</p>
+    <p>And then last, but certainly</p>
+    <p>[20:04]</p>
+    <p>not least, I saved browserbase. When I want to take these things further and have an agent control a browser for me live, that is when I will use browserbase. And it is a beautiful tool. I haven't found anything like it. I know there are some alternatives but like man this is the king for me. Managed infrastructure.</p>
+    <p>All sessions are recorded and stored. So you have the stage hand MCP server where you just with natural language describer request. It'll spin up this session for you that has anti-bot detection. It's very secure. It's managed infrastructure. It'll go and navigate websites to find the information that you need.</p>
+    <p>And then you can go back later and actually review the session. So I can play the session live to see what it did to extract the information it needed to based on my request. So awesome platform. And then also they have director which by the way stage hand and director are all built on top of playright and they've extended to work with some of the other tools like puppeteer and selenium. So it's deterministic web automation but putting AI on top of it for browser control. So with director for example I could say get me the latest price for the body fortress protein powder on Amazon. just any kind of web task that I have for it and it'll go and navigate through everything.</p>
+    <p>It'll show me step by step what it did, even screenshots to go along with it. Very, very cool. Gives me the final response at the end. But then the other thing I can do is I can go to the artifacts tab here. I can go to the code and take a look at this. I can actually copy the code directly.</p>
+    <p>So I can bring this into my own codebase, my own automations that I have for testing or just web automations in general. It is an awesome platform and again it's just using these tools under the hood. but applying AI on top. So, an example of one, how I'm using these tools that work well together and then also how I have things in my stack that's very AI first because like I said, I don't see another way these days. It's just so powerful the tools that we have access to. So at this point, I've covered basically everything for AI agents specifically because that is where I focus most of my time, but I still do a lot of full stack development as well, especially because our AI agents still need backends and frontends for a lot of our implementations.</p>
+    <p>Like for example, this is the front-end application that I have built for the Dynamis AI agent mastery course using pretty much all of the technologies that I'll cover with you in the next couple of minutes here. So, a chat GBT like interface here to interact with some multi- aent workflows that I have behind the scenes like this one that you're looking at right here that helps us with SEO research and social media research, competitor research, all in parallel. So, very cool implementation. This is one of the many implementations that I do in the Dynamis AI agent Mastery course. But yeah, I built this pretty much with all of the tech that we're seeing right here. And so, for my APIs, I always use fast API because I like building my AI agents with Python.</p>
+    <p>And so I want to have my API framework be Python as well. Flask is also good, but I think that fast API is more featurerich. And then if you do want to build your agents and backends with TypeScript, then I think Express is fantastic. And then for my database, Postgress like usual. Not going to cover this again. Super super standard.</p>
+    <p>And then for simpler authentication, Superbase has been crushing it for me for a while now. And I know Neon has this as well, but specifically when I've been using Neon, I haven't been using it for authentication. So yeah, Superbase is my go-to. And then also integrates with Ozero when you need to have more enterprise authentication, but you still want to be using Superbase as your database, you can still take advantage of like the roadle security that it offers. But when you have more enterprise needs for uh MFA, universal login with more providers, enterprise SSO with SAML or Active Directory, that's when Ozero is crucial. And there are some other platforms that are fantastic as well like Clerk and Octa.</p>
+    <p>I'm going to be fully transparent here. Ozero, like enterprise authentication is the one thing out of pretty much everything in this tech stack where I I picked Ozero initially and I haven't really tried these other ones. I just know that they are considered to be very fantastic as well. But this is the one that I've been using for the most part if I'm not just sticking with simple superbase authentication. And then for my front-end library, I am just always using React now. It React is just so simple.</p>
+    <p>It's what all of your AI coding assistants will prefer to use and your front-end builders like lovable that we'll talk about in a second here. And then Vit to go along with that for the build tool. And so React plus Vit just leads to very snappy, quick to build, lightweight applications, frontends for things like your agents. I have worked with Nex.js a lot in the past and I still have a lot of respect for it, but especially cuz things have changed so much between recent versions like Nex.js 12, the 13, 14, 15. it keeps like breaking my code. So, I've kind of moved away from Nex.js to be honest, even though I I like it a lot. View is another good option as well.</p>
+    <p>And then for my component library and styling library, a lot of good options, but Shad CN has been great for me. Um, and then Tailwind CSS for styling as well. And so, yeah, not much to say on those. Those are like pretty standard these days and they work fantastic. And then I</p>
+    <p>[25:05]</p>
+    <p>love using claude code for most of my AIdriven coding, but the one thing it doesn't do the best for me is creating beautiful UIs. And so I like taking advantage of an agentic front-end builder like lovable for example that has a lot of system prompting for their agent builder behind the scenes on how to actually create UIs that are beautiful. So the kind of thing I could just do in Claude Code or my standard coding assistant, but I like using tools like lovable or bolt new or our very own bolt.diy DIY if you want a completely open source version uh for an agentic front-end builder. But yeah, Lovable just has great integrations and their new agent mode that's been crushing it for me recently. Uh and then the last UI library that I want to cover is Streamlit. And so this is like the easiest user interfaces you could possibly make because you build it directly in Python.</p>
+    <p>And so I love using this as a tool to prototype things like my AI agent. So, I still have a nice user interface to chat with the agent, but I don't have to build a full-on React application yet. And so, just defining my UIs and Python code, not having to create a backend front-end kind of connection and things like that. And so, my general process for building an AI agent, you can kind of tell from my tech stack here is I'll start by prototyping the agent in N8N. I'll move it to code, but still have a simple front end with Streamlit. And then when I'm ready, I will create a full React application with something like Lovable.</p>
+    <p>And then that's where I'm really starting to build my MVP. And then for app monitoring and analytics, I like using Sentry. Post Hog is really popular as well. I've used the this and Google Analytics before. Uh but yeah, Sentry just has really great real-time analytics for like everything that you need. And there's working on native AI features, which is why I'm starting to lean towards it over other tools and just all the integrations they have.</p>
+    <p>And then for payments, I've always used Stripe. And so I guess this is kind of similar to Enterprise O with Ozero where I know of these other options like lemon squeezy and paddle. But um yeah, Stripe just has the best developer experience from what I know and fantastic documentation. Next up we've got deployment and infrastructure, everything for getting the code into production. So deployment platforms, things like CI/CD and the testing and AI code review there. And so first up, deployment platforms.</p>
+    <p>And so render is the simplest one that I lean on a lot because of its simplicity. There are a lot of other platform as a service options like fly.io or netlifi. The thing I like the most about render and this is pretty specific. Otherwise these are pretty similar but you can define your infrastructure as code in YAML for render to make your deployments automated. It's just so easy to use. also git based deployments so that you push to a repo to a certain branch it'll automatically update like your front end for example it's free to host frontends and scaling pretty much infinitely with their CDN background workers and cron jobs the one thing I'll say is that if I have a requirement to go more enterprise for a certain client for example because of SLAs's or compliance whatever and I want to use the you know bare bones like AWS or Google cloud I do like using Google cloud uh GCP specifically especially with their serverless functions um it's really really nice you don't really have true serverless this when you're using a platform as a service like render and then when I am running uh GPUheavy workloads like running things with local AI that I want to deploy in the cloud I love using runpod there are some alternatives like tensor doc if you want something really really cheap but not quite as reliable uh lambda labs as well but yeah runpod as far as like super reliable GPU hosting it is the cheapest from what I know and then also spot instances for lower cost and so yeah if you're willing to sacrifice some reliability for cost then you get that as well and it's just like you get your GPUs instantly.</p>
+    <p>There's no queue. It's always going to be available for you at least from my experience. Fantastic platform. And then the last thing for uh virtual machines specifically. So like render they manage the infrastructure for you. If you want to own the machine and manage the machine, the digital ocean is what I use.</p>
+    <p>So for example, hosting the local AI package in the cloud, I do that on digital ocean. I know a lot of others who like using Hostinger with their KVM offering or Hner. Hner is very affordable as well. So yeah, Digital Ocean is a bit of a premium over these two, but very reliable and it's got predictable pricing. I also love the integrations they're starting to add into AI like they have the app platform for managed databases and hosting local LMS. They have things for rag built into the platform.</p>
+    <p>So very featurerich. And then as far as containerization, which is how I'm deploying all of my applications except for some frontends, is I'm using a Docker. So it really is just like the industry standard for deploying applications, creating isolated environments to run things uh to fix the works on my machine problem, right? Like sometimes you host an application on your machine or on some VM in the cloud and you have dependencies there that uh you're relying on those and so when you go to another machine or another cloud provider, it breaks. But if you have everything in Docker, then it's guaranteed if it works in one place, as long as you have the container up and running, it will work in another place. And I know a lot of people like using Podman because of some licensing with</p>
+    <p>[30:07]</p>
+    <p>Docker that isn't necessarily ideal. So yeah, Podman is a good alternative. Um I've used this a lot before. Actually, my old company that I was working for before I was doing everything with, you know, YouTube and Dynamus, we moved from Docker to Podman because of the licensing cost. It was like hundreds of thousands of dollars for the company. Um but then we ended up moving back from Podman to Docker and uh this was actually after I left the company so I just heard from my team after.</p>
+    <p>So I know that Podman isn't quite as robust as Docker but it is still a good alternative. And then going down to the bottom here for CI/CD I am always using GitHub actions. It's so simple integrated right within my repositories that I also always have in GitHub. It's free for public repos, but uh very generous pricing for private repos. Um and a huge marketplace of actions. And and by the way, it's like it is free for the most part for private repos.</p>
+    <p>I think it's just when you're like adding team members. I I don't know the pricing exactly, but it's very very generous. And yeah, just super easy to get it set up. And AI coding assistants, by the way, are very good at creating the YAML for your GitHub action workflows. They can help you automate things like testing in your GitHub repo. So for Python testing, I'm using Piest.</p>
+    <p>TypeScript I'm using Jest. Like super super standard. Both are really easy to use and help with things like mocking and fixtures that are really important to make your testing reliable. Um and just doing it the right way. Uh and then last but not least in our section here for deployment and infrastructure is AI code review. And I love using code rabbit.</p>
+    <p>And so, for example, within Archon, my open- source tool that I showed earlier for knowledge and task management, every single poll request that we have coming into Archon gets automatically reviewed by Code Rabbit. And man, is it thorough. Honestly, sometimes it's a bit too thorough, but there are ways to customize it within the Code Rabbit dashboard. And the biggest reason that I love using it is because it is completely free for open- source repositories like Archon. So, if it's a public repo, you can get like just infinite AI code reviews that are very detailed completely for free. And it also includes uh security vulnerability detection.</p>
+    <p>And then really quickly, just for some of the open source things that that didn't fit into another section, I love using open web UI as a local LLM chat platform. So, it's like chat GBT, but it's running completely locally. You can add in your own custom agents through functions and pipelines. It's just really featurerich. They got things like rag built right into it. Anything LLM is another good option.</p>
+    <p>And then for completely local web search, I like using CRXNG. By the way, all of these I have them incorporated into the local AI package, including Olama for serving local LLMs. Pretty much any large language model that is open source that you want to run locally, uh you can do it with Olama. And then VLM and light LLM are nice as well. I just find Olama to be the easiest to use and it autoleverages multiple GPUs so you don't have to set up fancy config and stuff. But there also are some things you can configure for quantization like they always have all the different quantized versions of the models.</p>
+    <p>You can configure the context limit for your LLMs to protect your memory. Very very nice. And then for uh HTTPS and a TLS platform so that I can have my domains for my things that I'm running myself. I love using Caddy. And then traffic and engineext are great. I find Caddyy to be the simplest which is why I included it here.</p>
+    <p>But yeah, these are great as well. And I know some people in the Dynamus community specifically that are gung-ho about using traffic. So yeah, it doesn't matter a ton. I just find Caddy to be the simplest. So there you go. That is my entire agentic engineering tech stack.</p>
+    <p>And remember to just take these as recommendations. The most important thing is for you to find what works for you and just generally stick with it. Be willing to be adaptable as well. Because remember, the most important thing is to be a problem solver, not someone who's becoming an expert at specific tools. And so just use these recommendations as a way to fill holes in your tech stack if you're not sure what to use. The last thing that I want to say is that naturally as a content creator, I end up working with some of these teams for the tools that I have chosen to use myself.</p>
+    <p>Browserbased and arcade are two of those. And so I did reach out to them for this video, especially because there's a lot of different ways to leverage their tools. I just wanted to find how they wanted me to showcase their tools. And so thanks to them for working with me on that. And so with that, if you appreciated this video, you're looking forward to more things on AI coding and building AI agents, I would really appreciate a like and a subscribe. And with that, I will see you in the next video.</p>
+
+    <!-- Channel Info -->
+    <h2>About the Channel</h2>
+    <p>
+    <strong>Cole Medin</strong>
+    <br/>📊 174,000 subscribers
+    </p>
+  </div>
+</div>
+
+<footer>
+  Generated by <a href="https://github.com/your-org/agents-pub" target="_blank">agents-pub</a>
+  on 2025-11-06 07:15 UTC
+</footer>
+
+<script>// theme-switcher.js
+/**
+ * Theme Switcher with localStorage persistence and prefers-color-scheme detection
+ */
+(function() {
+  'use strict';
+
+  const STORAGE_KEY = 'agents-pub-theme';
+  const DEFAULT_THEME = 'solarized-light';
+
+  // Available themes
+  const THEMES = ['solarized-light', 'solarized-dark', 'dhl'];
+
+  /**
+   * Detect system color scheme preference
+   */
+  function getSystemPreference() {
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+      return 'solarized-dark';
+    }
+    return DEFAULT_THEME;
+  }
+
+  /**
+   * Get saved theme from localStorage or system preference
+   */
+  function getSavedTheme() {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved && THEMES.includes(saved)) {
+        return saved;
+      }
+    } catch (e) {
+      console.warn('localStorage not available:', e);
+    }
+    return getSystemPreference();
+  }
+
+  /**
+   * Save theme to localStorage
+   */
+  function saveTheme(theme) {
+    try {
+      localStorage.setItem(STORAGE_KEY, theme);
+    } catch (e) {
+      console.warn('Could not save theme:', e);
+    }
+  }
+
+  /**
+   * Apply theme to document
+   */
+  function applyTheme(theme) {
+    // Remove all theme classes
+    THEMES.forEach(t => {
+      document.body.classList.remove(`theme-${t}`);
+    });
+
+    // Add new theme class
+    document.body.classList.add(`theme-${theme}`);
+
+    // Update active button
+    document.querySelectorAll('.theme-switcher button').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.theme === theme);
+    });
+
+    // Save to localStorage
+    saveTheme(theme);
+  }
+
+  /**
+   * Initialize theme switcher
+   */
+  function init() {
+    // Apply saved theme on load
+    const savedTheme = getSavedTheme();
+    applyTheme(savedTheme);
+
+    // Listen for button clicks
+    document.querySelectorAll('.theme-switcher button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const theme = btn.dataset.theme;
+        if (theme && THEMES.includes(theme)) {
+          applyTheme(theme);
+        }
+      });
+    });
+
+    // Listen for system preference changes
+    if (window.matchMedia) {
+      const darkModeQuery = window.matchMedia('(prefers-color-scheme: dark)');
+      darkModeQuery.addEventListener('change', (e) => {
+        // Only auto-switch if user hasn't set a preference
+        try {
+          const userPreference = localStorage.getItem(STORAGE_KEY);
+          if (!userPreference) {
+            applyTheme(e.matches ? 'solarized-dark' : DEFAULT_THEME);
+          }
+        } catch (err) {
+          // Ignore localStorage errors
+        }
+      });
+    }
+  }
+
+  // Initialize when DOM is ready
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+
+
+// tabs.js
+/**
+ * Persona tab switching
+ */
+(function() {
+  'use strict';
+
+  function init() {
+    const tablist = document.querySelector('.role-tablist');
+    if (!tablist) return;
+
+    tablist.addEventListener('click', (e) => {
+      const tab = e.target.closest('[role="tab"]');
+      if (!tab) return;
+
+      const target = tab.getAttribute('aria-controls');
+      if (!target) return;
+
+      // Update tab buttons
+      tablist.querySelectorAll('[role="tab"]').forEach(t => {
+        t.setAttribute('aria-selected', t === tab ? 'true' : 'false');
+      });
+
+      // Update panels
+      document.querySelectorAll('.role-panel').forEach(p => {
+        p.classList.toggle('active', p.id === target);
+      });
+    });
+
+    // Keyboard navigation
+    tablist.addEventListener('keydown', (e) => {
+      if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) {
+        return;
+      }
+
+      const tabs = Array.from(tablist.querySelectorAll('[role="tab"]'));
+      const currentIndex = tabs.indexOf(document.activeElement);
+
+      if (currentIndex === -1) return;
+
+      let nextIndex;
+      switch (e.key) {
+        case 'ArrowLeft':
+          nextIndex = currentIndex > 0 ? currentIndex - 1 : tabs.length - 1;
+          break;
+        case 'ArrowRight':
+          nextIndex = currentIndex < tabs.length - 1 ? currentIndex + 1 : 0;
+          break;
+        case 'Home':
+          nextIndex = 0;
+          break;
+        case 'End':
+          nextIndex = tabs.length - 1;
+          break;
+      }
+
+      e.preventDefault();
+      tabs[nextIndex].focus();
+      tabs[nextIndex].click();
+    });
+  }
+
+  // Initialize when DOM is ready
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+
+
+// clipboard.js
+/**
+ * Copy-to-clipboard functionality for persona summaries
+ */
+(function() {
+  'use strict';
+
+  const COPY_SUCCESS_DURATION = 2000; // ms
+
+  /**
+   * Copy text to clipboard
+   */
+  async function copyToClipboard(text) {
+    try {
+      // Modern clipboard API
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(text);
+        return true;
+      }
+
+      // Fallback for older browsers
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+
+      const success = document.execCommand('copy');
+      document.body.removeChild(textarea);
+
+      return success;
+    } catch (err) {
+      console.error('Failed to copy:', err);
+      return false;
+    }
+  }
+
+  /**
+   * Get text content from panel
+   */
+  function getPanelText(panelId) {
+    const panel = document.getElementById(panelId);
+    if (!panel) return '';
+
+    // Get text content, removing button text
+    const clone = panel.cloneNode(true);
+    clone.querySelectorAll('.copy-btn, .persona-meta-small').forEach(el => el.remove());
+
+    return clone.textContent.trim();
+  }
+
+  /**
+   * Handle copy button click
+   */
+  async function handleCopyClick(button) {
+    const targetId = button.getAttribute('data-copy-target');
+    if (!targetId) return;
+
+    const text = getPanelText(targetId);
+    if (!text) return;
+
+    const success = await copyToClipboard(text);
+
+    if (success) {
+      // Show success feedback
+      const originalText = button.textContent;
+      button.textContent = '✓ Copied!';
+      button.classList.add('copied');
+
+      setTimeout(() => {
+        button.textContent = originalText;
+        button.classList.remove('copied');
+      }, COPY_SUCCESS_DURATION);
+    } else {
+      // Show error feedback
+      const originalText = button.textContent;
+      button.textContent = '✗ Failed';
+
+      setTimeout(() => {
+        button.textContent = originalText;
+      }, COPY_SUCCESS_DURATION);
+    }
+  }
+
+  /**
+   * Initialize copy buttons
+   */
+  function init() {
+    document.querySelectorAll('.copy-btn').forEach(button => {
+      button.addEventListener('click', () => handleCopyClick(button));
+    });
+  }
+
+  // Initialize when DOM is ready
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+
+</script>
+</body>
+</html>
