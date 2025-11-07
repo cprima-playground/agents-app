@@ -1,0 +1,348 @@
+:root {
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+}
+
+/* Solarized Light (default) */
+body.theme-solarized-light,
+body {
+  --bg: #fdf6e3;
+  --paper: #fff;
+  --ink: #24292f;
+  --muted: #6e7781;
+  --border: rgba(0,0,0,.08);
+  --topbar: #cb4b16; /* solarized orange */
+  --accent: #268bd2;
+}
+
+/* Solarized Dark */
+body.theme-solarized-dark {
+  --bg: #002b36; /* solarized base03 */
+  --paper: #073642; /* solarized base02 */
+  --ink: #839496; /* solarized base0 */
+  --muted: #586e75; /* solarized base01 */
+  --border: rgba(147,161,161,.1);
+  --topbar: #cb4b16; /* solarized orange */
+  --accent: #268bd2; /* solarized blue */
+}
+
+/* DHL Brand Theme */
+body.theme-dhl {
+  --bg: #ffcc00; /* DHL yellow */
+  --paper: #fff;
+  --ink: #1a1a1a;
+  --muted: #333;
+  --border: rgba(0,0,0,.2);
+  --topbar: #ba0c2f; /* DHL red */
+  --accent: #ba0c2f;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Top Bar */
+header {
+  background: var(--topbar);
+  color: #fff;
+}
+
+.header-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: .6rem 1rem;
+  display: flex;
+  gap: .75rem;
+  align-items: center;
+}
+
+.brand {
+  font-weight: 600;
+}
+
+.theme-switcher {
+  margin-left: auto;
+  display: flex;
+  gap: .4rem;
+}
+
+.theme-switcher button {
+  background: rgba(255,255,255,.12);
+  border: 1px solid rgba(255,255,255,.2);
+  color: #fff;
+  border-radius: .25rem;
+  padding: .25rem .6rem;
+  font: inherit;
+  cursor: pointer;
+  transition: all .2s ease;
+}
+
+.theme-switcher button:hover {
+  background: rgba(255,255,255,.2);
+}
+
+.theme-switcher button.active {
+  background: #fff;
+  color: var(--topbar);
+}
+
+/* Main Page */
+#main {
+  max-width: 1100px;
+  width: 100%;
+  margin: 1.15rem auto 2.5rem;
+  padding: 0 1rem;
+}
+
+.article {
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: .5rem;
+  padding: 1.25rem 1.25rem 1.75rem;
+  box-shadow: 0 1px 2px rgba(0,0,0,.02);
+}
+
+/* Markdown-like Styling */
+.markdown-body {
+  line-height: 1.6;
+  word-wrap: break-word;
+  font-size: .94rem;
+}
+
+.markdown-body h1 {
+  font-size: 1.5rem;
+  border-bottom: 1px solid rgba(0,0,0,.04);
+  padding-bottom: .35rem;
+  margin-top: 0;
+  margin-bottom: .75rem;
+}
+
+.markdown-body h2 {
+  font-size: 1.25rem;
+  border-bottom: 1px solid rgba(0,0,0,.04);
+  padding-bottom: .25rem;
+  margin-top: 1.2rem;
+}
+
+.markdown-body h3 {
+  font-size: 1.05rem;
+  margin-top: 1rem;
+}
+
+.markdown-body p {
+  margin: .5rem 0;
+}
+
+.markdown-body a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.markdown-body a:hover {
+  text-decoration: underline;
+}
+
+.markdown-body code {
+  background: rgba(0,0,0,.04);
+  padding: .1rem .4rem;
+  border-radius: .25rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  font-size: .85em;
+}
+
+.markdown-body pre {
+  background: rgba(0,0,0,.04);
+  padding: .75rem .9rem;
+  border-radius: .35rem;
+  overflow-x: auto;
+  font-size: .85rem;
+}
+
+.markdown-body pre code {
+  background: none;
+  padding: 0;
+}
+
+.markdown-body hr {
+  border: 0;
+  border-top: 1px solid rgba(0,0,0,.06);
+  margin: 1rem 0;
+}
+
+.markdown-body ul,
+.markdown-body ol {
+  padding-left: 2em;
+}
+
+.markdown-body blockquote {
+  margin: .5rem 0;
+  padding-left: 1rem;
+  border-left: .25rem solid var(--border);
+  color: var(--muted);
+}
+
+.markdown-body table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: .5rem 0;
+}
+
+.markdown-body th,
+.markdown-body td {
+  border: 1px solid var(--border);
+  padding: .4rem .6rem;
+}
+
+.markdown-body th {
+  background: rgba(0,0,0,.03);
+  font-weight: 600;
+}
+
+/* Video Meta */
+.meta {
+  display: flex;
+  gap: .75rem;
+  flex-wrap: wrap;
+  font-size: .8rem;
+  color: var(--muted);
+  margin-bottom: .5rem;
+}
+
+.thumb {
+  max-width: 100%;
+  border-radius: .4rem;
+  border: 1px solid rgba(0,0,0,.04);
+  margin: .5rem 0 .75rem;
+}
+
+/* Persona Tabs */
+.role-tabs {
+  margin-top: 1.75rem;
+  margin-bottom: 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: .4rem;
+  overflow: hidden;
+}
+
+.role-tablist {
+  display: flex;
+  background: var(--topbar);
+  overflow-x: auto;
+}
+
+.role-tablist button {
+  background: none;
+  border: 0;
+  color: rgba(255,255,255,.85);
+  padding: .6rem .8rem;
+  font: inherit;
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+  white-space: nowrap;
+  transition: all .2s ease;
+}
+
+.role-tablist button:hover {
+  background: rgba(0,0,0,.05);
+  color: #fff;
+}
+
+.role-tablist button[aria-selected="true"] {
+  color: #fff;
+  border-bottom-color: #fff;
+  background: rgba(0,0,0,.08);
+  font-weight: 600;
+}
+
+.role-panel {
+  display: none;
+  background: var(--paper);
+  padding: .85rem 1rem 1rem;
+}
+
+.role-panel.active {
+  display: block;
+}
+
+/* Persona Meta */
+.persona-meta-small {
+  display: flex;
+  gap: .5rem;
+  align-items: center;
+  margin-bottom: .75rem;
+  font-size: .75rem;
+  color: var(--muted);
+  flex-wrap: wrap;
+}
+
+.model-tag,
+.token-tag {
+  background: rgba(0,0,0,.05);
+  padding: .2rem .5rem;
+  border-radius: .25rem;
+  font-family: ui-monospace, monospace;
+}
+
+.copy-btn {
+  margin-left: auto;
+  background: rgba(0,0,0,.04);
+  border: 1px solid var(--border);
+  color: var(--ink);
+  padding: .2rem .5rem;
+  border-radius: .25rem;
+  font-size: .75rem;
+  cursor: pointer;
+  transition: all .2s ease;
+}
+
+.copy-btn:hover {
+  background: rgba(0,0,0,.08);
+}
+
+.copy-btn.copied {
+  background: #28a745;
+  color: #fff;
+  border-color: #28a745;
+}
+
+/* Footer */
+footer {
+  margin-top: auto;
+  text-align: center;
+  font-size: .75rem;
+  color: var(--muted);
+  padding: 1rem .5rem 1.5rem;
+}
+
+footer a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+footer a:hover {
+  text-decoration: underline;
+}
+
+/* Solarized Dark theme adjustments */
+body.theme-solarized-dark .markdown-body code,
+body.theme-solarized-dark .markdown-body pre {
+  background: rgba(255,255,255,.05);
+}
+
+body.theme-solarized-dark .markdown-body th {
+  background: rgba(255,255,255,.05);
+}
+
+body.theme-solarized-dark .markdown-body h1,
+body.theme-solarized-dark .markdown-body h2 {
+  border-bottom-color: rgba(147,161,161,.2);
+}
